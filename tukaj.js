@@ -1,9 +1,11 @@
-/* Ťukaj a povedz (ANJ): dieťa ťuká na veci v izbe, kamarát povie krátku frázu, počká na zopakovanie a povie ju znova.
-   Dáta scény sú v anj-sceny.js (ANJ_SCENY). Postavy Ema, Ben a robotík Bot sú vlastné kresby v kockovom štýle.
+/* Ťukaj a povedz (ANJ): miestnosti vedľa seba, medzi nimi šípky hore (postavy prejdú do vedľajšej miestnosti).
+   Izba (druh „skumaj“): dieťa ťuká na veci, kamarát povie krátku frázu, dieťa ju opakuje.
+   Trieda (druh „otazky“): kamarát sa pýta (bublina s reproduktorom), dieťa ťukne na správnu vec.
+   Dáta miestností sú v anj-sceny.js (ANJ_SCENY), kresby v tukaj-kresby.js (TK_KRESBY). Postavy Ema, Ben a robotík Bot sú vlastné kresby v kockovom štýle.
    Nič sa nenahráva, nič sa neposiela. Nastavenie (tempo, pauza, kamarát) si pamätá len tento prehliadač. */
 (function(){
 "use strict";
-const SCENA = ANJ_SCENY.izba;
+const SCENY = ANJ_SCENY, PORADIE = SCENY.poradie.filter(id => SCENY[id] && TK_KRESBY.MIESTNOSTI[id]);
 const NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 const svg = $("svg");
@@ -106,179 +108,125 @@ const pockaj = ms => new Promise(r=>setTimeout(r,ms));
 /* pauza na zopakovanie: zhruba 1,5-krát dlhšia ako veta */
 const pauzaNa = text => Math.min(4200, Math.max(1700, (700 + text.length*85) / NAST.tempo));
 
-/* ---------------- kresby ---------------- */
-const INK = "#2E2B36";
-function tmavsia(hex, k=0.78){
-  const n = parseInt(hex.slice(1),16);
-  const c = [n>>16, (n>>8)&255, n&255].map(x=>Math.round(x*k));
-  return "#" + c.map(x=>x.toString(16).padStart(2,"0")).join("");
-}
-/* veci: kreslené okolo bodu 0,0; prvok s triedou "farba" mení farbu */
-const KRESBY = {
-  lopta: f => `<circle class="farba" r="46" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <path d="M-44 -6 Q0 22 44 -6" stroke="#FFFFFF" stroke-width="9" fill="none" opacity=".75"/>
-    <rect x="-24" y="-30" width="14" height="10" rx="3" fill="#FFFFFF" opacity=".7"/>`,
-  ceruzka: f => `<g transform="rotate(-8)"><rect x="-82" y="-12" width="14" height="24" rx="3" fill="#F48FB1" stroke="${INK}" stroke-width="4"/>
-    <rect x="-70" y="-12" width="10" height="24" fill="#B8BEC8" stroke="${INK}" stroke-width="4"/>
-    <rect class="farba" x="-60" y="-12" width="96" height="24" fill="${f}" stroke="${INK}" stroke-width="4"/>
-    <rect x="-60" y="-12" width="96" height="7" fill="#FFFFFF" opacity=".3"/>
-    <path d="M36 -12 L66 0 L36 12 Z" fill="#F2D3A2" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M56 -4 L66 0 L56 4 Z" fill="${INK}"/></g>`,
-  pastelka: f => `<g transform="rotate(12)"><rect class="farba" x="-48" y="-17" width="72" height="34" rx="4" fill="${f}" stroke="${INK}" stroke-width="4"/>
-    <rect x="-34" y="-17" width="40" height="34" fill="#FFFFFF" opacity=".42"/>
-    <path class="farba" d="M24 -13 L50 -5 L50 5 L24 13 Z" fill="${f}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>`,
-  kniha: f => `<rect x="-40" y="-52" width="86" height="104" rx="4" fill="#FFFFFF" stroke="${INK}" stroke-width="4"/>
-    <rect class="farba" x="-50" y="-56" width="88" height="110" rx="5" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <rect x="-50" y="-56" width="14" height="110" rx="4" fill="#000" opacity=".18"/>
-    <rect x="-24" y="-34" width="48" height="10" rx="3" fill="#FFFFFF" opacity=".8"/>
-    <rect x="-24" y="-16" width="34" height="8" rx="3" fill="#FFFFFF" opacity=".6"/>`,
-  taska: f => `<path d="M-30 -42 Q-30 -76 0 -76 Q30 -76 30 -42" stroke="${INK}" stroke-width="9" fill="none"/>
-    <rect class="farba" x="-58" y="-44" width="116" height="100" rx="14" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <path class="farba" d="M-58 -30 Q-58 -44 -44 -44 H44 Q58 -44 58 -30 V2 H-58 Z" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <path d="M-58 -30 Q-58 -44 -44 -44 H44 Q58 -44 58 -30 V2 H-58 Z" fill="#000" opacity=".14"/>
-    <rect x="-11" y="-6" width="22" height="18" rx="3" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>`,
-  stolicka: f => `<rect class="farba" x="-40" y="-104" width="80" height="62" rx="6" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <rect x="-28" y="-92" width="56" height="14" rx="4" fill="#FFFFFF" opacity=".35"/>
-    <rect class="farba" x="-30" y="-44" width="12" height="40" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <rect class="farba" x="18" y="-44" width="12" height="40" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <rect class="farba" x="-50" y="-8" width="100" height="18" rx="4" fill="${f}" stroke="${INK}" stroke-width="5"/>
-    <rect x="-44" y="10" width="12" height="54" fill="${tmavsia(f,.7)}" stroke="${INK}" stroke-width="5" class="farba-tm"/>
-    <rect x="32" y="10" width="12" height="54" fill="${tmavsia(f,.7)}" stroke="${INK}" stroke-width="5" class="farba-tm"/>`
-};
 
-/* postavy: kockový štyl, kreslené v 140 × 210. ruka-in = ruka smerom do izby. */
-const POSTAVY = {
-  ema: {meno:"Ema", vlasy:"#B9824A", koza:"#F3C9A2", krk:"#E5B48C", mikina:"#F07A55", svetla:"#F7A184", tmava:"#D9643F", rukaVon:"#F07A55", rukaIn:"#E06A46", nohavice:"#3D5A99", nohSv:"#5272B8", topanky:INK,
-        inVpravo:true},
-  ben: {meno:"Ben", vlasy:"#C2622D", koza:"#F1C7A3", krk:"#E2B188", mikina:"#8BC34A", svetla:"#A6D66E", tmava:"#73A73A", rukaVon:"#7AB13C", rukaIn:"#8BC34A", nohavice:"#4A4A5A", nohSv:"#5E5E70", topanky:"#E2574C",
-        inVpravo:false}
-};
-function postavaSVG(kto){
-  const p = POSTAVY[kto];
-  const lavaRuka = p.inVpravo ? p.rukaVon : p.rukaIn, pravaRuka = p.inVpravo ? p.rukaIn : p.rukaVon;
-  const vlasy = kto==="ema"
-    ? `<path d="M34 46 V30 Q34 22 42 22 H98 Q106 22 106 30 V46 H92 V40 H80 V46 H66 V40 H52 V46 Z" fill="${p.vlasy}"/>
-       <rect x="34" y="38" width="12" height="52" rx="3" fill="${p.vlasy}"/><rect x="94" y="38" width="12" height="52" rx="3" fill="${p.vlasy}"/>
-       <rect x="86" y="25" width="11" height="11" rx="2" fill="#FFD23F" transform="rotate(45 91.5 30.5)"/>`
-    : `<path d="M36 52 V30 Q36 24 42 24 H50 V16 H62 V24 H72 V14 H84 V24 H98 Q104 24 104 30 V52 H96 V40 H44 V52 Z" fill="${p.vlasy}"/>`;
-  const ruka = (x, f, cls) => `<g class="ruka ${cls}"><rect x="${x}" y="100" width="15" height="44" rx="4" fill="${f}"/><rect x="${x}" y="142" width="15" height="12" rx="3" fill="${p.koza}"/></g>`;
-  return `<ellipse class="kruh" cx="70" cy="205" rx="58" ry="12" fill="none" stroke="#24865A" stroke-width="5"/>
-  <g class="telo">
-    <rect x="50" y="152" width="18" height="42" fill="${p.nohavice}"/><rect x="72" y="152" width="18" height="42" fill="${p.nohavice}"/>
-    <rect x="72" y="152" width="5" height="42" fill="${p.nohSv}"/>
-    <rect x="46" y="190" width="24" height="12" rx="2" fill="${p.topanky}"/><rect x="70" y="190" width="24" height="12" rx="2" fill="${p.topanky}"/>
-    <rect x="62" y="88" width="16" height="12" fill="${p.krk}"/>
-    ${ruka(29, lavaRuka, p.inVpravo ? "ruka-von" : "ruka-in")}
-    ${ruka(96, pravaRuka, p.inVpravo ? "ruka-in" : "ruka-von")}
-    <rect x="44" y="96" width="52" height="60" rx="5" fill="${p.mikina}"/>
-    <rect x="44" y="96" width="9" height="60" rx="3" fill="${p.svetla}"/>
-    <rect x="56" y="130" width="28" height="14" rx="2" fill="${p.tmava}"/>
-    <rect x="38" y="30" width="64" height="62" rx="9" fill="${p.koza}"/>
-    ${vlasy}
-    <g class="oci"><rect x="55" y="57" width="9" height="11" rx="2" fill="${INK}"/><rect x="57" y="59" width="3" height="3" fill="#fff"/>
-    <rect x="76" y="57" width="9" height="11" rx="2" fill="${INK}"/><rect x="78" y="59" width="3" height="3" fill="#fff"/></g>
-    <rect x="48" y="71" width="8" height="5" rx="2" fill="#F08A8A" opacity=".55"/><rect x="84" y="71" width="8" height="5" rx="2" fill="#F08A8A" opacity=".55"/>
-    <path class="usta-z" d="M62 77 Q70 84 78 77" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <rect class="usta-o" x="64" y="76" width="12" height="8" rx="3" fill="${INK}"/>
-  </g>`;
-}
-function botSVG(){
-  return `<g class="telo-bot">
-    <line x1="52" y1="24" x2="52" y2="8" stroke="#4FA8D1" stroke-width="3"/><circle class="anten" cx="52" cy="7" r="5" fill="#FFD23F"/>
-    <path d="M20 30 L40 18 L84 18 L64 30 Z" fill="#A9DDF2"/>
-    <path d="M64 30 L84 18 L84 62 L64 74 Z" fill="#4FA8D1"/>
-    <rect x="20" y="30" width="44" height="44" fill="#73C2E6"/>
-    <rect x="26" y="37" width="32" height="25" rx="3" fill="#1F3550"/>
-    <g class="bot-oci"><rect x="32" y="43" width="6" height="8" fill="#7CF29B"/><rect x="46" y="43" width="6" height="8" fill="#7CF29B"/></g>
-    <rect x="36" y="55" width="12" height="3" fill="#7CF29B"/>
-    <rect x="26" y="74" width="10" height="9" fill="${INK}"/><rect x="48" y="74" width="10" height="9" fill="${INK}"/></g>`;
-}
-function izbaSVG(){
-  /* stena, podlaha z dosiek, okno, polička, stolík a koberec – všetko kockové */
-  let dosky = "";
-  for(let y=478; y<700; y+=44) dosky += `<rect x="0" y="${y}" width="1200" height="2" fill="#C9A675"/>`;
-  for(let i=0;i<8;i++){ const y = 478 + i*44; for(let x=(i%2)*90; x<1200; x+=180) dosky += `<rect x="${x}" y="${y}" width="2" height="44" fill="#C9A675"/>`; }
-  return `<rect width="1200" height="700" fill="#E6F0FB"/>
-  <rect y="0" width="1200" height="18" fill="#D3E2F4"/>
-  <rect y="470" width="1200" height="230" fill="#E6CCA0"/>${dosky}
-  <rect y="462" width="1200" height="12" fill="#C9A675"/>
-  <g><rect x="470" y="60" width="260" height="170" rx="6" fill="#FFFFFF" stroke="#9FB4CC" stroke-width="8"/>
-    <rect x="480" y="70" width="240" height="150" fill="#BFE3FF"/>
-    <rect x="650" y="88" width="40" height="40" fill="#FFD23F"/>
-    <rect x="506" y="160" width="70" height="22" fill="#FFFFFF"/><rect x="524" y="146" width="36" height="16" fill="#FFFFFF"/>
-    <rect x="596" y="70" width="8" height="150" fill="#9FB4CC"/><rect x="480" y="141" width="240" height="8" fill="#9FB4CC"/></g>
-  <g><rect x="92" y="150" width="200" height="14" fill="#B5835A"/>
-    <rect x="104" y="98" width="22" height="52" fill="#E9B949"/><rect x="128" y="108" width="18" height="42" fill="#5AA1E3"/><rect x="148" y="94" width="24" height="56" fill="#E57F7F"/>
-    <rect x="220" y="118" width="32" height="32" fill="#8FD18F"/><rect x="226" y="124" width="20" height="20" fill="#6BB86B"/></g>
-  <g><rect x="500" y="388" width="360" height="20" fill="#B5835A"/><rect x="500" y="388" width="360" height="6" fill="#C99A70"/>
-    <rect x="514" y="408" width="18" height="96" fill="#9E6E47"/><rect x="828" y="408" width="18" height="96" fill="#9E6E47"/></g>
-  <rect x="440" y="610" width="440" height="58" rx="8" fill="#9CC7A8" opacity=".55"/>`;
-}
-
-/* ---------------- stavba scény ---------------- */
+/* ---------------- kresby a pomocné ---------------- */
+const K = TK_KRESBY, INK = K.INK, tmavsia = K.tmavsia;
 const el = (tag, attrs={}, html="") => { const e = document.createElementNS(NS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(html) e.innerHTML = html; return e; };
-svg.innerHTML = izbaSVG();
+/* vynúti prepočet, aby sa animácia pri opakovanom ťuku spustila znova */
+const reflow = e => e.getBoundingClientRect();
+const nahodne = zoz => zoz[Math.floor(Math.random()*zoz.length)];
+const zamiesaj = zoz => { const a = zoz.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 
-/* postavy: Ema vľavo, Ben vpravo; mierka 1,6; uhly rúk podľa strany */
+/* ---------------- stavba scény: svet (miestnosti vedľa seba) + postavy + efekty + bubliny ---------------- */
+svg.innerHTML = "";
+const svet = el("g", {class:"svet"});
+const vrstvaPostav = el("g"), vrstvaEfekty = el("g", {class:"efekty"}), vrstvaBublin = el("g");
+svg.append(svet, vrstvaPostav, vrstvaEfekty, vrstvaBublin);
+
+const MIEST = {};
+PORADIE.forEach((id, i) => {
+  const d = SCENY[id];
+  const g = el("g", {class:"miestnost", "data-m":id, transform:`translate(${i*1200} 0)`}, K.MIESTNOSTI[id]());
+  const gVeci = el("g", {class:"veci"});
+  g.appendChild(gVeci); svet.appendChild(g);
+  const M = {id, d, i, g, gVeci, STAV:{}, uvod:false, ot:null};
+  d.veci.forEach((v, j) => {
+    const f = d.farby[(j*2) % d.farby.length];
+    const gv = el("g", {class:"vec", "data-id":v.id, "data-m":id, role:"button", tabindex:"-1", "aria-label":v.en});
+    const pohyb = el("g", {class:"pohyb"});
+    const pos = el("g", {transform:`translate(${v.x} ${v.y}) scale(${v.s})`});
+    const kr = K.VECI[v.kresba];
+    pos.appendChild(el("g", {class:"tien-v"}, `<ellipse cx="0" cy="${kr.tien[0]}" rx="${kr.tien[1]}" ry="${Math.max(6,kr.tien[1]*.17)}" fill="#1B2430" opacity=".16"/>`));
+    const tvar = el("g", {class:"tvar"}, kr.k(f.hex));
+    pos.appendChild(tvar); pohyb.appendChild(pos); gv.appendChild(pohyb); gVeci.appendChild(gv);
+    /* priehľadná plocha na ťuk okolo celej veci (aj tenká ceruzka sa dá trafiť); pri nápovede sa rozžiari */
+    let b = {x:-60, y:-60, width:120, height:120};
+    try{ b = tvar.getBBox(); }catch(e){}
+    const pad = 12 / v.s, minW = 70 / v.s;
+    const w = Math.max(b.width + 2*pad, minW), h = Math.max(b.height + 2*pad, minW);
+    tvar.insertBefore(el("rect", {class:"hit", x:b.x + b.width/2 - w/2, y:b.y + b.height/2 - h/2, width:w, height:h, rx:16/v.s, fill:"transparent"}), tvar.firstChild);
+    M.STAV[v.id] = {vec:v, farba:f, krok:0, kola:0, g:gv, pohyb, M}; gv.dataset.farba = f.en;
+  });
+  if(d.druh === "otazky") rozdajFarby(M, false);
+  MIEST[id] = M;
+});
+let aktualna = Math.max(0, PORADIE.indexOf(location.hash.slice(1)));
+const akt = () => MIEST[PORADIE[aktualna]];
+svet.style.transform = `translateX(${-aktualna*1200}px)`;
+nastavTabIndex();
+
+function nastavFarbu(s, f){
+  s.farba = f; s.g.dataset.farba = f.en;
+  s.g.querySelectorAll(".farba").forEach(e=>e.setAttribute("fill", f.hex));
+  s.g.querySelectorAll(".farba-tm").forEach(e=>e.setAttribute("fill", tmavsia(f.hex,.7)));
+}
+/* nová farba: iná ako doteraz a iná ako farby vecí rovnakého druhu v miestnosti (otázky musia byť jednoznačné) */
+function inaFarba(s){
+  const obsadene = Object.values(s.M.STAV).filter(t => t.vec.en===s.vec.en).map(t => t.farba.en);
+  const ine = s.M.d.farby.filter(f => !obsadene.includes(f.en));
+  nastavFarbu(s, nahodne(ine.length ? ine : s.M.d.farby.filter(f=>f.en!==s.farba.en)));
+}
+/* trieda: veci rovnakého druhu dostanú rôzne farby; s animáciou „puf“ pri novom kole */
+function rozdajFarby(M, anim){
+  const druhy = {};
+  Object.values(M.STAV).forEach(s => (druhy[s.vec.en] = druhy[s.vec.en] || []).push(s));
+  Object.values(druhy).forEach(zoz => {
+    const farby = zamiesaj(M.d.farby);
+    zoz.forEach((s, i) => {
+      if(!anim){ nastavFarbu(s, farby[i]); return; }
+      setTimeout(() => { s.g.classList.remove("puf"); reflow(s.g); s.g.classList.add("puf"); setTimeout(()=>nastavFarbu(s, farby[i]), 220); }, Math.random()*350);
+    });
+  });
+}
+
+/* postavy: Ema vľavo, Ben vpravo (rovnako v každej miestnosti); uhly rúk podľa strany */
 const POZICIE = {
   ema: {x:58,  y:340, s:1.6, uhly:"--uk:-80deg;--py:-35deg;--po:-62deg;--mv1:140deg;--mv2:172deg", ruka:[223,566], bub:[180,300]},
   ben: {x:918, y:340, s:1.6, uhly:"--uk:80deg;--py:35deg;--po:62deg;--mv1:-140deg;--mv2:-172deg", ruka:[977,566], bub:[1020,300]}
 };
-const gPostava = {};
+const POSTAVY = K.POSTAVY;
+const gPostava = {}, gMiesto = {};
 for(const kto of ["ema","ben"]){
   const P = POZICIE[kto];
-  const g = el("g", {class:"postava", "data-kto":kto, transform:`translate(${P.x} ${P.y}) scale(${P.s})`, style:P.uhly, role:"button", "aria-label":POSTAVY[kto].meno}, postavaSVG(kto));
-  svg.appendChild(g); gPostava[kto] = g;
+  const m = el("g", {class:"miesto"}); m.style.transform = `translate(${P.x}px, ${P.y}px)`;
+  const g = el("g", {class:"postava", "data-kto":kto, transform:`scale(${P.s})`, style:P.uhly, "aria-label":POSTAVY[kto].meno}, K.postava(kto));
+  m.appendChild(g); vrstvaPostav.appendChild(m); gPostava[kto] = g; gMiesto[kto] = m;
 }
-const gBot = el("g", {class:"bot", transform:"translate(640 548) scale(1.15)", role:"button", "aria-label":"Robotík Bot", tabindex:"0"}, botSVG());
-svg.appendChild(gBot);
-gPostava.bot = gBot;
-
-/* veci */
-const STAV = {};
-const farbaPodla = en => SCENA.farby.find(f=>f.en===en);
-SCENA.veci.forEach((v, i) => {
-  const f = SCENA.farby[(i*2) % SCENA.farby.length];
-  const g = el("g", {class:"vec", "data-id":v.id, role:"button", tabindex:"0", "aria-label":v.en});
-  const pohyb = el("g", {class:"pohyb"});
-  const pos = el("g", {transform:`translate(${v.x} ${v.y}) scale(${v.s})`});
-  const tvar = el("g", {class:"tvar"}, KRESBY[v.kresba](f.hex));
-  /* priehľadná plocha, aby sa dalo trafiť aj tenkú ceruzku */
-  tvar.insertBefore(el("circle", {r:"70", fill:"transparent"}), tvar.firstChild);
-  pos.appendChild(tvar); pohyb.appendChild(pos); g.appendChild(pohyb); svg.appendChild(g);
-  STAV[v.id] = {vec:v, farba:f, krok:0, kola:0, g, pohyb};
-});
-function nastavFarbu(s, f){
-  s.farba = f;
-  s.g.querySelectorAll(".farba").forEach(e=>e.setAttribute("fill", f.hex));
-  s.g.querySelectorAll(".farba-tm").forEach(e=>e.setAttribute("fill", tmavsia(f.hex,.7)));
-}
-function inaFarba(s){
-  const ine = SCENA.farby.filter(f=>f.en!==s.farba.en);
-  nastavFarbu(s, ine[Math.floor(Math.random()*ine.length)]);
+{
+  const bp = akt().d.bot_poz;
+  const m = el("g", {class:"miesto"}); m.style.transform = `translate(${bp[0]}px, ${bp[1]}px)`;
+  const g = el("g", {class:"bot", transform:`scale(${bp[2]})`, role:"button", "aria-label":"Robotík Bot", tabindex:"0"}, K.bot());
+  m.appendChild(g); vrstvaPostav.appendChild(m); gPostava.bot = g; gMiesto.bot = m;
 }
 
-/* bubliny nad hlavami (pre botu nad ním) */
-const BUB_POS = {ema:POZICIE.ema.bub, ben:POZICIE.ben.bub, bot:[690,470]};
+/* bubliny nad hlavami (pre Bota nad ním, podľa toho, kde v miestnosti stojí) */
+const bubPos = kto => {
+  if(kto !== "bot") return POZICIE[kto].bub;
+  const [x, y, s] = akt().d.bot_poz;
+  return [x + 43*s, Math.max(60, y - 68*s)];
+};
 const gBub = {};
 for(const kto of ["ema","ben","bot"]){
   const g = el("g", {class:"bub skryta"});
   g.appendChild(el("path")); g.appendChild(el("rect", {rx:"22"})); g.appendChild(el("text", {"text-anchor":"middle"}));
-  svg.appendChild(g); gBub[kto] = g;
+  vrstvaBublin.appendChild(g); gBub[kto] = g;
 }
 let bubTimer = {};
 const esc = s => s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+/* farebné slovo vo svojej farbe, názov veci tučne podčiarknutý */
+function zvyrazniSlova(text, s, svg){
+  let html = esc(text);
+  if(!s) return html;
+  const fh = s.farba.en==="yellow" ? "#C99A00" : s.farba.hex;
+  html = html.replace(new RegExp("\\b"+s.farba.en+"\\b","gi"), m => svg ? `<tspan fill="${fh}">${m}</tspan>` : `<span class="f" style="color:${fh}">${m}</span>`)
+             .replace(new RegExp("\\b"+s.vec.en+"\\b","g"), m => svg ? `<tspan text-decoration="underline">${m}</tspan>` : `<u>${m}</u>`);
+  return html;
+}
 function ukazBublinu(kto, text, s, nadlho){
   const g = gBub[kto]; clearTimeout(bubTimer[kto]);
   const t = g.querySelector("text");
-  /* farebné slovo vo svojej farbe, názov veci tučne podčiarknutý */
-  let html = esc(text);
-  if(s){
-    html = html.replace(new RegExp("\\b"+s.farba.en+"\\b","gi"), m=>`<tspan fill="${s.farba.en==="yellow"?"#C99A00":s.farba.hex}">${m}</tspan>`)
-               .replace(new RegExp("\\b"+s.vec.en+"\\b","g"), m=>`<tspan text-decoration="underline">${m}</tspan>`);
-  }
-  t.innerHTML = html;
-  const [cx, cy] = BUB_POS[kto];
+  t.innerHTML = zvyrazniSlova(text, s, true);
+  const [cx, cy] = bubPos(kto);
   let w = 120;
   try{ w = Math.max(90, t.getComputedTextLength() + 56); }catch(e){}
   const x = Math.max(8, Math.min(1192 - w, cx - w/2)), h = 68;
@@ -290,6 +238,41 @@ function ukazBublinu(kto, text, s, nadlho){
   bubTimer[kto] = setTimeout(()=>g.classList.add("skryta"), nadlho || 2600);
 }
 const skryBubliny = () => Object.values(gBub).forEach(g=>g.classList.add("skryta"));
+
+/* ---------------- efekty: iskry z kociek pri ťuku a konfety na konci kola ---------------- */
+const MOZE_ANIM = typeof Element !== "undefined" && "animate" in Element.prototype;
+function iskry(x, y, farby, pocet=10, sila=90){
+  if(!MOZE_ANIM) return;
+  for(let i=0;i<pocet;i++){
+    const a = (i/pocet)*Math.PI*2 + Math.random()*.5, d = sila*(.6+Math.random()*.6), v = 12 + Math.random()*10;
+    const r = el("rect", {x:x-v/2, y:y-v/2, width:v, height:v, fill:nahodne(farby)});
+    r.style.transformBox = "fill-box"; r.style.transformOrigin = "center";
+    vrstvaEfekty.appendChild(r);
+    const an = r.animate([
+      {transform:"translate(0px,0px) rotate(0deg) scale(1)", opacity:1},
+      {transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d - 20}px) rotate(${Math.random()*360}deg) scale(.4)`, opacity:0}
+    ], {duration:650 + Math.random()*250, easing:"cubic-bezier(.2,.7,.3,1)"});
+    an.onfinish = () => r.remove();
+  }
+}
+function konfety(){
+  if(!MOZE_ANIM) return;
+  const farby = ["#E53935","#2F6FDE","#3DAA4E","#F6C21C","#F28C1E","#8E5BD1"];
+  for(let i=0;i<46;i++){
+    const x = 40 + Math.random()*1120, v = 10 + Math.random()*10;
+    const r = el("rect", {x, y:-30, width:v, height:v*.7, fill:nahodne(farby)});
+    r.style.transformBox = "fill-box"; r.style.transformOrigin = "center";
+    vrstvaEfekty.appendChild(r);
+    const an = r.animate([
+      {transform:"translate(0px,0px) rotate(0deg)", opacity:1},
+      {transform:`translate(${(Math.random()-.5)*160}px,${420+Math.random()*280}px) rotate(${(Math.random()-.5)*900}deg)`, opacity:.9, offset:.85},
+      {transform:`translate(${(Math.random()-.5)*180}px,${520+Math.random()*260}px) rotate(${(Math.random()-.5)*1000}deg)`, opacity:0}
+    ], {duration:2000 + Math.random()*1300, delay:Math.random()*500, easing:"cubic-bezier(.3,.1,.6,1)", fill:"backwards"});
+    an.onfinish = () => r.remove();
+  }
+}
+const stredVeci = s => [s.vec.x, s.vec.y];
+function pruz(s){ s.g.classList.remove("pruz","zle"); reflow(s.g); s.g.classList.add("pruz"); }
 
 /* ---------------- texty viet ---------------- */
 const clen = slovo => /^[aeiou]/i.test(slovo) ? "an" : "a";
@@ -304,7 +287,7 @@ function vyplnText(en, s){
 /* ---------------- prehrávanie ---------------- */
 let beh = 0;
 /* kým postavy hovoria, ďalšie ťuky nič nerobia (netrpezlivé ťukanie by hlas usekávalo) */
-let zaneprazdnene = false;
+let zaneprazdnene = false, prechod = false;
 function nastavZaneprazdnene(v){ zaneprazdnene = v; svg.classList.toggle("caka", v); }
 const kto2 = r => r.kto==="hlavny" ? NAST.kamarat : r.kto==="druhy" ? (NAST.kamarat==="ema"?"ben":"ema") : r.kto;
 function poza(kto, p){
@@ -316,26 +299,36 @@ function stichni(){
   beh++; hovorId++; nastavZaneprazdnene(false);
   try{ speechSynthesis.cancel(); }catch(e){}
   for(const k in gPostava) gPostava[k].classList.remove("hovori","tvoj-rad","tanec","p-ukazuje","p-pyta","p-podava","p-mava");
-  for(const id in STAV){ STAV[id].pohyb.style.transform = ""; STAV[id].g.classList.remove("zvyrazni"); }
+  $("otazka").classList.remove("hovori");
+  for(const id in MIEST) for(const sid in MIEST[id].STAV) vratVec(MIEST[id].STAV[sid], true);
 }
-async function hovor(kto, text, s, id){
+async function hovor(kto, text, s, id, bezBubliny){
   const g = gPostava[kto];
   g.classList.add("hovori");
   await povedz(text, kto);
   g.classList.remove("hovori");
   if(id !== beh) return false;
-  ukazBublinu(kto, text, s);
+  if(!bezBubliny) ukazBublinu(kto, text, s);
   return true;
+}
+/* podanie: vec preletí do ruky druhej postavy (nad postavy, aby ju bolo vidieť v ruke) a potom sa vráti */
+function vratVec(s, hned){
+  s.g.classList.remove("zvyrazni");
+  if(s.g.parentNode === vrstvaEfekty || s.pohyb.style.transform){
+    s.pohyb.style.transform = "";
+    const spat = () => { if(!s.pohyb.style.transform && s.g.parentNode === vrstvaEfekty) s.M.gVeci.appendChild(s.g); };
+    if(hned) spat(); else setTimeout(spat, 850);
+  }
 }
 function akcia(a, s, kto){
   if(!s) return;
-  if(a==="zvyrazni"){ s.g.classList.remove("zvyrazni"); void s.g.getBBox(); s.g.classList.add("zvyrazni"); }
+  if(a==="zvyrazni"){ s.g.classList.remove("zvyrazni"); reflow(s.g); s.g.classList.add("zvyrazni"); }
   if(a==="podaj"){
-    /* vec preletí do ruky druhej postavy */
     const ciel = POZICIE[kto==="ema"?"ben":"ema"].ruka;
+    vrstvaEfekty.appendChild(s.g); getComputedStyle(s.pohyb).transform;   /* bez toho by presun nebol plynulý */
     s.pohyb.style.transform = `translate(${ciel[0]-s.vec.x}px, ${ciel[1]-s.vec.y-20}px) scale(.6)`;
   }
-  if(a==="vrat") setTimeout(()=>{ s.pohyb.style.transform = ""; }, 1300);
+  if(a==="vrat") setTimeout(()=>vratVec(s), 1300);
 }
 async function prehraj(riadky, s, id){
   nastavZaneprazdnene(true);
@@ -343,10 +336,12 @@ async function prehraj(riadky, s, id){
   finally{ if(id === beh) nastavZaneprazdnene(false); }
 }
 async function prehrajRiadky(riadky, s, id){
+  const M = akt();
   for(const r of riadky){
     if(id !== beh) return;
     const kto = kto2(r);
-    if(r.riekanka){ inaFarba(STAV[r.riekanka]); s = STAV[r.riekanka]; for(const k of ["ema","ben","bot"]) gPostava[k].classList.add("tanec"); }
+    if(r.riekanka){ s = M.STAV[r.riekanka]; inaFarba(s); pruz(s); }
+    if(r.riekanka || r.tanec) for(const k of ["ema","ben","bot"]) gPostava[k].classList.add("tanec");
     const text = vyplnText(r.en, s);
     poza(kto, r.poza);
     if(r.akcia==="podaj") akcia("podaj", s, kto);
@@ -360,14 +355,6 @@ async function prehrajRiadky(riadky, s, id){
     }
     if(!await hovor(kto, text, s, id)) return;
     if(r.akcia && r.akcia!=="podaj") akcia(r.akcia, s, kto);
-    if(r.opakuj){
-      /* pauza na zopakovanie, potom to isté ešte raz ako vzor */
-      gPostava[kto].classList.add("tvoj-rad");
-      await pockaj(pauzaNa(text));
-      if(id !== beh) return;
-      gPostava[kto].classList.remove("tvoj-rad");
-      if(!await hovor(kto, text, s, id)) return;
-    }
     await pockaj(350);
   }
   if(id === beh){
@@ -375,27 +362,121 @@ async function prehrajRiadky(riadky, s, id){
     setTimeout(()=>{ if(id===beh) { poza("ema"); poza("ben"); } }, 900);
   }
 }
-function tukVec(idVeci){
-  if(!NAST.kamarat || zaneprazdnene) return;
-  const s = STAV[idVeci];
+
+/* ---------------- miestnosť „skúmaj“ (izba): ťuky na vec v pevnom poradí krokov ---------------- */
+function tukSkumaj(s){
+  const M = s.M;
   stichni(); skryBubliny();
   const id = beh;
+  pruz(s); iskry(...stredVeci(s), [s.farba.hex, "#FFFFFF", "#FFD23F"], 8, 70);
   if(s.krok===0 && s.kola>0) inaFarba(s);
-  const riadky = SCENA.kroky[s.krok];
-  s.krok = (s.krok + 1) % SCENA.kroky.length;
+  const riadky = M.d.kroky[s.krok];
+  s.krok = (s.krok + 1) % M.d.kroky.length;
   if(s.krok===0) s.kola++;
   prehraj(riadky, s, id);
 }
-let botKrok = 0;
-function tukBot(){
-  if(!NAST.kamarat || zaneprazdnene) return;
+
+/* ---------------- miestnosť „otázky“ (trieda): kamarát sa pýta, dieťa ťukne na správnu vec ---------------- */
+const otEl = $("otazka"), otText = $("otText"), otRepro = $("otRepro"), otZnova = $("otZnova");
+function ukazOtazku(M){
+  const ot = M.ot;
+  otEl.hidden = false;
+  if(!ot || ot.hotovo){ otEl.classList.add("koniec"); otText.innerHTML = ""; return; }
+  otEl.classList.remove("koniec");
+  otText.innerHTML = zvyrazniSlova(ot.text, ot.ciel, false);
+}
+function noveKolo(M, anim){
+  M.ot = {cislo:0, hotovo:false, posledny:null, vzorPosl:null, pouzite:[]};
+  if(anim) rozdajFarby(M, true);
+  dalsiaOtazka(M, anim ? 700 : 0);
+}
+function dalsiaOtazka(M, oneskorenie){
+  const ot = M.ot, O = M.d.otazky;
+  /* v jednom kole sa vec neopakuje; ďalšia otázka sa nepýta na ten istý druh veci ako predošlá, ak sa dá */
+  let moznosti = Object.values(M.STAV).filter(s => !ot.pouzite.includes(s));
+  if(!moznosti.length) moznosti = Object.values(M.STAV).filter(s => s !== ot.posledny);
+  const inyDruh = moznosti.filter(s => !ot.posledny || s.vec.en !== ot.posledny.vec.en);
+  ot.ciel = nahodne(inyDruh.length ? inyDruh : moznosti); ot.posledny = ot.ciel; ot.pouzite.push(ot.ciel);
+  /* vzory sa striedajú, aby dieťa počulo obe otázky */
+  const vzory = O.vzory.filter(v => v !== ot.vzorPosl);
+  ot.vzor = Math.random() < .7 ? nahodne(vzory) : nahodne(O.vzory); ot.vzorPosl = ot.vzor;
+  ot.text = vyplnText(ot.vzor.en, ot.ciel); ot.zle = 0; ot.aktivna = true;
+  Object.values(M.STAV).forEach(s => s.g.classList.remove("napoveda"));
+  ukazOtazku(M);
+  stichni();
+  const id = beh;
+  nastavZaneprazdnene(true);
+  pockaj(oneskorenie || 0).then(() => { if(id===beh) polozOtazku(M, id); });
+}
+/* otázku povie druhá postava (pýta sa), reproduktor v bubline sa hýbe; text je hore v bubline */
+async function polozOtazku(M, id){
+  const ot = M.ot; if(!ot || !ot.aktivna) return;
+  const kto = kto2({kto:M.d.otazky.kto});
+  nastavZaneprazdnene(true);
+  poza(kto, "pyta"); otEl.classList.add("hovori");
+  await hovor(kto, ot.text, ot.ciel, id, true);
+  otEl.classList.remove("hovori");
+  if(id === beh){ nastavZaneprazdnene(false); setTimeout(()=>{ if(id===beh) poza(kto); }, 700); }
+}
+async function tukOtazka(s){
+  const M = s.M, ot = M.ot;
+  if(!ot || !ot.aktivna) return;
   stichni(); skryBubliny();
-  const id = beh, riadky = SCENA.bot[botKrok];
-  botKrok = (botKrok + 1) % SCENA.bot.length;
+  const id = beh;
+  if(s === ot.ciel){
+    ot.aktivna = false;
+    s.g.classList.remove("napoveda");
+    pruz(s); iskry(...stredVeci(s), [s.farba.hex, "#FFD23F", "#FFFFFF", "#7CF29B"], 16, 120);
+    otText.innerHTML = zvyrazniSlova(ot.text, s, false) + ' <span class="ok" aria-hidden="true">✓</span>';
+    await prehraj(ot.vzor.spravne, s, id);
+    if(id !== beh) return;
+    ot.cislo++;
+    if(ot.cislo >= M.d.otazky.kolo){ koniecKola(M, id); return; }
+    await pockaj(500);
+    if(id === beh) dalsiaOtazka(M);
+  }else{
+    s.g.classList.remove("pruz","zle"); reflow(s.g); s.g.classList.add("zle");
+    ot.zle++;
+    if(ot.zle >= 2) ot.ciel.g.classList.add("napoveda");
+    await prehraj(M.d.otazky.zle, s, id);
+    if(id === beh){ otRepro.classList.remove("zatras"); void otRepro.offsetWidth; otRepro.classList.add("zatras"); }
+  }
+}
+async function koniecKola(M, id){
+  M.ot.hotovo = true;
+  ukazOtazku(M);
+  konfety();
+  for(const k of ["ema","ben","bot"]) gPostava[k].classList.add("tanec");
+  await prehraj(M.d.otazky.koniec, null, id);
+  if(id === beh) for(const k of ["ema","ben","bot"]) gPostava[k].classList.remove("tanec");
+}
+otRepro.addEventListener("click", () => {
+  const M = akt(); if(!NAST.kamarat || prechod || !M.ot || !M.ot.aktivna || zaneprazdnene) return;
+  stichni(); skryBubliny(); polozOtazku(M, beh);
+});
+otZnova.addEventListener("click", () => {
+  const M = akt(); if(!NAST.kamarat || prechod) return;
+  stichni(); skryBubliny(); noveKolo(M, true);
+});
+
+/* ---------------- ťuky ---------------- */
+function tukVec(sid){
+  const M = akt();
+  if(!NAST.kamarat || zaneprazdnene || prechod) return;
+  const s = M.STAV[sid]; if(!s) return;
+  if(M.d.druh === "otazky") tukOtazka(s); else tukSkumaj(s);
+}
+const botKrok = {};
+function tukBot(){
+  const M = akt();
+  if(!NAST.kamarat || zaneprazdnene || prechod) return;
+  stichni(); skryBubliny();
+  const k = botKrok[M.id] || 0, id = beh, riadky = M.d.bot[k % M.d.bot.length];
+  botKrok[M.id] = k + 1;
+  iskry(bubPos("bot")[0], bubPos("bot")[1] + 60, ["#7CF29B","#73C2E6","#FFD23F"], 8, 60);
   prehraj(riadky, null, id);
 }
-
-/* ťuky: celá vec aj jej okolie (pointerdown je na tablete rýchlejší ako click) */
+/* pointerdown by bol na tablete rýchlejší, ale click neodpáli ťuk pri posúvaní stránky */
 svg.addEventListener("click", e => {
   const v = e.target.closest(".vec"); if(v){ tukVec(v.dataset.id); return; }
   if(e.target.closest(".bot")) { tukBot(); return; }
@@ -405,27 +486,97 @@ svg.addEventListener("keydown", e => {
   const v = e.target.closest(".vec"); if(v){ e.preventDefault(); tukVec(v.dataset.id); }
   else if(e.target.closest(".bot")){ e.preventDefault(); tukBot(); }
 });
+function nastavTabIndex(){
+  for(const id in MIEST) for(const sid in MIEST[id].STAV) MIEST[id].STAV[sid].g.setAttribute("tabindex", id===PORADIE[aktualna] ? "0" : "-1");
+}
+
+/* ---------------- miestnosti: vstup, šípky a prechod (postavy kráčajú, svet sa posunie) ---------------- */
+const SKLON = {ema:"s Emou", ben:"s Benom"};
+const sipL = $("sipL"), sipP = $("sipP");
+function obnovSipky(){
+  const l = PORADIE[aktualna-1], p = PORADIE[aktualna+1];
+  sipL.hidden = !l; sipP.hidden = !p;
+  if(l){ sipL.querySelector(".ik").innerHTML = K.IKONY[l] || ""; sipL.setAttribute("aria-label", "Do miestnosti " + SCENY[l].nazov); }
+  if(p){ sipP.querySelector(".ik").innerHTML = K.IKONY[p] || ""; sipP.setAttribute("aria-label", "Do miestnosti " + SCENY[p].nazov); }
+  const M = akt();
+  $("pokyn").textContent = M.d.pokyn;
+  svg.setAttribute("aria-label", M.d.nazov + " s Emou, Benom a robotíkom Botom");
+  if(M.d.druh === "otazky") ukazOtazku(M); else otEl.hidden = true;
+}
+/* vstup do miestnosti: prvýkrát slovenský pokyn, potom podľa druhu (pozdrav alebo otázka) */
+function vstup(){
+  const M = akt();
+  stichni();
+  const id = beh;
+  nastavZaneprazdnene(true);
+  const pokyn = !M.uvod ? M.d.pokyn_sk.replace("{s_kym}", SKLON[NAST.kamarat]) : null;
+  M.uvod = true;
+  (pokyn ? povedz(pokyn, "sk") : Promise.resolve()).then(async () => {
+    if(id !== beh) return;
+    await pockaj(300);
+    if(id !== beh) return;
+    if(M.d.druh === "otazky"){
+      nastavZaneprazdnene(false);
+      if(!M.ot) noveKolo(M, false);
+      else if(M.ot.aktivna){ ukazOtazku(M); polozOtazku(M, id); }
+      else if(!M.ot.hotovo) dalsiaOtazka(M);
+    }else{
+      prehraj([{kto:"hlavny", en:"Hello!", poza:"mava"}], null, id);
+    }
+  });
+}
+function presunBota(M, anim){
+  const [x, y, s] = M.d.bot_poz, m = gMiesto.bot, g = gPostava.bot;
+  const ciel = `translate(${x}px, ${y}px)`;
+  if(anim && MOZE_ANIM){
+    /* skok oblúkom na nové miesto */
+    const z = m.style.transform.match(/-?[\d.]+/g).map(Number);
+    const vrch = Math.min(z[1], y) - 140;
+    m.animate([{transform:m.style.transform}, {transform:`translate(${(z[0]+x)/2}px, ${vrch}px)`}, {transform:ciel}], {duration:750, easing:"ease-in-out"});
+  }
+  m.style.transform = ciel;
+  g.setAttribute("transform", `scale(${s})`);
+}
+async function chodDo(novy){
+  if(!NAST.kamarat || prechod || novy < 0 || novy >= PORADIE.length || novy === aktualna) return;
+  prechod = true;
+  stichni(); skryBubliny(); otEl.hidden = true;
+  sipL.hidden = sipP.hidden = true;
+  const smer = novy > aktualna ? 1 : -1;
+  /* postavy sa otočia smerom chôdze a kráčajú; Bot poskakuje; svet sa posunie (miestnosti sú vedľa seba) */
+  for(const k of ["ema","ben","bot"]){ gPostava[k].classList.add("ide"); gPostava[k].style.setProperty("--smer", smer); }
+  await pockaj(380);
+  aktualna = novy;
+  svet.style.transform = `translateX(${-novy*1200}px)`;
+  history.replaceState(null, "", "#" + PORADIE[novy]);
+  await pockaj(1850);
+  presunBota(akt(), true);
+  await pockaj(500);
+  for(const k of ["ema","ben","bot"]) gPostava[k].classList.remove("ide");
+  prechod = false;
+  nastavTabIndex(); obnovSipky();
+  vstup();
+}
+sipL.addEventListener("click", () => chodDo(aktualna - 1));
+sipP.addEventListener("click", () => chodDo(aktualna + 1));
+document.addEventListener("keydown", e => {
+  if(e.target.closest && e.target.closest("input,textarea,select,details")) return;
+  if(e.key === "ArrowLeft") chodDo(aktualna - 1);
+  if(e.key === "ArrowRight") chodDo(aktualna + 1);
+});
 
 /* ---------------- štart: výber kamaráta ---------------- */
-const SKLON = {ema:"s Emou", ben:"s Benom"};
 for(const kto of ["ema","ben"]){
   const b = $(kto==="ema"?"volEma":"volBen");
-  b.innerHTML = `<svg viewBox="20 8 100 100" aria-hidden="true">${postavaSVG(kto).replace('class="kruh"','class="kruh" display="none"')}</svg>${POSTAVY[kto].meno}`;
+  b.innerHTML = `<svg viewBox="20 8 100 100" aria-hidden="true">${K.postava(kto).replace('class="kruh"','class="kruh" display="none"')}</svg>${POSTAVY[kto].meno}`;
   b.addEventListener("click", () => zacni(kto));
 }
 function zacni(kto){
   NAST.kamarat = kto; ulozNast();
   $("start").hidden = true;
-  stichni();
-  const id = beh;
-  const veta = "Ťukaj na veci a opakuj " + SKLON[kto] + ".";
-  $("pokyn").textContent = veta;
-  nastavZaneprazdnene(true);
-  povedz(veta, "sk").then(async ()=>{
-    if(id!==beh) return;
-    await pockaj(300);
-    prehraj([{kto:"hlavny", en:"Hello!", poza:"mava"}], null, id);
-  });
+  for(const id in MIEST) MIEST[id].uvod = false;
+  obnovSipky();
+  vstup();
 }
 $("btnZmen").addEventListener("click", () => { stichni(); skryBubliny(); $("start").hidden = false; $("info").open = false; window.scrollTo(0,0); });
 
@@ -437,6 +588,10 @@ function obnovTlacidla(){
 document.querySelectorAll("[data-tempo]").forEach(b=>b.addEventListener("click", ()=>{ NAST.tempo = +b.dataset.tempo; ulozNast(); obnovTlacidla(); }));
 document.querySelectorAll("[data-rola]").forEach(b=>b.addEventListener("click", ()=>{ NAST.rola = b.dataset.rola==="1"; ulozNast(); obnovTlacidla(); }));
 obnovTlacidla();
+obnovSipky(); sipL.hidden = sipP.hidden = true;   /* šípky až po výbere kamaráta */
+otEl.hidden = true;
+/* svet sa posúva plynulo až po prvom vykreslení (pri otvorení s #trieda bez posunu) */
+requestAnimationFrame(() => requestAnimationFrame(() => svet.classList.add("plynule")));
 /* štart sa ukáže vždy (prvý ťuk zároveň odomkne hlas na iPade) */
 NAST.kamarat = null;
 })();
