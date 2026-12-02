@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ťukaj a povedz · Prváčik doma</title>
-<meta name="description" content="Angličtina pre prvákov po frázach: dieťa ťuká na veci v detskej izbe, Ema a Ben o nich hovoria krátkymi vetami a dieťa ich opakuje.">
+<meta name="description" content="Angličtina pre prvákov po frázach: v detskej izbe dieťa ťuká na veci a opakuje krátke vety po Eme a Benovi, v triede počúva otázky a ťukne na správnu vec.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="pismo.css">
 <link rel="stylesheet" href="hlavicka.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikony/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikony/ikona-180.png">
-<link rel="stylesheet" href="tukaj.css?v=5">
+<link rel="stylesheet" href="tukaj.css?v=6">
 </head>
 <body>
 <div class="tk-wrap">
@@ -19,7 +19,10 @@
     <a class="hl-spat" href="./">← Prváčik doma</a>
     <div class="hl-r"><span class="hl-tag">Angličtina</span><h1>Ťukaj a povedz</h1></div>
     <details class="hl-info" id="info"><summary>Pre rodiča</summary>
-      <p>Dieťa ťuká na veci v izbe a opakuje vety po kamarátovi (Ema alebo Ben). Kým postava hovorí, ďalšie ťuky čakajú. Ťuky na tú istú vec idú vždy v rovnakom poradí: <i>It's a book.</i> → <i>It's a blue book.</i> → otázka na farbu a odpoveď → podanie veci. Vec potom zmení farbu. Vetu si dieťa vypočuje znova ďalším ťukom alebo ju počuje pri inej veci. Od tretieho kola kamarát odpoveď na farbu najprv nepovie a nechá ju na dieťa. Ťuk na robotíka Bota: predstavenie a krátka riekanka. Nič sa nenahráva ani neposiela, nič sa nehodnotí.</p>
+      <p>Hra má dve miestnosti, medzi nimi sa prechádza šípkami hore vľavo a vpravo (postavy prejdú do vedľajšej miestnosti).</p>
+      <p><b>Detská izba:</b> dieťa ťuká na veci a opakuje vety po kamarátovi (Ema alebo Ben). Kým postava hovorí, ďalšie ťuky čakajú. Ťuky na tú istú vec idú vždy v rovnakom poradí: <i>It's a book.</i> → <i>It's a blue book.</i> → otázka na farbu a odpoveď → podanie veci. Vec potom zmení farbu. Od tretieho kola kamarát odpoveď na farbu najprv nepovie a nechá ju na dieťa.</p>
+      <p><b>Trieda:</b> druhá postava sa pýta, napríklad <i>Show me the red pencil.</i> alebo <i>Where is the blue book?</i> Otázka je napísaná hore, ťuk na reproduktor ju prečíta znova. Dieťa ťukne na vec. Pri správnej veci kamarát povie <i>Here it is!</i> alebo <i>It's a red pencil.</i> Pri inej veci povie, čo to je, a po druhom omyle sa správna vec jemne rozžiari. Po šiestich otázkach krátka oslava a tlačidlo na nové kolo (veci dostanú iné farby). Body ani čas sa nepočítajú.</p>
+      <p>Ťuk na robotíka Bota: predstavenie a krátka riekanka. Nič sa nenahráva ani neposiela, nič sa nehodnotí.</p>
       <div class="tk-nast">
         <div class="tk-seg" role="group" aria-label="Tempo hlasu">
           <span>Tempo</span>
@@ -38,6 +41,13 @@
   </header>
   <div class="tk-oznam" id="oznam" hidden></div>
   <main class="tk-scena" id="scena">
+    <div class="tk-ot" id="otazka" hidden>
+      <button type="button" class="tk-repro" id="otRepro" aria-label="Prečítať otázku znova"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 H14 L23 7 V33 L14 25 H7 Z" fill="currentColor"/><path class="vl v1" d="M27.5 15 Q31 20 27.5 25" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path class="vl v2" d="M31.5 10.5 Q38 20 31.5 29.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+      <span class="tk-ot-text" id="otText" aria-live="polite"></span>
+      <button type="button" class="tk-znova" id="otZnova" aria-label="Nové kolo otázok"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30.5 14 A12 12 0 1 0 32 22" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M33.5 6.5 V15.5 H24.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button type="button" class="tk-sip vlavo" id="sipL" hidden><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"></svg></button>
+    <button type="button" class="tk-sip vpravo" id="sipP" hidden><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"></svg><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <svg id="svg" viewBox="0 0 1200 700" role="img" aria-label="Detská izba s Emou, Benom a robotíkom Botom"></svg>
     <div class="tk-start" id="start">
       <p class="tk-otazka">S kým sa chceš hrať?</p>
@@ -47,9 +57,10 @@
       </div>
     </div>
   </main>
-  <p class="tk-pokyn" id="pokyn">Ťukni na vec v izbe alebo na robotíka.</p>
+  <p class="tk-pokyn" id="pokyn">Vyber si kamaráta.</p>
 </div>
-<script src="anj-sceny.js?v=2"></script>
-<script src="tukaj.js?v=8"></script>
+<script src="anj-sceny.js?v=3"></script>
+<script src="tukaj-kresby.js?v=1"></script>
+<script src="tukaj.js?v=9"></script>
 </body>
 </html>

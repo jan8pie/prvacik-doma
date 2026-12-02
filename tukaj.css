@@ -27,24 +27,45 @@ h1{font-family:var(--f-head);font-weight:700}
 .tk-seg button:focus-visible,.tk-zmen:focus-visible,.tk-volba button:focus-visible{outline:3px solid var(--anj);outline-offset:2px}
 
 .tk-scena{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#E6F0FB}
-.tk-scena svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.tk-scena > svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .tk-pokyn{margin:0;color:var(--muted);text-align:center}
+
+/* svet: miestnosti vedľa seba, kamera sa posúva (pri otvorení s #trieda bez posunu, preto .plynule až po vykreslení) */
+.svet.plynule{transition:transform 1.8s cubic-bezier(.55,.05,.35,1)}
+.miesto{transition:none}
 
 /* veci a postavy */
 .vec,.bot,.postava{cursor:pointer}
 svg.caka .vec,svg.caka .bot{cursor:wait}
-.vec .tvar{transition:transform .25s ease}
-.vec:hover .tvar{transform:scale(1.04)}
+.vec .tvar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s ease}
+.vec:hover .tvar{transform:scale(1.05)}
 .vec.zvyrazni .tvar{animation:tk-pulz .7s ease 2}
 @keyframes tk-pulz{50%{transform:scale(1.18)}}
+/* ťuk: vec pruží (stlačí sa a vyskočí) */
+.vec.pruz .tvar{animation:tk-pruz .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes tk-pruz{0%{transform:scale(1,1)}20%{transform:scale(1.16,.82)}45%{transform:translateY(-14%) scale(.92,1.1)}70%{transform:translateY(0) scale(1.05,.95)}100%{transform:scale(1,1)}}
+/* zlý ťuk v triede: vec zatrasie hlavou „nie“ */
+.vec.zle .tvar{animation:tk-trasa .5s ease}
+@keyframes tk-trasa{20%{transform:translateX(-7%) rotate(-4deg)}40%{transform:translateX(6%) rotate(3deg)}60%{transform:translateX(-4%)}80%{transform:translateX(2%)}}
+/* nové kolo: vec sa stiahne a s novou farbou sa vráti */
+.vec.puf .tvar{animation:tk-puf .5s ease}
+@keyframes tk-puf{45%{transform:scale(.35) rotate(-10deg)}100%{transform:scale(1)}}
+/* nápoveda po druhom omyle: žltá plocha okolo správnej veci */
+.vec .hit{transition:fill .3s}
+.vec.napoveda .hit{fill:#FFD23F;fill-opacity:.32;stroke:#F2B705;stroke-width:5;stroke-dasharray:14 9;animation:tk-napoveda 1.1s ease-in-out infinite}
+@keyframes tk-napoveda{50%{fill-opacity:.12}}
 .vec .pohyb{transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.4,.1,.3,1)}
 .vec .farba{transition:fill .35s ease}
-.postava .telo{transition:transform .2s}
+.vec:focus,.bot:focus{outline:none}
+.vec:focus-visible .hit{stroke:#24865A;stroke-width:5}
+.bot:focus-visible .telo-bot{outline:4px solid #24865A;outline-offset:4px}
+
+/* postavy: pokojné dýchanie, pri reči poskakujú, pri chôdzi kráčajú */
+.postava .telo{transform-box:fill-box;transform-origin:50% 100%;animation:tk-dych 3.6s ease-in-out infinite}
+@keyframes tk-dych{50%{transform:scaleY(.985) translateY(1px)}}
 .postava.hovori .telo{animation:tk-hop .5s ease-in-out infinite alternate}
 @keyframes tk-hop{to{transform:translateY(-6px)}}
 .usta-o{display:none}
-.vec:focus,.bot:focus{outline:none}
-.vec:focus-visible .tvar,.bot:focus-visible .telo-bot{outline:4px solid #24865A;outline-offset:4px}
 .postava.hovori .usta-o{display:block;animation:tk-usta .28s steps(2) infinite}
 .postava.hovori .usta-z{display:none}
 @keyframes tk-usta{50%{opacity:0}}
@@ -59,9 +80,30 @@ svg.caka .vec,svg.caka .bot{cursor:wait}
 .postava.tvoj-rad .kruh{display:block}
 .kruh{display:none;transform-box:fill-box;transform-origin:center;animation:tk-kruh 1s ease-in-out infinite}
 @keyframes tk-kruh{50%{transform:scale(1.12);opacity:.55}}
+.bot .telo-bot{transform-box:fill-box;transform-origin:50% 100%}
 .bot.hovori .bot-oci{animation:tk-usta .3s steps(2) infinite}
 .bot.hovori .anten{fill:#7CF29B}
-.bot.tanec .telo-bot,.postava.tanec .telo{animation:tk-hop .38s ease-in-out infinite alternate}
+.bot.hovori .telo-bot{animation:tk-bot-rec .4s ease-in-out infinite alternate}
+@keyframes tk-bot-rec{to{transform:rotate(3deg) translateY(-3px)}}
+.bot.tanec .telo-bot,.postava.tanec .telo{animation:tk-tanec .38s ease-in-out infinite alternate}
+@keyframes tk-tanec{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+
+/* chôdza do vedľajšej miestnosti: nohy a ruky sa striedajú, telo sa hojdá, Bot poskakuje */
+.noha{transform-box:fill-box;transform-origin:50% 0}
+.postava.ide .telo{animation:tk-krok-telo .26s ease-in-out infinite alternate}
+@keyframes tk-krok-telo{to{transform:translateY(-5px)}}
+.postava.ide .nl,.postava.ide .rp{animation:tk-krok .52s ease-in-out infinite alternate}
+.postava.ide .np,.postava.ide .rl{animation:tk-krok .52s ease-in-out infinite alternate-reverse}
+@keyframes tk-krok{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.postava.ide .tien-p{animation:tk-tien .26s ease-in-out infinite alternate}
+@keyframes tk-tien{to{opacity:.1}}
+.bot.ide .telo-bot{animation:tk-skok .3s ease-in-out infinite alternate}
+@keyframes tk-skok{from{transform:translateY(0) scale(1.06,.94)}to{transform:translateY(-16px) scale(.96,1.04)}}
+
+/* oblaky za oknom pomaly plávajú */
+.oblak{animation:tk-oblak 16s ease-in-out infinite alternate}
+.oblak.o2{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes tk-oblak{to{transform:translateX(70px)}}
 
 /* bubliny */
 .bub{pointer-events:none;transition:opacity .25s}
@@ -69,16 +111,61 @@ svg.caka .vec,svg.caka .bot{cursor:wait}
 .bub rect{fill:#FFFFFF;stroke:#1F2433;stroke-width:4}
 .bub path{fill:#FFFFFF;stroke:#1F2433;stroke-width:4;stroke-linejoin:round}
 .bub text{font-family:var(--f-word);font-size:38px;font-weight:700;fill:#1F2433}
+.efekty rect{pointer-events:none}
+
+/* otázka v triede: bublina hore s reproduktorom */
+.tk-ot{position:absolute;z-index:2;top:2.4%;left:50%;transform:translateX(-50%);max-width:min(64%, 680px);display:flex;align-items:center;gap:12px;
+  background:#FFFFFF;color:#1F2433;border:3px solid #1F2433;border-radius:20px;padding:6px 18px 6px 8px;box-shadow:0 5px 0 rgba(31,36,51,.18);
+  font-family:var(--f-word);font-weight:700;font-size:clamp(17px, 2.7vw, 31px);line-height:1.2;animation:tk-ot-in .35s ease}
+@keyframes tk-ot-in{from{transform:translate(-50%, -14px);opacity:0}}
+.tk-ot u{text-decoration-thickness:3px;text-underline-offset:4px}
+.tk-ot .ok{color:#24865A}
+.tk-repro,.tk-znova{flex:none;display:grid;place-items:center;width:clamp(42px, 5.4vw, 60px);height:clamp(42px, 5.4vw, 60px);border-radius:50%;border:none;
+  background:#24865A;color:#FFFFFF;cursor:pointer;padding:0;box-shadow:0 3px 0 #17603F}
+.tk-repro svg,.tk-znova svg{width:66%;height:66%}
+.tk-repro:active,.tk-znova:active{transform:translateY(2px);box-shadow:0 1px 0 #17603F}
+.tk-repro:focus-visible,.tk-znova:focus-visible,.tk-sip:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
+.tk-ot.hovori .vl{animation:tk-vlna .7s ease-in-out infinite}
+.tk-ot.hovori .v2{animation-delay:.18s}
+@keyframes tk-vlna{50%{opacity:.25}}
+.tk-repro.zatras{animation:tk-zatras .6s ease 2}
+@keyframes tk-zatras{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.tk-znova{display:none;background:#F28C1E;box-shadow:0 3px 0 #B5600E;width:clamp(56px, 7vw, 76px);height:clamp(56px, 7vw, 76px);animation:tk-znova 1.4s ease-in-out infinite}
+@keyframes tk-znova{50%{transform:scale(1.1) rotate(-20deg)}}
+.tk-ot.koniec{padding:6px;gap:0;border-radius:50%}
+.tk-ot.koniec .tk-repro,.tk-ot.koniec .tk-ot-text{display:none}
+.tk-ot.koniec .tk-znova{display:grid}
+
+/* šípky do vedľajšej miestnosti: hore vľavo a vpravo, s ikonkou miestnosti */
+.tk-sip{position:absolute;z-index:2;top:2.4%;display:flex;align-items:center;gap:2px;height:clamp(46px, 6.6vw, 74px);padding:0 10px;border-radius:999px;
+  border:3px solid #1F2433;background:#FFFFFF;color:#1F2433;cursor:pointer;box-shadow:0 4px 0 rgba(31,36,51,.2)}
+.tk-sip.vlavo{left:1.6%;animation:tk-sip-l 2.6s ease-in-out infinite}
+.tk-sip.vpravo{right:1.6%;animation:tk-sip-p 2.6s ease-in-out infinite}
+.tk-sip .sp{width:clamp(22px, 3vw, 34px);height:clamp(22px, 3vw, 34px)}
+.tk-sip .ik{width:clamp(26px, 3.8vw, 44px);height:clamp(26px, 3.8vw, 44px)}
+.tk-sip:hover{background:#F2FBF5}
+.tk-sip:active{transform:translateY(2px)}
+@keyframes tk-sip-l{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(-6px)}}
+@keyframes tk-sip-p{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(6px)}}
 
 /* štart */
 [hidden]{display:none !important}
-.tk-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(230,240,251,.86);padding:16px}
+.tk-start{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(230,240,251,.86);padding:16px}
 .tk-otazka{font-family:var(--f-head);font-weight:700;font-size:clamp(20px,3.6vw,30px);margin:0;color:#1C2633}
 .tk-volba{display:flex;gap:clamp(12px,4vw,40px)}
 .tk-volba button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#FFFFFF;border:3px solid #1F2433;border-radius:20px;padding:10px 14px 8px;cursor:pointer;font-family:var(--f-head);font-weight:700;font-size:clamp(18px,3vw,24px);color:#1C2633}
 .tk-volba button:hover{border-color:#24865A}
 .tk-volba svg{width:clamp(80px,14vw,130px);height:auto}
+.tk-volba .telo{animation:none}
 
+/* úzky displej (telefón na výšku): otázka nad scénou, nie cez ňu */
+@media (max-width: 640px){
+  .tk-ot{position:static;transform:none;max-width:none;margin:62px 8px 8px;justify-content:flex-start;animation:none}
+  .tk-ot.koniec{margin-inline:auto;width:max-content}
+}
+
+/* Zníženie pohybu v zariadení: vypnú sa len ozdoby (dýchanie, žmurkanie, oblaky, poskakovanie šípok).
+   Chôdza, posun miestností a pruženie vecí ostávajú, lebo ukazujú, čo sa deje (poučenie z hry s kockami). */
 @media (prefers-reduced-motion: reduce){
-  *{animation:none !important;transition:none !important}
+  .postava .telo,.oci,.oblak,.tk-sip,.tk-znova,.kruh{animation:none !important}
 }
