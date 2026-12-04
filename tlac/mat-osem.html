@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><title>Číslo 8 – pracovný list na týždeň (3 úrovne)</title>
+<link rel="stylesheet" href="list.css">
+<style>
+  .rady{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+  .rady>div{display:flex;gap:1.2mm;justify-content:center}
+  .rady span{width:11mm;height:11mm;border:1.4px solid #111;border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  .rady span.p{border-style:dashed}
+  .spolu{display:flex;flex-direction:column;gap:2.5mm}
+  .spolu>div{display:flex;align-items:center;gap:2mm;font-size:24px;font-weight:700}
+  .spolu .pic{width:10mm;height:10mm;stroke-width:5}
+  .spolu .sk{display:flex;gap:.6mm}
+  .spolu .eq{margin-left:auto;display:flex;align-items:center;gap:1.5mm;white-space:nowrap}
+  .spolu .okno{width:10.5mm;height:10.5mm}
+  .kocky-rad{display:flex;justify-content:space-around}
+  .kocky-rad>div{display:flex;flex-direction:column;align-items:center;gap:2mm;font-size:23px;font-weight:700}
+  .kocky-rad .eq{display:flex;align-items:center;gap:1.2mm;white-space:nowrap}
+  .kocky-rad .okno{width:10mm;height:10mm}
+  .priklady{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm 6mm}
+  .priklady>div{display:flex;align-items:center;gap:1.5mm;font-size:25px;font-weight:700;white-space:nowrap}
+  .priklady .okno{width:11mm;height:11mm}
+  .hadanky{display:flex;flex-direction:column;gap:1.6mm}
+  .hadanky>div{display:flex;align-items:center;gap:4mm;font-size:18px;font-weight:700;border-bottom:1px dotted #bbb;padding-bottom:1.2mm}
+  .hadanky>div:last-child{border:none;padding-bottom:0}
+  .hadanky .tx{flex:1}
+  .trojica{display:flex;align-items:center;gap:8mm}
+  .trojica .priklady{flex:1;grid-template-columns:1fr 1fr;gap:3mm 5mm}
+  .trojica .priklady>div{font-size:22px}
+  .trojica .priklady .okno{width:10mm;height:10mm}
+  .bus{display:flex;align-items:center;gap:6mm}
+  .bus .eq{margin-left:auto;display:flex;align-items:center;gap:1.5mm;font-size:24px;font-weight:700}
+  .bus .eq .okno{width:10.5mm;height:10.5mm}
+  .pyr-rad{display:flex;justify-content:space-around}
+  .pyr{display:flex;flex-direction:column;align-items:center;gap:1mm}
+  .pyr>div{display:flex;gap:1mm}
+  .pyr span{width:13mm;height:10mm;border:1.4px solid #111;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700}
+  .pyr span.p{border-style:dashed}
+  .znak .okno{width:9mm;height:9mm}
+  .chyba{display:flex;flex-direction:column;gap:2mm}
+  .chyba>div{display:flex;gap:2.5mm;font-size:24px;font-weight:700;justify-content:center}
+
+  .domina{display:flex;justify-content:space-around;align-items:flex-end}
+  .domina>div{display:flex;flex-direction:column;align-items:center;gap:2mm;font-size:20px;font-weight:700}
+  .domina .okno{width:10.5mm;height:10.5mm}
+  .veze{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}
+  .veze>div{display:flex;align-items:center;gap:4mm;justify-content:center}
+  .veze .okno{width:10.5mm;height:10.5mm}
+  .vrec .pic.vr{width:14mm;height:14mm}
+  .linka7{display:flex;gap:6mm;align-items:center}
+  .linka7 .prazdne7{flex:1;height:24mm;border-bottom:1.4px solid #111}
+  .tab7{display:flex;align-items:center;gap:4mm}
+  .tab7 .cel{width:14mm;height:14mm;border:2px solid #111;border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+  .tab7 table{border-collapse:collapse}
+  .tab7 td{width:11mm;height:11mm;border:1.4px solid #111;text-align:center;font-size:22px;font-weight:700}
+  .tab7 td.p{border-style:dashed}
+  .rovn{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm}
+  .rovn>div{display:flex;align-items:center;gap:1.5mm;font-size:24px;font-weight:700;white-space:nowrap}
+  .rovn .okno{width:11mm;height:11mm}
+  .chytak{display:flex;flex-direction:column;gap:3mm;font-size:19px;font-weight:700}
+  .chytak .r{display:flex;align-items:center;gap:3mm}
+  .chytak .an{display:flex;gap:2mm;font-size:15px}
+  .chytak .an span{border:1.4px solid #111;border-radius:99px;padding:.3mm 3mm}
+  .chytak .okno{width:10.5mm;height:10.5mm}
+
+  .dom8{display:flex;justify-content:space-around;align-items:flex-end}
+  .os8{display:flex;justify-content:center}
+  .hody{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm 6mm}
+  .hody>div{display:flex;align-items:center;gap:2mm;justify-content:center;font-size:22px}
+</style></head>
+<body>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 1 – ĽAHŠIE                                                     -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="1">
+  <header class="hlava" data-predmet="Matematika">Osem nôh pavúka</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Spočítaj a napíš, koľko ich je. Zakrúžkuj riadky, v ktorých je 8.</span></div>
+    <div class="plocha spolu">
+      <div><span class="sk"><i o="jahoda" n="8"></i></span><span class="eq"><span class="okno"></span></span></div><div><span class="sk"><i o="oriesok" n="7"></i></span><span class="eq"><span class="okno"></span></span></div><div><span class="sk"><i o="hviezda" n="8"></i></span><span class="eq"><span class="okno"></span></span></div><div><span class="sk"><i o="kvet" n="6"></i></span><span class="eq"><span class="okno"></span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Zakrúžkuj domina, ktoré majú spolu 8 bodiek.</span></div>
+    <div class="plocha dom8">
+      <i domino="4 4"></i><i domino="5 2"></i><i domino="6 2"></i><i domino="1 6"></i><i domino="3 5"></i>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Pavúk lezie po číselnej osi. Dopíš čísla, ktoré chýbajú.</span></div>
+    <div class="plocha os8"><i os="0 8" skry="2 5 7"></i></div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Obťahuj osmičky. Potom napíš osmičky sama alebo sám.</span></div>
+    <div class="plocha linka7"><i obtiahni="8" w="64"></i><i obtiahni="8" w="64"></i><span class="prazdne7"></span></div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> List patrí k celému týždňu, netreba ho urobiť naraz. Pri rátaní nech dieťa ukazuje prstom na každý obrázok a škrtne si ho. Osmička sa píše bez zdvihnutia ceruzky: začína sa hore, ide doľava dolu a späť hore.
+      <b>Riešenie:</b> 1 – 8, 7, 8, 6 (zakrúžkované jahody a hviezdy) · 2 – 4 a 4, 6 a 2, 3 a 5 · 3 – 2, 5, 7.
+      <span class="std">MAT-CO-1 · ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 2 – BEŽNÉ                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="2">
+  <header class="hlava" data-predmet="Matematika">Počítame do osem</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Dopíš číslo do okienka.</span></div>
+    <div class="plocha priklady">
+      <div>5 + 3 = <span class="okno"></span></div>
+      <div>8 − 2 = <span class="okno"></span></div>
+      <div>4 + <span class="okno"></span> = 8</div>
+      <div>8 − <span class="okno"></span> = 3</div>
+      <div>6 + 2 = <span class="okno"></span></div>
+      <div>8 − 8 = <span class="okno"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Porovnaj. Napíš znak &lt;, &gt; alebo =.</span></div>
+    <div class="plocha priklady">
+      <div>4 + 4 <span class="okno"></span> 8</div>
+      <div>8 − 1 <span class="okno"></span> 6</div>
+      <div>3 + 3 <span class="okno"></span> 8</div>
+      <div>7 + 1 <span class="okno"></span> 8</div>
+      <div>8 − 4 <span class="okno"></span> 5</div>
+      <div>2 + 5 <span class="okno"></span> 8</div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Na stromčeku viselo 8 zvončekov. 2 zvončeky spadli. Koľko zvončekov ešte visí? Napíš príklad.</span></div>
+    <div class="plocha bus">
+      <span class="sk"><i o="zvoncek" n="8" class="s"></i></span>
+      <span class="eq"><span class="okno"></span> − <span class="okno"></span> = <span class="okno"></span></span>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Rozlož číslo 8 na dve časti. Hore a dole je spolu vždy 8. Dopíš prázdne políčka.</span></div>
+    <div class="plocha tab7"><span class="cel">8</span><table><tr><td>0</td><td>1</td><td class="p"></td><td>3</td><td class="p"></td><td>5</td><td class="p"></td><td>7</td><td>8</td></tr><tr><td class="p"></td><td>7</td><td>6</td><td class="p"></td><td>4</td><td class="p"></td><td>2</td><td class="p"></td><td>0</td></tr></table></div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> List patrí k celému týždňu, stačia jedna alebo dve úlohy denne. Pri príkladoch s okienkom v strede pomôže otázka „koľko chýba do ôsmich?“. Pri porovnávaní najprv vypočítajte ľavú stranu.
+      <b>Riešenie:</b> 1 – 8, 6, 4, 5, 8, 0 · 2 – =, &gt;, &lt;, =, &lt;, &lt; · 3 – 8 − 2 = 6 · 4 – dole 8, hore 2, dole 5, hore 4, dole 3, hore 6, dole 1.
+      <span class="std">MAT-CO-3 · ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 3 – VÝZVA                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="3">
+  <header class="hlava" data-predmet="Matematika">Osmičková výzva</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Pyramída: číslo v políčku je súčet dvoch čísel pod ním. Dopíš prázdne políčka.</span></div>
+    <div class="plocha pyr-rad">
+      <div class="pyr"><div><span>8</span></div><div><span class="p"></span><span class="p"></span></div><div><span>1</span><span>3</span><span>1</span></div></div><div class="pyr"><div><span class="p"></span></div><div><span>5</span><span class="p"></span></div><div><span>3</span><span>2</span><span>1</span></div></div><div class="pyr"><div><span>9</span></div><div><span>5</span><span class="p"></span></div><div><span class="p"></span><span>3</span><span>1</span></div></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Hodíš dvoma kockami a spolu padne 8. Nakresli bodky pre všetky možnosti. Koľko ich je?</span></div>
+    <div class="plocha" style="display:flex;flex-direction:column;gap:3mm">
+      <div class="hody"><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div><div><i kocka="" class="m"></i><b>+</b><i kocka="" class="m"></i></div></div>
+      <div class="hadanky"><div><span class="tx">Počet možností:</span><span class="okno"></span></div></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Myslím si číslo. Uhádneš ho?</span></div>
+    <div class="plocha hadanky">
+      <div><span class="tx">Keď k nemu pridám 5, mám 8.</span><span class="okno"></span></div>
+      <div><span class="tx">Keď od neho uberiem 3, mám 5.</span><span class="okno"></span></div>
+      <div><span class="tx">Je o 1 väčšie ako 8.</span><span class="okno"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Chyták: robot Bip hovorí: „4 + 4 je viac ako 5 + 3.“ Má pravdu?</span></div>
+    <div class="plocha chytak">
+      <div class="r">Zakrúžkuj: <span class="an"><span>áno</span><span>nie</span></span></div>
+      <div class="r">4 + 4 = <span class="okno"></span> &nbsp; 5 + 3 = <span class="okno"></span></div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> Výzva je pre deti, ktoré osmičku už rátajú bez prstov. Pyramídu riešte zdola. V úlohe 2 pomôže postupovať po poriadku: na prvej kocke 1, 2, 3… a hľadať, koľko musí byť na druhej. Jednotka nejde, na kocke nie je 7. Posledná pyramída a hádanka idú o krok ďalej, k 9.
+      <b>Riešenie:</b> 1 – 4 a 4 · 5, 3 a navrchu 8 · 4 a dole 2 · 2 – 2 + 6, 3 + 5, 4 + 4, 5 + 3, 6 + 2, spolu 5 (ak nezáleží na poradí kociek, tak 3) · 3 – 3, 8, 9 · 4 – nie, oboje je 8.
+      <span class="std">MAT-CO-3 · ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<script src="obrazky.js"></script><script src="nastroje.js"></script>
+</body></html>
