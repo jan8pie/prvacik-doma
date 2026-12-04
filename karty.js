@@ -40,6 +40,172 @@ window.KARTY = [
    ========================================================= */
 
 /* =========================================================
+   TÝŽDEŇ 7. – 13. 12. 2026
+   Jan 4. 12.: trieda začala U, u (Šlabikár s. 52 – 53, Písanka 2 u, U) a preberá číslo 8,
+   od budúceho týždňa 9. Sada: U (prvá hláska, čítanie slov a viet, hláska v slove),
+   8 v pondelok s listom, 9 v stredu, prsty do vrecka. ANJ: riekanka do 9, farby
+   na stromčeku, How old are you? Piatok opakovanie MAT, sobota kniha týždňa.
+   mat-skaceme-6 (do 6) vrátená na 13. 11., kam patrí učivom.
+   ========================================================= */
+
+/* ---------- 12. 12. 2026 (sobota, víkendová rodinná karta) ---------- */
+{ id:"sjl-kniha-tyzdna-2", datum:"2026-12-12", predmet:"SJL", obr:"📖", kod:"SJL-RU-1",
+  nazov:"Kniha týždňa: ako sa cíti ten, o kom je kniha?",
+  uvod:"Zimné večery sú na knihy ako stvorené. Dieťa si vyberie akúkoľvek knihu, vy čítate a na niektorých stranách sa spýtate: Ako sa teraz cíti? Podľa čoho to vidíš? Rozprávať má hlavne dieťa.",
+  meta:["spolu s rodičom","10 – 15 minút","akákoľvek kniha"],
+  stdn:"ŠVP SJL, Čítanie s porozumením: „predvídanie z počutého a prečítaného umeleckého textu a z ilustrácie“",
+  bloky:[
+    {typ:"spolu", text:"Pred čítaním si spolu prezrite obal a hádajte, či bude kniha veselá, alebo smutná. Pri čítaní sa zastavte najviac raz na dvojstranu a položte jednu otázku z rozhovoru nižšie. Väčšinu strán len čítajte. Keď v knihe uvidíte krátke slovo len zo známych písmen (a, je, sú, má, mama), ukážte ho prstom a nechajte dieťa, nech ho prečíta. Po čítaní stačí jedna otázka: Čo sa ti páčilo najviac?"},
+    {typ:"rozhovor", zacni:"„Pozri na obal. Ja si myslím, že táto kniha bude veselá. Čo myslíš ty?“",
+     otazky:["Čo všetko vidíš na tomto obrázku? Ukážeš mi, kde je ten, o kom je kniha?","Ako sa teraz cíti? Podľa čoho to vidíš? Čo sa stane, keď otočíme stranu?","Komu by si túto knihu požičal a prečo?"],
+     preteba:"Nie je to skúšanie: keď dieťa nevie, povedzte odpoveď sami a čítajte ďalej. Tú istú knihu pokojne čítajte znova, knihy sa dajú požičať aj v školskej alebo obecnej knižnici."}
+  ]},
+
+/* ---------- 11. 12. 2026 (piatok, opakovanie) ---------- */
+{ id:"mat-co-uz-viem-rad-nula", datum:"2026-12-11", predmet:"MAT", obr:"🐸", kod:"MAT-CO-2",
+  nazov:"Čo už viem: rad čísel, nula a autobus",
+  uvod:"Opakovanie z novembra: žabka vynechala kameň, nula, keď nič nezostane, a autobus, kde ľudia vystupujú a nastupujú. Tri krátke hádanky a hra na porovnávanie.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“",
+  bloky:[
+    {typ:"hadanka", text:"Žabka skáče po kameňoch s číslami 3, 4, 5 a 7 a jeden kameň vynechala. Ktorý?", odpoved:"Kameň 6 🐸"},
+    {typ:"hadanka", text:"Mám 3 jablká a všetky zjem. Koľko jabĺk mi zostane?", odpoved:"Žiadne. Nula 🍎"},
+    {typ:"hadanka", text:"V autobuse sedí 5 ľudí. Na zastávke 2 vystúpia a 1 nastúpi. Koľko ľudí je teraz v autobuse?", odpoved:"4 ľudia 🚌"},
+    {typ:"aktivita", text:"Porovnaj sušienky na tanieroch. Kde je viac?",
+     hra:{druh:"porovnaj", urovne:[["●","Ľahšie"],["●●","Bežné"],["●●●","Výzva"]], predvolena:1, kol:4}},
+    {typ:"rozhovor", zacni:"„Ja som si dnes spomenul, ako sa píše nula. A ty si si na čo spomenul?“",
+     otazky:["Čo z toho ti išlo najľahšie?","Čo si musel ešte skúsiť? Čo ti pomohlo?","Čo by si chcel ešte trénovať? Vymysli si na to úlohu pre mňa."],
+     preteba:"Opakovanie je hra, nie skúška. Keď dieťa nevie, ukážte to na prstoch alebo na predmetoch a pokračujte. Riešenia hádaniek: 6, nula, 4."}
+  ]},
+
+/* ---------- 10. 12. 2026 (štvrtok) ---------- */
+{ id:"anj-how-old", datum:"2026-12-10", predmet:"ANJ", obr:"🎂", kod:"ANJ-IN-1", slovnik:"u3",
+  nazov:"How old are you? Koľko máš rokov?",
+  uvod:"Krátky rozhovor po anglicky: „How old are you?“ „I'm six.“ Dieťa počúva, opakuje a potom sa samo pýta rodiny aj plyšákov.",
+  meta:["spolu s rodičom","5 minút","tablet so zvukom, plyšák alebo bábika"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Porozumieť krátkym, veľmi jednoduchým otázkam a vetám za predpokladu, že sú povedané pomaly a zreteľne a sú sprevádzané vizuálnymi prostriedkami alebo gestami.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si otázku a odpovede. Opakuj ich a ukáž vek na prstoch.",
+     slova:[["❓","How old are you?"],["🧒","I'm six."],["👧","I'm seven."],["🧸","Teddy, how old are you?"],["🎂","I'm two."]]},
+    {typ:"rozhovor", zacni:"„Hello! How old are you?“ (Ahoj, koľko máš rokov?)",
+     otazky:["Povedz po anglicky, koľko máš rokov: I'm …","Spýtaj sa po anglicky plyšáka alebo bábiky a odpovedz zaň.","Vymysli zvieratko z farmy a jeho vek. Ja sa spýtam How old are you? a ty odpovieš ako ono."],
+     preteba:"Na How old are you? sa odpovedá I'm a číslo, napríklad I'm six. Stačí aj samotné číslo. Ak rodič anglicky nevie, pustite vety z tabletu a opakujte po nich."}
+  ]},
+
+{ id:"mat-prsty-za-chrbtom", datum:"2026-12-10", predmet:"MAT", obr:"✋", kod:"MAT-CO-3",
+  nazov:"Do vrecka: koľko prstov sa skrylo?",
+  uvod:"Hra na 2 minúty kdekoľvek, bez pomôcok: rodič ukáže 8 prstov a potom niektoré schová za chrbát. Dieťa háda, koľko sa skrylo. Tak sa samo učí, z čoho sa skladá 8 a 9.",
+  meta:["spolu s rodičom","2 minúty","nič, len ruky"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“",
+  bloky:[
+    {typ:"spolu", text:"Rodič ukáže 8 prstov a povie: „Teraz mám 8.“ Ruky schová za chrbát a vytiahne len niekoľko prstov, napríklad 5. Dieťa háda, koľko prstov ostalo za chrbtom, a môže si pomôcť vlastnými prstami. Potom to isté s 9. Potom sa vymeňte. Hrá sa v rade v obchode, v autobuse aj pri čakaní na večeru."},
+    {typ:"rozhovor", zacni:"„Hádaj, koľko prstov mám za chrbtom. Spolu ich je 8.“",
+     otazky:["Ukazujem 6 prstov z ôsmich. Koľko je za chrbtom?","Ukazujem 4 prsty z deviatich. Koľko je za chrbtom? Ako si na to prišiel?","Teraz schovávaš ty. Ja budem hádať a ty mi povieš, či som hádal správne."],
+     preteba:"Riešenia: 2 a 5. Keď dieťa nevie, nech dopočíta od ukázaného čísla: päť, šesť, sedem, osem, deväť. Nehodnoťte, len hrajte ďalej."},
+    {typ:"hadanka", text:"Na stole je 9 cukríkov. Dva z nich zjem. Koľko cukríkov ostane na stole?", odpoved:"7 cukríkov 🍬"}
+  ]},
+
+/* ---------- 9. 12. 2026 (streda) ---------- */
+{ id:"sjl-kde-je-u", datum:"2026-12-09", predmet:"SJL", obr:"🥒", pismenka:"AMELIJOSU:postav", kod:"SJL-PP-2",
+  nazov:"Kde počuješ U: na začiatku, v strede, či na konci?",
+  uvod:"Ucho má U na začiatku, ruka v strede a kakadu na konci. Dieťa počúva slová na tablete a ukazuje rukami, kde U počuje. Potom skladá slová v Písmenkových kockách a dostane list na celý týždeň.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet so zvukom, k listom ceruzka"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"pocuvanie", jazyk:"sk-SK", text:"Ťukni na obrázok a počúvaj. Kde počuješ U? Ruky hore je začiatok, ruky na brucho je stred, ruky dole je koniec.",
+     slova:[["👂","ucho"],["✋","ruka"],["🥒","uhorka"],["🥁","bubon"],["🔍","lupa"],["🦜","kakadu"]]},
+    {typ:"hadanka", text:"Slimák nosí na chrbte domček. Ako sa volá ten domček? Začína sa na U.", odpoved:"Ulita 🐌"},
+    {typ:"spolu", text:"Ozvena: rodič povie slovo a dieťa zopakuje len poslednú hlásku. Ucho – o. Mamu – u. Lama – a. Osu – u. Misu – u. Potom sa vymeňte. Napokon otvorte Písmenkové kocky (tlačidlo nižšie) a poskladajte slová zo známych písmen, aspoň jedno s U."},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: kde počuješ U, slabiky s U, vety k obrázkom a dopĺňanie u. Bežné: vety s U a S, slabiky, kreslenie podľa vety. Výzva: čarovné u na konci slova, prehádzané písmená, všetky slová zo štyroch písmen a chyták.", subor:"sjl-kde-je-u.pdf"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané m a M: obťahovanie, bodky a samo, potom slabiky ma, am, Ma a slová mama, mám. Pevné m sa hodí pred slovami s u, ako mamu a malú.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-m.pdf"}
+  ]},
+
+{ id:"mat-devat-ozdob", datum:"2026-12-09", predmet:"MAT", obr:"🎄", kod:"MAT-CO-4",
+  nazov:"Číslo 9: deväť ozdôb na stromčeku",
+  uvod:"Nové číslo 9. Na stromčeku visí 9 ozdôb, niektoré vľavo, ostatné vpravo. Koľko ich je na druhej strane? Dieťa rozkladá na tablete a doma zdobí papierový stromček gombíkmi.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet, 9 gombíkov, papier a ceruzka"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „modelovanie a využívanie rôznych rozkladov čísel“",
+  bloky:[
+    {typ:"aktivita", text:"Rozlož číslo na dve časti. Koľko kociek chýba?",
+     hra:{druh:"rozklad", urovne:[["●","Ľahšie",8],["●●","Bežné",9],["●●●","Výzva",10]], predvolena:1, kol:3}},
+    {typ:"spolu", text:"Stromček z papiera: nakreslite veľký stromček a cez stred čiaru zhora nadol. Dieťa naň zavesí 9 gombíkov ako ozdoby, niektoré vľavo, ostatné vpravo, a povie: 5 vľavo a 4 vpravo, spolu 9. Potom jeden gombík presunie na druhú stranu a povie to znova. Koľko rôznych stromčekov vymyslí?"},
+    {typ:"rozhovor", zacni:"„Mám 8 gombíkov. Keď pridám ešte jeden, koľko ich bude?“",
+     otazky:["Ktoré číslo je hneď za 8? Ukáž ho na prstoch.","Na stromčeku je vľavo 6 ozdôb a spolu ich je 9. Koľko ich je vpravo?","Dá sa 9 ozdôb rozdeliť tak, aby ich bolo vľavo aj vpravo rovnako? Prečo?"],
+     preteba:"9 je o 1 viac ako 8. Na prstoch 5 a 4. Vpravo sú 3 ozdoby. Deväť sa na dve rovnaké kôpky rozdeliť nedá, jedna bude vždy o 1 väčšia (4 a 5). Stačí, keď to dieťa vyskúša s gombíkmi."}
+  ]},
+
+{ id:"anj-christmas-tree", datum:"2026-12-09", predmet:"ANJ", obr:"🎄", kod:"ANJ-RE-2", slovnik:"u2",
+  nazov:"A green tree: farby na vianočnom stromčeku",
+  uvod:"Farby z angličtiny na stromčeku: „A red ball. A yellow star.“ Dieťa počúva a ukazuje farby okolo seba. Potom hrá I spy so všetkým vianočným, čo je doma.",
+  meta:["spolu s rodičom","5 minút","tablet so zvukom, stromček, veniec alebo obrázok stromčeka"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Rozoznať bežné, známe slová za predpokladu, že sú vyslovené zreteľne a pomaly v známom kontexte.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si, zopakuj a ukáž tú farbu okolo seba.",
+     slova:[["🎄","A green tree."],["⭐","A yellow star."],["🔴","A red ball."],["🔵","A blue ball."],["⚪","A white ball."]]},
+    {typ:"hadanka", text:"It is green. It has a yellow star on the top. What is it?", napoveda:"Je zelený a navrchu má žltú hviezdu. Čo je to?", odpoved:"A Christmas tree – vianočný stromček 🎄"},
+    {typ:"spolu", text:"I spy: rodič povie „I spy something red.“ a dieťa hľadá doma niečo červené, najlepšie na stromčeku alebo na adventnom venci. Keď to nájde, ukáže a povie farbu po anglicky. Potom hľadá rodič a dieťa vyberá farbu. Ak rodič anglicky nevie, stačí pustiť vety z tabletu."}
+  ]},
+
+/* ---------- 8. 12. 2026 (utorok) ---------- */
+{ id:"sjl-citame-u", datum:"2026-12-08", predmet:"SJL", obr:"🥣", kod:"SJL-RV-1",
+  nazov:"Čítame s U: Jula má malú misu",
+  uvod:"Druhý deň s U už čítame slová a vety: ujo, salámu, Jula je malá. Najprv kartičky na tablete, potom papieriková naháňačka po byte a hádanka zo slabík.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet so zvukom, 4 papieriky, ceruzka"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“",
+  bloky:[
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Najprv prečítaj nahlas sám. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","ujo"],["","Jula"],["","salámu"],["","umelá"],["","Jula je malá."],["","Ujo Julo má salámu."],["","Ema a Jula sú milé."],["","Mama má malú misu."]]},
+    {typ:"hadanka", text:"Poviem slovo po slabikách a ty ho povieš celé: u – hor – ka. Čo je to?", odpoved:"Uhorka 🥒"},
+    {typ:"spolu", text:"Papieriková naháňačka: rodič napíše tlačeným písmom na štyri papieriky slová ujo, má, malú, salámu a schová ich po byte. Dieťa ich hľadá a každé nájdené slovo prečíta nahlas. Na konci z nich spolu poskladajte vetu: Ujo má malú salámu. Potom schováva dieťa a číta rodič."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané j a J: obťahovanie, bodky a samo, potom slabiky ja, je, ji, Ja a slová jeme, jama, máj, jej. J sa hodí k menu Jula zo dnešných viet.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-j.pdf"}
+  ]},
+
+{ id:"anj-count-to-nine", datum:"2026-12-08", predmet:"ANJ", obr:"🦆", kod:"ANJ-PR-1", slovnik:"u3",
+  nazov:"Seven, eight, nine: riekanka o zvieratkách",
+  uvod:"Riekanka s číslami až do deväť: „Seven, eight, nine. Nine yellow ducks.“ Dieťa počúva po riadkoch, tlieska a opakuje. V matematike je práve osmička a deviatka, angličtina sa pridá.",
+  meta:["spolu s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, Ústny prejav: „Zrozumiteľne vysloviť jednotlivé hlásky a obmedzený počet naučených slov a slovných spojení.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si riekanku po riadkoch. Opakuj a tlieskaj do rytmu.",
+     slova:[["🐄","One, two, three. Three brown cows."],["🐔","Four, five, six. Six little hens."],["🦆","Seven, eight, nine. Nine yellow ducks."],["🐑","Count with me, one to nine."]]},
+    {typ:"hadanka", text:"Seven, eight, … What comes next?", napoveda:"Sedem, osem, … Čo príde potom?", odpoved:"Nine – deväť 9️⃣"},
+    {typ:"spolu", text:"Najprv len tlieskajte rytmus každého riadku. Potom dieťa vymení zvieratko alebo farbu: Three pink pigs. Six white sheep. Napokon rátajte po anglicky schody alebo kroky cestou domov, od one po nine. Ak rodič anglicky nevie, stačí pustiť riadky z tabletu."}
+  ]},
+
+/* ---------- 7. 12. 2026 (pondelok) ---------- */
+{ id:"sjl-u-ucho", datum:"2026-12-07", predmet:"SJL", obr:"👂", pismenka:"AMELIJOSU:spoj", kod:"SJL-PP-2",
+  nazov:"Písmeno U: ucho, ulita, uhorka",
+  uvod:"Nové písmeno týždňa. U znie ako húkanie sovy: uuu. Najprv hádanka a sovia hra pre uši, potom prvé slabiky s U na čítanie: mu, lu, su, ju. K tomu nový list na písanie u, U.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom, k listu ceruzka"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"hadanka", text:"Máš ich dve, na každej strane hlavy jedno. Počuješ nimi aj šepot. Začína sa na U. Čo je to?", odpoved:"Ucho 👂"},
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj nahlas. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","u"],["","mu"],["","lu"],["","su"],["","ju"],["","sú"],["","malú"],["","milú"]]},
+    {typ:"spolu", text:"Sovia hra: sova Hu húka uuu. Rodič hovorí slová. Keď sa slovo začína na U, dieťa zahúka uuu a zamáva krídlami. Keď nie, sedí potichu ako sova cez deň. Slová: ucho, mama, ulica, uhorka, lopta, umývadlo, ježko, ulita. Potom sa vymeňte. Napokon otvorte Písmenkové kocky (tlačidlo nižšie) a skladajte slabiky s U."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Nové písané u a U na jednej strane. Najprv obťahovanie sivých písmen podľa šípky, potom bodky, potom samo. Na konci slabiky mu, lu, sú, Ju a slová malú, milú, misu, Jula. Stačí kúsok denne.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-u.pdf"},
+    {typ:"rozhovor", zacni:"„Počúvaj, ako húka sova: uuu. Takto znie písmeno U. Počuješ ho v slove ucho?“",
+     otazky:["Začína sa na U slovo ulita? A slovo sova?","Povedz dve veci, ktoré sa začínajú na U. Pomôže ti, keď sa pozrieš do kúpeľne.","Kde počuješ U v slove ruka: na začiatku, v strede, alebo na konci? A v slove iglu?"],
+     preteba:"U vyslovujte čisto a dlho, s perami do krúžku. V kúpeľni je napríklad umývadlo a uterák. V slove ruka je U v strede, v slove iglu na konci. Malé písané u sa píše bez zdvihnutia ceruzky."}
+  ]},
+
+{ id:"mat-osem", datum:"2026-12-07", predmet:"MAT", obr:"🕷️", kod:"MAT-CO-1",
+  nazov:"Číslo 8: osem nôh pavúka",
+  uvod:"Pavúk má 8 nôh a chobotnica 8 ramien. Dieťa ráta kocky na tablete, doma loví osmičky a list na celý týždeň precvičí číslo 8 zo všetkých strán.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet, 8 drobností (gombíky, fazule)"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“",
+  bloky:[
+    {typ:"aktivita", text:"Koľko kociek je v rámiku? Dieťa napíše číslo, žltý otáznik ukáže možnosti. Pri Výzve dieťa vidí číslo a kocky postaví samo.",
+     hra:{druh:"kocky", rezim:"kolko", urovne:[["●","Ľahšie",{max:6}],["●●","Bežné",{max:8}],["●●●","Výzva",{max:9}]], predvolena:1, kol:4}},
+    {typ:"spolu", text:"Lov na osmičku: dieťa má 2 minúty a hľadá doma 8 rovnakých vecí, napríklad 8 lyžičiek, 8 kociek alebo 8 ponožiek. Každý úlovok spolu prerátajte nahlas a ukážte prstom na každú vec. Potom dieťa ukáže 8 na prstoch: 5 na jednej ruke a 3 na druhej. Dá sa to aj inak?"},
+    {typ:"hadanka", text:"Mám osem nôh a pletiem sieť. Kto som?", odpoved:"Pavúk 🕷️"},
+    {typ:"rozhovor", zacni:"„Ja mám dve nohy a ty máš dve nohy. Koľko nôh máme spolu? A koľko ich má pavúk?“",
+     otazky:["Koľko nôh máme my dvaja spolu? Je to viac, alebo menej ako má pavúk?","Ktoré číslo je hneď pred 8 a ktoré hneď za ním?","Mačka a my dvaja: koľko nôh máme spolu? Viac, menej, alebo rovnako ako pavúk?"],
+     preteba:"My dvaja máme 4 nohy, menej ako pavúk. Pred 8 je 7, za 8 je 9. Mačka má 4 nohy a my dvaja tiež 4, spolu 8, rovnako ako pavúk. Na prstoch sa dá 8 ukázať ako 5 a 3 alebo 4 a 4."},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: rátanie do 8, domina so súčtom 8, číselná os, obťahovanie osmičky, príklady a porovnávanie. Výzva: pyramídy, všetky hody dvoma kockami so súčtom 8, myslím si číslo a chyták.", subor:"mat-osem.pdf"}
+  ]},
+
+/* =========================================================
    TÝŽDEŇ 30. 11. – 6. 12. 2026
    Nové písmeno ani číslo nie je potvrdené (stav.js 19. 11.), preto sada upevňuje
    O (hláska na začiatku a na konci, rýmy, čítanie slov s O) a číslo 7 (rozklad,
@@ -576,7 +742,7 @@ window.KARTY = [
      preteba:"Dĺžeň je čiarka nad samohláskou (á). Dlhú slabiku vyslovte natiahnuto („máá“). V šlabikári sú krátke a dlhé slabiky zvlášť."}
   ]},
 
-{ id:"mat-skaceme-6", datum:"2026-12-09", predmet:"MAT", obr:"🐰", kod:"MAT-CO-3",
+{ id:"mat-skaceme-6", datum:"2026-11-13", predmet:"MAT", obr:"🐰", kod:"MAT-CO-3",
   nazov:"Zajko skáče po číselnej osi do 6",
   uvod:"Sčítanie je skok doprava, odčítanie skok doľava. Dieťa najprv sčíta jahody na tablete a potom skáče po číslach 0 až 6 na zemi ako zajko po číselnej osi.",
   meta:["dieťa samo aj s rodičom","10 minút","tablet, papiere s číslami"],
