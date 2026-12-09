@@ -45,7 +45,7 @@ window.KARTY = [
    Sada: V (prvá hláska, čítanie viet áno či nie, hlásky v okienkach), MAT sčítanie
    do 9 s listom, vianočná reťaz (vzor), príbehy do vrecka. ANJ: darček (mini dialóg),
    zimná riekanka, piatok opakovanie ANJ, sobota príroda: najkratšie dni.
-   Karty SJL majú list na písanie v (sjl-pisanie-v, Jan 9. 12.: listy iných písmen nedopĺňať).
+   Karty SJL: pondelok list sjl-pisanie-v, utorok a streda ťažší sjl-pisanie-v-tazsie (Jan 9. 12.: listy iných písmen nedopĺňať).
    ========================================================= */
 
 /* ---------- 19. 12. 2026 (sobota, víkendová rodinná karta) ---------- */
@@ -114,7 +114,7 @@ window.KARTY = [
     {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj slovo nahlas a potom ho povedz po hláskach. Ťukni na kartičku a skontroluj sa.",
      slova:[["","vám"],["","Eva"],["","vlas"],["","veslo"],["","sliva"],["","Vilma"],["","Eva volá: Ivo, sem!"],["","Sova sa volá Viola."]]},
     {typ:"tlac", urovne:3, text:"List na celý týždeň: prvá hláska V, slabiky va, ve, vi, vo, slová k obrázkom, hlásky v okienkach a vety áno, či nie. Výzva: čarovná hláska, tajnička, zlepené vety a chyták so slovom je.", subor:"sjl-hlasky-v-okienkach.pdf"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané v a V, list z pondelka: dokončite ho alebo ho vytlačte znova a napíšte celý ešte raz. Slová Eva a veslo sú aj v dnešnom čítaní.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list na písané v a V, ten istý ako v utorok: pokračujte tam, kde dieťa skončilo. Na konci sú dve vety na prepis z tlačeného do písaného: „Iva je veselá.“ a „Eva má sovu.“", poznamka:"A4, čiernobiele. Ťažší list na ďalšie dni týždňa, netreba ho stihnúť naraz. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v-tazsie.pdf"}
   ]},
 { id:"mat-vianocna-retaz", datum:"2026-12-16", predmet:"MAT", obr:"🔔", kod:"MAT-ZV-1",
   nazov:"Vianočná reťaz: čo príde ďalej?",
@@ -153,7 +153,7 @@ window.KARTY = [
      slova:[["","Eva volá Ivu."],["","Sova sa smeje."],["","Ivo má veslo."],["","Sliva je malá."],["","Sliva volá mamu."],["","Ema máva Ivovi."],["","Lama je sliva."],["","Iva má sovu."]]},
     {typ:"spolu", text:"Hlúpe vety: rodič napíše tlačeným písmom na papier dve vety, jednu pravdivú a jednu hlúpu, napríklad Iva je malá. a Sova má veslo. Dieťa ich prečíta a hlúpu prečiarkne. Potom vymyslí hlúpu vetu dieťa, rodič ju napíše, dieťa ju prečíta a nakreslí, ako by to vyzeralo. Smiať sa je dovolené."},
     {typ:"hadanka", text:"Poviem ti hlásky a ty z nich zložíš slovo: v – e – s – l – o. Čo je to?", odpoved:"Veslo 🛶"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané v a V, ten istý list ako v pondelok: pokračujte tam, kde dieťa skončilo. Slová veslo a volá sú aj v dnešných vetách.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list na písané v a V: krátka rozcvička, slabiky vi, vu, ov, vá, dlhšie slová veselá, slová, mávala, vila, veta „Eva volá Ivu.“ a prepis z tlačeného písma do písaného. Kto ešte nedokončil list z pondelka, nech najprv dopíše ten.", poznamka:"A4, čiernobiele. Ťažší list na ďalšie dni týždňa, netreba ho stihnúť naraz. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v-tazsie.pdf"}
   ]},
 
 /* ---------- 14. 12. 2026 (pondelok) ---------- */
@@ -265,7 +265,7 @@ window.KARTY = [
     {typ:"hadanka", text:"Slimák nosí na chrbte domček. Ako sa volá ten domček? Začína sa na U.", odpoved:"Ulita 🐌"},
     {typ:"spolu", text:"Ozvena: rodič povie slovo a dieťa zopakuje len poslednú hlásku. Ucho – o. Mamu – u. Lama – a. Osu – u. Misu – u. Potom sa vymeňte. Napokon otvorte Písmenkové kocky (tlačidlo nižšie) a poskladajte slová zo známych písmen, aspoň jedno s U."},
     {typ:"tlac", urovne:3, text:"List na celý týždeň: kde počuješ U, slabiky s U, vety k obrázkom a dopĺňanie u. Bežné: vety s U a S, slabiky, kreslenie podľa vety. Výzva: čarovné u na konci slova, prehádzané písmená, všetky slová zo štyroch písmen a chyták.", subor:"sjl-kde-je-u.pdf"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané m a M: obťahovanie, bodky a samo, potom slabiky ma, am, Ma a slová mama, mám. Pevné m sa hodí pred slovami s u, ako mamu a malú.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-m.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list na písané u a U, ten istý ako v utorok: pokračujte tam, kde dieťa skončilo. Na konci sú dve vety na prepis z tlačeného do písaného: „Mama sa usmeje.“ a „Ema má malú lamu.“", poznamka:"A4, čiernobiele. Ťažší list na ďalšie dni týždňa, netreba ho stihnúť naraz. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-u-tazsie.pdf"}
   ]},
 
 { id:"mat-devat-ozdob", datum:"2026-12-09", predmet:"MAT", obr:"🎄", kod:"MAT-CO-4",
@@ -305,7 +305,7 @@ window.KARTY = [
      slova:[["","ujo"],["","Jula"],["","salámu"],["","umelá"],["","Jula je malá."],["","Ujo Julo má salámu."],["","Ema a Jula sú milé."],["","Mama má malú misu."]]},
     {typ:"hadanka", text:"Poviem slovo po slabikách a ty ho povieš celé: u – hor – ka. Čo je to?", odpoved:"Uhorka 🥒"},
     {typ:"spolu", text:"Papieriková naháňačka: rodič napíše tlačeným písmom na štyri papieriky slová ujo, má, malú, salámu a schová ich po byte. Dieťa ich hľadá a každé nájdené slovo prečíta nahlas. Na konci z nich spolu poskladajte vetu: Ujo má malú salámu. Potom schováva dieťa a číta rodič."},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané j a J: obťahovanie, bodky a samo, potom slabiky ja, je, ji, Ja a slová jeme, jama, máj, jej. J sa hodí k menu Jula zo dnešných viet.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-j.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list na písané u a U: krátka rozcvička, slabiky um, ul, us, mú, dlhšie slová mamu, salámu, Emu, jamu, veta „Ema má malú misu.“ a prepis z tlačeného písma do písaného. Kto ešte nedokončil list z pondelka, nech najprv dopíše ten.", poznamka:"A4, čiernobiele. Ťažší list na ďalšie dni týždňa, netreba ho stihnúť naraz. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-u-tazsie.pdf"}
   ]},
 
 { id:"anj-count-to-nine", datum:"2026-12-08", predmet:"ANJ", obr:"🦆", kod:"ANJ-PR-1", slovnik:"u3",
@@ -455,7 +455,7 @@ window.KARTY = [
     {typ:"hadanka", text:"Poviem ti slovo po slabikách: mas – lo. Je žlté a mäkké a natierame ho na chlieb. Čo je to?", odpoved:"Maslo 🧈"},
     {typ:"spolu", text:"Naháňačka za S v kuchyni: dajte dieťaťu tri obaly, napríklad od soli, syra a cestovín. Za jednu minútu ukáže každé písmeno S, malé aj veľké. Potom spolu hľadajte slovo, ktoré dieťa vie prečítať celé, napríklad maslo alebo salám. Kto chce, môže skladať slová aj v Písmenkových kockách (tlačidlo nižšie)."},
     {typ:"tlac", urovne:3, text:"List na celý týždeň: kde počuješ S, rovnaké slabiky, slová k obrázkom a vety s S. Výzva: čarovné S, prehádzané písmená a chyták s hlúpou vetou.", subor:"sjl-citame-s.pdf"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané o a O ešte raz: obťahovanie podľa šípky, bodky, potom samo, na konci slabiky a slová. Hodí sa k slovám osa a osem z dnešného čítania. Kto list už má, nech skúsi spodnú polovicu bez pomoci.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-o.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané s a S, list z pondelka: dokončite ho alebo ho vytlačte znova a napíšte celý ešte raz.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-s.pdf"}
   ]},
 
 /* ---------- 1. 12. 2026 (utorok) ---------- */
@@ -648,7 +648,7 @@ window.KARTY = [
     {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Na rozcvičku prečítaj slabiky a slová nahlas. Potom ťukni a skontroluj sa.",
      slova:[["","mo"],["","lo"],["","jo"],["","moja"],["","molo"],["","jojo"]]},
     {typ:"spolu", text:"Po hre dieťa napíše veľkými tlačenými písmenami na papier tri slová, ktoré v hre zložilo, a prečíta vám ich. Pri každom slove spolu vytlieskajte slabiky. Ak je spájanie slabík ešte pomalé, nevadí: stačí päť minút denne a ide to samo."},
-    {typ:"tlac", nadpis:"Píšeme", text:"Opakovanie z minulého týždňa: písané j a J na jednej strane. Najprv obťahovanie sivých písmen podľa šípky, potom bodky, potom samo, na konci slabiky a slová.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-j.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané o a O, list z pondelka: dokončite ho alebo ho vytlačte znova a napíšte celý ešte raz.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-o.pdf"}
   ]},
 
 /* ---------- 23. 11. 2026 (pondelok) ---------- */

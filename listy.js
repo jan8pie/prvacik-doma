@@ -78,7 +78,7 @@ for(const k of (window.KARTY||[])){
     const n = b.subor.replace(/\.pdf$/, "");
     const pis = /^sjl-pisanie-(.)/.exec(n);
     const x = {k, b, n, predmet:k.predmet, datum:k.datum, urovne:b.urovne||0, pisanie:!!pis,
-      nazov: pis ? "Píšeme "+pis[1]+", "+pis[1].toUpperCase() : k.nazov, text:b.text||""};
+      nazov: pis ? "Píšeme "+pis[1]+", "+pis[1].toUpperCase()+(/-tazsie$/.test(n) ? " – ťažšie" : "") : k.nazov, text:b.text||""};
     if(k.predmet === "SJL" && PISMENA.length){ x.kap = kapitolaSJL(k, b).id; }
     else if(k.predmet === "MAT"){ const kod=(k.kod||"").split("-").slice(0,3).join("-"); x.kap = TEMY_MAT[kod] ? kod : "MAT-ine"; }
     else x.kap = k.predmet+"-vsetko";
@@ -106,7 +106,7 @@ function kapitoly(predmet, listy){
 for(const x of LISTY){
   const kap = kapitoly(x.predmet, [x])[0];
   x.hladaj = " " + bezDia([x.nazov, x.text, x.k.nazov, kap.nazov, PREDMETY[x.predmet]?.n].join(" ")).replace(/[^a-z0-9]+/g, " ") + " ";
-  x.pismeno = kap.pismeno || (x.pisanie ? x.n.slice(-1) : "");
+  x.pismeno = kap.pismeno || (x.pisanie ? x.n.replace(/^sjl-pisanie-/, "")[0] : "");
 }
 function sedi(x, slova){
   return slova.every(s => {
