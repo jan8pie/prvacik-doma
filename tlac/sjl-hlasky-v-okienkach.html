@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><title>Písmeno V a hlásky v okienkach – pracovný list na týždeň (3 úrovne)</title>
+<link rel="stylesheet" href="list.css">
+<style>
+  .naj{display:grid;grid-template-columns:repeat(8,1fr);gap:2mm}
+  .naj>div{display:flex;flex-direction:column;align-items:center;gap:1.5mm}
+  .naj .pic{width:16mm;height:16mm}
+  .spoj{display:grid;grid-template-columns:1fr 1fr;gap:2mm 30mm;align-items:center}
+  .spoj>div{display:flex;align-items:center;gap:3mm;font-size:22px;font-weight:700}
+  .spoj>div.pr{flex-direction:row-reverse}
+  .spoj .bod{width:3.6mm;height:3.6mm;border-radius:50%;background:#111;flex:none}
+  .spoj .pic{width:13mm;height:13mm}
+  .medz{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm}
+  .medz>div{display:flex;align-items:flex-end;gap:.8mm;font-size:26px;font-weight:700}
+  .medz .pis{width:9mm;min-width:9mm;flex:none;height:9mm}
+  .medz .pic{width:11mm;height:11mm;margin-right:3mm}
+  .pis{border-bottom:1.2px solid #111}
+  .kde{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}
+  .kde>div{display:flex;flex-direction:column;align-items:center;gap:2mm}
+  .kde .pic{width:17mm;height:17mm}
+  .kde .pas{display:flex;gap:.6mm;align-items:center}
+  .kde .pas span{width:4.2mm;height:6.5mm;border:1.4px solid #111;border-radius:1mm}
+  .pravda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5mm 5mm}
+  .pravda>div{display:flex;align-items:center;gap:2mm;border:1px solid #bbb;border-radius:3mm;padding:1.5mm 2.5mm}
+  .pravda .sc{display:flex;align-items:center;width:15mm;justify-content:center;flex:none}
+  .pravda .sc .pic{width:12mm;height:12mm}
+  .pravda .v{font-size:19px;font-weight:700;flex:1;line-height:1.15}
+  .pravda .an{display:flex;flex-direction:column;gap:1mm;font-size:13px;flex:none;text-align:center}
+  .pravda .an span{border:1.4px solid #111;border-radius:99px;padding:.2mm 3mm}
+  .slr{display:grid;grid-template-columns:1fr 1fr;gap:3mm 10mm}
+  .slr>div{display:flex;align-items:center;gap:2.5mm;font-size:24px;font-weight:700}
+  .slr b{min-width:24mm}
+  .slr .okno{width:10.5mm;height:10.5mm}
+  .hl3{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .vety{display:flex;flex-direction:column;gap:2mm}
+  .slov{display:flex;gap:2.5mm;align-items:center;flex-wrap:wrap}
+  .slov span{padding:0 3mm;height:10.5mm;border:1.4px solid #111;border-radius:2.5mm;font-size:21px;font-weight:700;display:flex;align-items:center}
+  .slov .pis{flex:1;min-width:40mm;height:10.5mm;border-radius:0;border-width:0 0 1.2px 0;padding:0}
+  .kresby{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .kresby>div{display:flex;flex-direction:column;align-items:center;gap:2mm;font-size:24px;font-weight:700}
+  .kresby .kresli{width:100%;height:28mm}
+  .zmen{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}
+  .zmen>div{display:flex;align-items:center;gap:2mm;font-size:23px;font-weight:700;min-width:0}
+  .zmen .sip{font-size:15px;font-weight:400;color:#444;white-space:nowrap}
+  .zmen .pis{flex:1;min-width:0;height:10mm}
+  .tajne{display:flex;flex-direction:column;gap:2.5mm}
+  .tajne>div{display:flex;align-items:center;gap:2.5mm}
+  .tajne .pic{width:14mm;height:14mm}
+  .tajne .sip{font-size:20px;margin:0 2mm}
+  .tajne .okno{width:10.5mm;height:11.5mm}
+  .zlep{display:flex;flex-direction:column;gap:2.5mm}
+  .zlep>div{display:flex;align-items:center;gap:3mm;font-size:24px;font-weight:700;letter-spacing:2.5px}
+  .zlep .poc{margin-left:auto;display:flex;align-items:center;gap:2mm;font-size:15px;font-weight:400;letter-spacing:0}
+  .zlep .okno{width:10mm;height:10mm}
+  .chyt{display:flex;flex-direction:column;gap:2.5mm}
+  .chyt>div{display:flex;align-items:center;gap:4mm;font-size:21px;font-weight:700}
+  .chyt .an{display:flex;gap:2mm;font-size:14px}
+  .chyt .an span{border:1.4px solid #111;border-radius:99px;padding:.2mm 3mm}
+</style></head>
+<body>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 1 – ĽAHŠIE                                                     -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="1">
+  <header class="hlava" data-predmet="Slovenský jazyk">Písmeno V</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Povedz nahlas, čo je na obrázku. Zakrúžkuj obrázky, ktoré sa začínajú na V.</span></div>
+    <div class="plocha naj">
+      <div><i o="vevericka"></i></div><div><i o="sova"></i></div><div><i o="kluce"></i></div><div><i o="jablko"></i></div><div><i o="vlajka"></i></div><div><i o="vajce"></i></div><div><i o="mak"></i></div><div><i o="vagon"></i></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Prečítaj slabiky nahlas. Spoj rovnaké slabiky čiarou.</span></div>
+    <div class="plocha spoj">
+      <div><span>va</span><span class="bod"></span></div><div class="pr"><span>vo</span><span class="bod"></span></div>
+      <div><span>ve</span><span class="bod"></span></div><div class="pr"><span>va</span><span class="bod"></span></div>
+      <div><span>vo</span><span class="bod"></span></div><div class="pr"><span>vi</span><span class="bod"></span></div>
+      <div><span>vi</span><span class="bod"></span></div><div class="pr"><span>ve</span><span class="bod"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Prečítaj slovo. Spoj ho s obrázkom.</span></div>
+    <div class="plocha spoj">
+      <div><span>sova</span><span class="bod"></span></div><div class="pr"><i o="misa"></i><span class="bod"></span></div>
+      <div><span>lama</span><span class="bod"></span></div><div class="pr"><i o="osa"></i><span class="bod"></span></div>
+      <div><span>misa</span><span class="bod"></span></div><div class="pr"><i o="sova"></i><span class="bod"></span></div>
+      <div><span>osa</span><span class="bod"></span></div><div class="pr"><i o="lama"></i><span class="bod"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>V slovách chýba písmeno v. Dopíš ho a slovo prečítaj.</span></div>
+    <div class="plocha medz">
+      <div><i o="sova"></i>so<span class="pis"></span>a</div>
+      <div>E<span class="pis"></span>a</div>
+      <div>I<span class="pis"></span>o</div>
+      <div><span class="pis"></span>eslo</div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> List patrí k celému týždňu, netreba ho urobiť naraz. V úlohe 1 sa nič nečíta: obrázky sú veverička, sova, kľúče, jablko, vlajka, vajce, mak a vagón. Slovo vyslovte pomaly a V na začiatku natiahnite. Ostatné úlohy dieťa číta samo a nahlas.
+      <b>Riešenie:</b> 1 – veverička, vlajka, vajce, vagón (sova má V v strede) · 3 – sova: sova, lama: lama, misa: misa, osa: osa · 4 – sova, Eva, Ivo, veslo.
+      <span class="std">SJL-PP-2 · ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“ · SJL-RV-1 · „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 2 – BEŽNÉ                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="2">
+  <header class="hlava" data-predmet="Slovenský jazyk">Hlásky v okienkach</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Povedz slovo pomaly. Za každú hlásku vyfarbi jedno okienko.</span></div>
+    <div class="plocha kde">
+      <div><i o="dom"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div><div><i o="sova"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div><div><i o="osa"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div><div><i o="lopta"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div><div><i o="lama"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div><div><i o="ryba"></i><span class="pas"><span></span><span></span><span></span><span></span><span></span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Prečítaj vetu. Môže to tak byť? Zakrúžkuj áno alebo nie.</span></div>
+    <div class="plocha pravda">
+      <div><span class="v">Eva volá Ivu.</span><span class="an"><span>áno</span><span>nie</span></span></div>
+      <div><span class="v">Sova sa smeje.</span><span class="an"><span>áno</span><span>nie</span></span></div>
+      <div><span class="v">Ivo má veslo.</span><span class="an"><span>áno</span><span>nie</span></span></div>
+      <div><span class="v">Lama je sliva.</span><span class="an"><span>áno</span><span>nie</span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Prečítaj slovo. Koľko má hlások? Napíš číslo.</span></div>
+    <div class="plocha slr hl3">
+      <div><b>vám</b><span class="okno"></span></div>
+      <div><b>Eva</b><span class="okno"></span></div>
+      <div><b>sú</b><span class="okno"></span></div>
+      <div><b>sova</b><span class="okno"></span></div>
+      <div><b>veslo</b><span class="okno"></span></div>
+      <div><b>vlas</b><span class="okno"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Slová sa pomiešali. Poskladaj z nich vetu a napíš ju.</span></div>
+    <div class="plocha vety">
+      <div class="slov"><span>veslo</span><span>Ivo</span><span>má</span><span class="pis"></span></div>
+      <div class="slov"><span>Ivu</span><span>Eva</span><span>volá</span><span class="pis"></span></div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> V úlohe 1 sa nič nečíta: obrázky sú dom, sova, osa, lopta, lama a ryba. Okienok je päť, dieťa vyfarbí len toľko, koľko počuje hlások. Dlhé á je jedna hláska. Keď sa dieťa pomýli, povedzte slovo ešte pomalšie a ťuknite pri každej hláske.
+      <b>Riešenie:</b> 1 – dom 3, sova 4, osa 3, lopta 5, lama 4, ryba 4 · 2 – áno, nie, áno, nie · 3 – vám 3, Eva 3, sú 2, sova 4, veslo 5, vlas 4 · 4 – Ivo má veslo. Eva volá Ivu.
+      <span class="std">SJL-PP-2 · ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“ · SJL-RV-1 · „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 3 – VÝZVA                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="3">
+  <header class="hlava" data-predmet="Slovenský jazyk">Hlásky sa menia</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Čarovná hláska: vymeň prvé písmeno za to za šípkou. Napíš nové slovo a prečítaj ho.</span></div>
+    <div class="plocha zmen">
+      <div>lama <span class="sip">→ j</span><span class="pis"></span></div>
+      <div>Eva <span class="sip">→ I</span><span class="pis"></span></div>
+      <div>sem <span class="sip">→ j</span><span class="pis"></span></div>
+      <div>lom <span class="sip">→ s</span><span class="pis"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Tajnička: povedz, čo je na obrázkoch. Prvé hlásky ti dajú slovo. Napíš ho.</span></div>
+    <div class="plocha tajne">
+      <div><i o="myska"></i><i o="ihla"></i><i o="slnko"></i><i o="auto"></i><span class="sip">→</span><span class="okno"></span><span class="okno"></span><span class="okno"></span><span class="okno"></span></div>
+      <div><i o="syr"></i><i o="osa"></i><i o="vajce"></i><i o="auto"></i><span class="sip">→</span><span class="okno"></span><span class="okno"></span><span class="okno"></span><span class="okno"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Slová sa zlepili. Oddeľ ich čiarkou a vetu prečítaj. Koľko slov má veta?</span></div>
+    <div class="plocha zlep">
+      <div>EVAVOLÁIVU<span class="poc">slov: <span class="okno"></span></span></div>
+      <div>MAMASASMEJE<span class="poc">slov: <span class="okno"></span></span></div>
+      <div>IVOMÁMALÉVESLO<span class="poc">slov: <span class="okno"></span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Chyták: je to hlúposť? Zakrúžkuj a povedz, prečo.</span></div>
+    <div class="plocha chyt">
+      <div>Ema je salám.<span class="an"><span>hlúposť</span><span>môže byť</span></span></div>
+      <div>Ema je malá.<span class="an"><span>hlúposť</span><span>môže byť</span></span></div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> Výzva je pre deti, ktoré už čítajú slová plynulo. V tajničke sa nič nečíta, obrázky sú myška, ihla, slnko, auto a syr, osa, vajce, auto. V úlohe 4 má slovo je dva významy: Ema niečo je (jedáva) alebo Ema je nejaká.
+      <b>Riešenie:</b> 1 – jama, Iva, jem, som · 2 – MISA, SOVA · 3 – Eva volá Ivu (3), Mama sa smeje (3), Ivo má malé veslo (4) · 4 – obe môžu byť: Ema je (jedáva) salám a Ema je malá.
+      <span class="std">SJL-PP-2 · ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“ · SJL-RV-1 · „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<script src="obrazky.js"></script><script src="nastroje.js"></script>
+</body></html>
