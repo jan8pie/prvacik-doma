@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><title>Deväť spolu – pracovný list na týždeň (3 úrovne)</title>
+<link rel="stylesheet" href="list.css">
+<style>
+  .spolu{display:flex;flex-direction:column;gap:2.5mm}
+  .spolu>div{display:flex;align-items:center;gap:2mm;font-size:20px;font-weight:700}
+  .spolu .pic{width:10mm;height:10mm;stroke-width:5}
+  .spolu .sk{display:flex;gap:.6mm}
+  .spolu .eq{margin-left:auto;display:flex;align-items:center;gap:2mm;white-space:nowrap}
+  .spolu .okno{width:10.5mm;height:10.5mm}
+  .kocky2{display:grid;grid-template-columns:1fr 1fr;gap:4mm 10mm}
+  .kocky2>div{display:flex;align-items:center;gap:2.5mm;font-size:24px;font-weight:700;justify-content:center}
+  .kocky2 .okno{width:11mm;height:11mm}
+  .os9{display:flex;justify-content:center}
+  .linka9{display:flex;gap:6mm;align-items:center}
+  .linka9 .prazdne{flex:1;height:24mm;border-bottom:1.4px solid #111}
+  .priklady{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm 6mm}
+  .priklady>div{display:flex;align-items:center;gap:1.5mm;font-size:25px;font-weight:700;white-space:nowrap}
+  .priklady .okno{width:11mm;height:11mm}
+  .tab9{display:flex;align-items:center;gap:4mm}
+  .tab9 .cel{width:14mm;height:14mm;border:2px solid #111;border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700}
+  .tab9 table{border-collapse:collapse}
+  .tab9 td{width:11mm;height:11mm;border:1.4px solid #111;text-align:center;font-size:22px;font-weight:700}
+  .tab9 td.p{border-style:dashed}
+  .bus{display:flex;align-items:center;gap:6mm}
+  .bus .sk{display:flex;gap:.8mm;flex-wrap:wrap;max-width:110mm}
+  .bus .eq{margin-left:auto;display:flex;align-items:center;gap:1.5mm;font-size:24px;font-weight:700}
+  .bus .eq .okno{width:10.5mm;height:10.5mm}
+  .rady{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}
+  .rady>div{display:flex;gap:1.2mm;justify-content:center}
+  .rady span{width:11mm;height:11mm;border:1.4px solid #111;border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+  .rady span.p{border-style:dashed}
+  .schov{display:flex;flex-direction:column;gap:2.5mm}
+  .schov>div{display:flex;align-items:center;gap:2mm;font-size:24px;font-weight:700}
+  .schov .pic{width:10mm;height:10mm}
+  .schov .vys{margin-left:auto;display:flex;align-items:center;gap:2mm}
+  .schov .okno{width:10.5mm;height:10.5mm}
+  .napoly{display:flex;flex-direction:column;gap:2.5mm}
+  .napoly>div{display:flex;align-items:center;gap:3mm;font-size:19px;font-weight:700}
+  .napoly .sk{display:flex;gap:.6mm;min-width:95mm}
+  .napoly .pic{width:9mm;height:9mm}
+  .an{display:flex;gap:2mm;font-size:15px;font-weight:700}
+  .an span{border:1.4px solid #111;border-radius:99px;padding:.3mm 3mm}
+  .chytak{display:flex;flex-direction:column;gap:3mm;font-size:19px;font-weight:700}
+  .chytak .r{display:flex;align-items:center;gap:3mm}
+  .chytak .okno{width:10.5mm;height:10.5mm}
+</style></head>
+<body>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 1 – ĽAHŠIE                                                     -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="1">
+  <header class="hlava" data-predmet="Matematika">Koľko chýba do deväť?</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Spočítaj a napíš, koľko ich je. Koľko chýba do 9? Napíš to do druhého okienka.</span></div>
+    <div class="plocha spolu">
+      <div><span class="sk"><i o="hviezda" n="7"></i></span><span class="eq"><span class="okno"></span> chýba <span class="okno"></span></span></div>
+      <div><span class="sk"><i o="zvoncek" n="5"></i></span><span class="eq"><span class="okno"></span> chýba <span class="okno"></span></span></div>
+      <div><span class="sk"><i o="jablko" n="8"></i></span><span class="eq"><span class="okno"></span> chýba <span class="okno"></span></span></div>
+      <div><span class="sk"><i o="srdce" n="6"></i></span><span class="eq"><span class="okno"></span> chýba <span class="okno"></span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Spočítaj bodky na oboch kockách. Koľko je spolu?</span></div>
+    <div class="plocha kocky2">
+      <div><i kocka="4" class="m"></i>+<i kocka="5" class="m"></i>= <span class="okno"></span></div>
+      <div><i kocka="6" class="m"></i>+<i kocka="3" class="m"></i>= <span class="okno"></span></div>
+      <div><i kocka="3" class="m"></i>+<i kocka="3" class="m"></i>= <span class="okno"></span></div>
+      <div><i kocka="5" class="m"></i>+<i kocka="2" class="m"></i>= <span class="okno"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Skáč prstom po číselnej osi. Dopíš čísla, ktoré chýbajú.</span></div>
+    <div class="plocha os9"><i os="0 9" skry="1 4 6 8"></i></div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Obťahuj deviatky. Potom napíš deviatky sama alebo sám.</span></div>
+    <div class="plocha linka9"><i obtiahni="9" w="64"></i><i obtiahni="9" w="64"></i><span class="prazdne"></span></div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> List patrí k celému týždňu, netreba ho urobiť naraz. V úlohe 1 nech dieťa ukazuje prstom na každý obrázok a potom dopočíta do 9 na prstoch. Deviatka sa píše ako bruško hore a rovná čiara dolu.
+      <b>Riešenie:</b> 1 – 7 chýba 2, 5 chýba 4, 8 chýba 1, 6 chýba 3 · 2 – 9, 9, 6, 7 · 3 – 1, 4, 6, 8.
+      <span class="std">MAT-CO-3 · ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 2 – BEŽNÉ                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="2">
+  <header class="hlava" data-predmet="Matematika">Počítame do deväť</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Dopíš číslo do okienka.</span></div>
+    <div class="plocha priklady">
+      <div>5 + 4 = <span class="okno"></span></div>
+      <div>9 − 3 = <span class="okno"></span></div>
+      <div>7 + 2 = <span class="okno"></span></div>
+      <div>9 − 5 = <span class="okno"></span></div>
+      <div>3 + <span class="okno"></span> = 9</div>
+      <div>9 − <span class="okno"></span> = 1</div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Rozlož číslo 9 na dve časti. Hore a dole je spolu vždy 9. Dopíš prázdne políčka.</span></div>
+    <div class="plocha tab9"><span class="cel">9</span><table><tr><td>0</td><td>1</td><td class="p"></td><td>3</td><td class="p"></td><td>5</td><td class="p"></td><td>7</td><td class="p"></td><td>9</td></tr><tr><td class="p"></td><td>8</td><td>7</td><td class="p"></td><td>5</td><td class="p"></td><td>3</td><td class="p"></td><td>1</td><td class="p"></td></tr></table></div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Ježko Bodliak upiekol 9 medovníkov. 3 zjedol. Koľko medovníkov mu ostalo? Napíš príklad.</span></div>
+    <div class="plocha bus">
+      <span class="sk"><i o="susienka" n="9" class="s"></i></span>
+      <span class="eq"><span class="okno"></span> − <span class="okno"></span> = <span class="okno"></span></span>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Porovnaj. Napíš znak &lt;, &gt; alebo =.</span></div>
+    <div class="plocha priklady">
+      <div>5 + 4 <span class="okno"></span> 9</div>
+      <div>9 − 2 <span class="okno"></span> 8</div>
+      <div>6 + 2 <span class="okno"></span> 7</div>
+      <div>9 − 9 <span class="okno"></span> 1</div>
+      <div>4 + 3 <span class="okno"></span> 3 + 4</div>
+      <div>8 + 1 <span class="okno"></span> 9 − 1</div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> List patrí k celému týždňu, stačia jedna alebo dve úlohy denne. Pri príkladoch s okienkom v strede pomôže otázka „koľko chýba do deviatich?“. Pri porovnávaní najprv vypočítajte obe strany.
+      <b>Riešenie:</b> 1 – 9, 6, 9, 4, 6, 8 · 2 – hore 2, 4, 6, 8; dole 9, 6, 4, 2, 0 · 3 – 9 − 3 = 6 · 4 – =, &lt;, &gt;, &lt;, =, &gt;.
+      <span class="std">MAT-CO-3 · ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“ · MAT-CO-4 · „modelovanie a využívanie rôznych rozkladov čísel“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<!-- =================================================================== -->
+<!-- ÚROVEŇ 3 – VÝZVA                                                      -->
+<!-- =================================================================== -->
+<div class="list" data-uroven="3">
+  <header class="hlava" data-predmet="Matematika">Deviatková výzva</header>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">1</span><span>Ako pokračuje rad? Nájdi pravidlo a dopíš čísla.</span></div>
+    <div class="plocha rady">
+      <div><span>1</span><span>3</span><span>5</span><span class="p"></span><span class="p"></span></div>
+      <div><span>9</span><span>8</span><span>7</span><span class="p"></span><span class="p"></span></div>
+      <div><span>0</span><span>3</span><span>6</span><span class="p"></span></div>
+      <div><span>2</span><span>4</span><span>6</span><span class="p"></span><span class="p"></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">2</span><span>Rovnaké obrázky sú rovnaké čísla. Aké číslo sa schováva za obrázkom?</span></div>
+    <div class="plocha schov">
+      <div><i o="hviezda"></i> + <i o="hviezda"></i> = 8<span class="vys"><i o="hviezda"></i> = <span class="okno"></span></span></div>
+      <div><i o="jablko"></i> + 3 = 9<span class="vys"><i o="jablko"></i> = <span class="okno"></span></span></div>
+      <div><i o="srdce"></i> + <i o="srdce"></i> + <i o="srdce"></i> = 9<span class="vys"><i o="srdce"></i> = <span class="okno"></span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">3</span><span>Ježko a veverička si delia medovníky. Každý má dostať rovnako a nič nesmie ostať. Dá sa to? Zakrúžkuj.</span></div>
+    <div class="plocha napoly">
+      <div><span class="sk"><i o="susienka" n="8"></i></span><span class="an"><span>áno</span><span>nie</span></span></div>
+      <div><span class="sk"><i o="susienka" n="9"></i></span><span class="an"><span>áno</span><span>nie</span></span></div>
+      <div><span class="sk"><i o="susienka" n="6"></i></span><span class="an"><span>áno</span><span>nie</span></span></div>
+    </div>
+  </section>
+
+  <section class="uloha">
+    <div class="zadanie"><span class="c">4</span><span>Chyták: robot Bip hovorí: „9 − 0 je 0.“ Má pravdu? Zakrúžkuj a napíš správne.</span></div>
+    <div class="plocha chytak">
+      <div class="r"><span class="an"><span>áno</span><span>nie</span></span> &nbsp; 9 − 0 = <span class="okno"></span></div>
+    </div>
+  </section>
+
+  <footer class="pata">
+    <div class="rodic"><b>Pre rodiča:</b> Výzva je pre deti, ktoré do 9 už rátajú bez prstov. V úlohe 1 nech dieťa povie pravidlo nahlas, napríklad „vždy o dve viac“. V úlohe 3 môže medovníky spájať čiarou po dvoch: jeden pre ježka, jeden pre veveričku. Rad 2, 4, 6 ide o krok ďalej, až k 10.
+      <b>Riešenie:</b> 1 – 7, 9 · 6, 5 · 9 · 8, 10 · 2 – hviezda 4, jablko 6, srdce 3 · 3 – 8 áno (4 a 4), 9 nie (jeden ostane), 6 áno (3 a 3) · 4 – nie, 9 − 0 = 9.
+      <span class="std">MAT-ZV-1 · ŠVP MAT, Závislosti, vzťahy a práca s údajmi: „identifikovanie prvkov a pravidla opakujúceho sa vzoru“ · MAT-CO-3 · „znalosť a používanie statických a dynamických modelov sčítania a odčítania“</span></div>
+    <div class="darilo"></div>
+  </footer>
+</div>
+
+<script src="obrazky.js"></script><script src="nastroje.js"></script>
+</body></html>

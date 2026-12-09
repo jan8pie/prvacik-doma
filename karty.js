@@ -40,6 +40,154 @@ window.KARTY = [
    ========================================================= */
 
 /* =========================================================
+   TÝŽDEŇ 14. – 20. 12. 2026
+   Jan 9. 12.: trieda preberá V, v. Číslo 10 nepotvrdené, MAT ostáva do 9.
+   Sada: V (prvá hláska, čítanie viet áno či nie, hlásky v okienkach), MAT sčítanie
+   do 9 s listom, vianočná reťaz (vzor), príbehy do vrecka. ANJ: darček (mini dialóg),
+   zimná riekanka, piatok opakovanie ANJ, sobota príroda: najkratšie dni.
+   List na písanie v ešte nie je, karty SJL majú listy s, l, e.
+   ========================================================= */
+
+/* ---------- 19. 12. 2026 (sobota, víkendová rodinná karta) ---------- */
+{ id:"cap-najkratsi-den", datum:"2026-12-19", predmet:"CAP", obr:"🌇", kod:"CAP-EK-1",
+  nazov:"Kedy sa zotmie? Najkratšie dni v roku",
+  uvod:"V decembri sa stmieva už popoludní. Dieťa ráno odhadne, kedy sa dnes zotmie, a potom to spolu sledujete z okna. Najkratší deň v roku je 21. decembra, potom sa dni zase začnú predlžovať.",
+  meta:["celá rodina","pár minút počas dňa","okno, hodiny, papier a farbičky"],
+  stdn:"ŠVP Človek a príroda, cieľ 1: „Formulovať predpoklad a zdôvodniť ho skúsenosťou.“",
+  bloky:[
+    {typ:"spolu", text:"Ráno sa spýtajte: Kedy sa dnes zotmie? Pred obedom, po obede, alebo až pri večeri? Odhad dieťaťa si zapíšte. Popoludní sa každú chvíľu pozrite z okna a keď sa zotmie, pozrite spolu na hodiny. V decembri zapadá slnko okolo štvrtej popoludní. Dieťa potom nakreslí dve okná: jedno so svetlom pri obede a druhé s tmou pred večerou. V nedeľu to skúste znova a porovnajte."},
+    {typ:"rozhovor", zacni:"„Myslíš, že sa dnes zotmie skôr ako v lete? Prečo si to myslíš?“",
+     otazky:["Bolo vonku svetlo, keď si ráno vstával?","Prečo v lete chodíme spať, keď je ešte svetlo, a teraz je tma už pred večerou?","Čo robia zvieratá a ľudia, keď je deň taký krátky?"],
+     preteba:"V zime je slnko na oblohe nízko a krátko, preto je deň krátky a noc dlhá. Najkratší deň je 21. decembra, potom každý deň trochu svetla pribúda. V lete zapadá slnko až okolo deviatej večer. Zvieratá v zime viac odpočívajú a ľudia si svietia lampami, sviečkami a adventným vencom."},
+    {typ:"hadanka", text:"Cez deň ma skoro nevidno, v noci svietim. Raz som guľatý a raz ako rožok. Čo som?", odpoved:"Mesiac 🌙"}
+  ]},
+
+/* ---------- 18. 12. 2026 (piatok, opakovanie) ---------- */
+{ id:"anj-co-uz-viem-farma", datum:"2026-12-18", predmet:"ANJ", obr:"🐄", kod:"ANJ-RE-2", slovnik:"u3+",
+  nazov:"Čo už viem: zvieratká z farmy, farby a čísla",
+  uvod:"Opakovanie angličtiny z posledných týždňov: zvieratká z farmy, farby a rátanie. Dieťa najprv háda zvieratko, potom sa pozrie na obrázok a povie ho po anglicky aj s farbou. Na konci krátky rozhovor o tom, čo mu už ide.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Rozoznať bežné, známe slová za predpokladu, že sú vyslovené zreteľne a pomaly v známom kontexte.“",
+  bloky:[
+    {typ:"hadanka", text:"I've got four legs. I'm pink. I'm on the farm. What am I?", napoveda:"Mám štyri nohy, som ružové a žijem na farme. Čo som?", odpoved:"A pig – prasiatko 🐷"},
+    {typ:"pocuvanie", text:"Pozri na obrázok a povedz ho po anglicky, aj s farbou. Potom ťukni a skontroluj sa.",
+     slova:[["🐄","A cow."],["🐑","A white sheep."],["🐶","A brown dog."],["🦆","A yellow duck."],["🐴","A brown horse."],["🐱","A black cat."]]},
+    {typ:"rozhovor", zacni:"„Teraz ja poviem po anglicky a ty ukážeš: a duck! A teraz ty mne.“",
+     otazky:["Čo z dnešnej angličtiny ti išlo najľahšie?","Ktoré slovíčko si si nevedel spomenúť? Čo ti pomohlo?","Čo by si chcel ešte trénovať? Vymysli mi hádanku po anglicky."],
+     preteba:"Toto je opakovanie, nie skúška. Keď si dieťa nespomenie, povedzte prvú hlásku (c… cow) alebo pustite vetu z tabletu. Ak chce viac, otvorte slovník na lekcii 3 a rátajte zvieratká: one duck, two ducks, až po nine."}
+  ]},
+
+/* ---------- 17. 12. 2026 (štvrtok) ---------- */
+{ id:"anj-snow-chant", datum:"2026-12-17", predmet:"ANJ", obr:"❄️", kod:"ANJ-PR-1", slovnik:"start",
+  nazov:"Snow, snow, white snow: zimná riekanka",
+  uvod:"Krátka zimná riekanka so slovami, ktoré dieťa pozná: snow, white, tree, cow, duck. Najprv háda, čo je biele a studené, potom počúva po riadkoch, opakuje a pri tom sa hýbe ako vločka.",
+  meta:["spolu s rodičom","4 minúty","tablet so zvukom"],
+  stdn:"ŠVP ANJ, Ústny prejav: „Zrozumiteľne vysloviť jednotlivé hlásky a obmedzený počet naučených slov a slovných spojení.“",
+  bloky:[
+    {typ:"hadanka", text:"It's white. It's cold. It's on the tree. What is it?", napoveda:"Je biely, studený a je na strome. Čo je to?", odpoved:"Snow – sneh ❄️"},
+    {typ:"pocuvanie", text:"Vypočuj si riekanku po riadkoch. Opakuj ju a ukazuj rukami.",
+     slova:[["❄️","Snow, snow, white snow."],["🌲","A white tree, a white cow."],["🦆","Snow on the duck, snow on me."],["🥶","I am cold. I love snow!"]]},
+    {typ:"spolu", text:"Riekanka s pohybom: pri snow, snow padajú prsty ako vločky zhora nadol. Pri white tree sa dieťa vystrie ako strom, pri cow si urobí rožky, pri duck mávne krídlami a pri I am cold sa celé trasie. Najprv len ukazujte, potom pridajte slová. Na konci povie riekanku dieťa samo a pohyby robí rodič. Ak rodič anglicky nevie, stačí pustiť riadky z tabletu."}
+  ]},
+{ id:"mat-vrecko-pecenie", datum:"2026-12-17", predmet:"MAT", obr:"🍪", kod:"MAT-CO-5",
+  nazov:"Do vrecka: vianočné pečenie v príbehoch",
+  uvod:"Príbehy s číslami do 9 na cestu autom alebo do radu v obchode: ježko Bodliak pečie medovníky a veverička ich zdobí. Dieťa počíta v hlave alebo na prstoch a nakoniec samo vymyslí príbeh pre rodiča.",
+  meta:["spolu s rodičom","2 minúty","nič"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „analyzovanie a navrhovanie metód riešenia jednoduchých slovných úloh na sčítanie a odčítanie – zväčšenie/zmenšenie čísla o niekoľko jednotiek“",
+  bloky:[
+    {typ:"rozhovor", zacni:"„Vypočuj si príbeh a povedz mi, koľko to je.“",
+     otazky:["Ježko Bodliak upiekol 5 medovníkov a potom ešte 3. Koľko medovníkov upiekol?","Na tanieri bolo 9 medovníkov. Veverička 4 ozdobila. Koľko medovníkov je ešte neozdobených?","Sova Hu mala 7 orieškov. Veverička jej pridala ešte niekoľko a teraz ich má 9. Koľko orieškov jej pridala?"],
+     preteba:"Riešenia: 8, 5 a 2. Pri tretej úlohe pomôže dopočítať od siedmich: osem, deväť, to sú dva prsty. Keď dieťa nevie, nakreslite príbeh prstom do dlane alebo ho ukážte na prstoch."},
+    {typ:"hadanka", text:"Na plechu je 6 medovníkov. Jeden spadol a pes ho zjedol. Koľko medovníkov je ešte na plechu?", odpoved:"5 medovníkov 🍪"},
+    {typ:"spolu", text:"Teraz vymýšľa dieťa: povie vám príbeh s číslami do 9, napríklad o snehuliakoch alebo o darčekoch, a vy počítate nahlas. Raz sa zámerne pomýľte. Prišlo na to? Hrá sa kdekoľvek: v aute, v rade, pri prestieraní stola."}
+  ]},
+
+/* ---------- 16. 12. 2026 (streda) ---------- */
+{ id:"sjl-hlasky-v-okienkach", datum:"2026-12-16", predmet:"SJL", obr:"🪟", pismenka:"AMELIJOSUV:postav", kod:"SJL-PP-2",
+  nazov:"Hlásky v okienkach: s – o – v – a",
+  uvod:"Slovo sova má štyri hlásky: s – o – v – a. Dieťa za každú hlásku posunie gombík do okienka, potom číta dlhšie slová s V a skladá slová z hlások. List na celý týždeň zhrnie písmeno V, hlásky a vety.",
+  meta:["spolu s rodičom","10 minút","papier, ceruzka, 5 gombíkov, tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"hadanka", text:"Poviem ti hlásky a ty z nich zložíš slovo: s – l – i – v – a. Je fialová a rastie na strome. Čo je to?", odpoved:"Sliva, slivka 🟣"},
+    {typ:"spolu", text:"Nakreslite na papier tri okienka vedľa seba a pripravte gombíky. Pomaly povedzte osa. Pri každej hláske dieťa posunie gombík do ďalšieho okienka: o – s – a. Potom skúste nos, dom a syr. Pri slovách sova, lama a ruka nakreslite štvrté okienko. Najťažšie je veslo, má päť hlások: v – e – s – l – o. Dlhé á je jedna hláska, preto vám má len tri."},
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj slovo nahlas a potom ho povedz po hláskach. Ťukni na kartičku a skontroluj sa.",
+     slova:[["","vám"],["","Eva"],["","vlas"],["","veslo"],["","sliva"],["","Vilma"],["","Eva volá: Ivo, sem!"],["","Sova sa volá Viola."]]},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: prvá hláska V, slabiky va, ve, vi, vo, slová k obrázkom, hlásky v okienkach a vety áno, či nie. Výzva: čarovná hláska, tajnička, zlepené vety a chyták so slovom je.", subor:"sjl-hlasky-v-okienkach.pdf"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané e a E: obťahovanie, bodky a samo, potom slabiky a slová. E je v dnešných slovách Eva, veslo a sem.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-e.pdf"}
+  ]},
+{ id:"mat-vianocna-retaz", datum:"2026-12-16", predmet:"MAT", obr:"🔔", kod:"MAT-ZV-1",
+  nazov:"Vianočná reťaz: čo príde ďalej?",
+  uvod:"Hviezda, zvonček, hviezda, zvonček… čo príde ďalej? Dieťa lepí vianočnú reťaz podľa vzoru, hľadá chybu v rade a vymyslí vlastný vzor pre rodiča. Vzory sú základ matematiky aj programovania.",
+  meta:["spolu s rodičom","8 minút","farebný papier, nožnice, lepidlo; alebo cestoviny a fazule"],
+  stdn:"ŠVP MAT, Závislosti, vzťahy a práca s údajmi: „identifikovanie prvkov a pravidla opakujúceho sa vzoru tvoreného znakmi, symbolmi, obrázkami, číslami, napr. typu “ab”, “abb”, “aabb”, “abc”, “abbb”“",
+  bloky:[
+    {typ:"spolu", text:"Reťaz podľa vzoru: nastrihajte pásiky z dvoch farieb, napríklad červené a zelené. Rodič začne: červený, zelený, červený, zelený. Dieťa lepí ďalej. Potom ťažší vzor: červený, zelený, zelený. Keď má reťaz 9 článkov, dieťa ich spočíta a povie, koľko je ktorej farby. Bez papiera to ide aj s cestovinami a fazuľami na stole."},
+    {typ:"hadanka", text:"Na stromčeku visí rad: hviezda, zvonček, zvonček, hviezda, zvonček, zvonček, hviezda. Čo príde ďalej?", odpoved:"Zvonček 🔔 (vzor je hviezda a dva zvončeky)"},
+    {typ:"rozhovor", zacni:"„Pozri, toto je môj vzor: lyžička, vidlička, lyžička, vidlička. Čo príde ďalej?“",
+     otazky:["Čo príde po lyžičke? A čo potom?","Môj nový vzor: tlesk, dup, dup, tlesk, dup, dup. Zopakuj ho a pokračuj.","V rade je chyba: hviezda, zvonček, hviezda, hviezda, zvonček. Kde je? Potom vymysli vzor ty mne."],
+     preteba:"Vzor sa musí zopakovať aspoň dvakrát, až potom sa pýtajte, čo príde ďalej. Chyba je štvrtá hviezda, mal tam byť zvonček. Nech dieťa hovorí rad nahlas, chybu tak počuje. Keď vymyslí vlastný vzor, pokračujte v ňom raz zámerne s chybou a nechajte sa opraviť."}
+  ]},
+
+/* ---------- 15. 12. 2026 (utorok) ---------- */
+{ id:"anj-whats-in-the-present", datum:"2026-12-15", predmet:"ANJ", obr:"🎁", kod:"ANJ-IN-1", slovnik:"u3+",
+  nazov:"What is it? Čo je v darčeku?",
+  uvod:"Pred Vianocami hra na darčeky: rodič zabalí do šatky hračku a povie „A present for you!“. Dieťa ju ohmatá a háda po anglicky: „A duck? A cat?“ Keď uhádne, povie „Thank you!“ a balí ono.",
+  meta:["spolu s rodičom","5 minút","tablet so zvukom, šatka alebo taška, 4 malé hračky"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Porozumieť krátkym, veľmi jednoduchým otázkam a vetám za predpokladu, že sú povedané pomaly a zreteľne a sú sprevádzané vizuálnymi prostriedkami alebo gestami.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si vety a zopakuj ich.",
+     slova:[["🎁","A present for you!"],["❓","What is it?"],["🐄","Is it a cow?"],["🐱","It's a cat!"],["😊","Thank you!"],["🎄","Merry Christmas!"]]},
+    {typ:"spolu", text:"Darčeková hra: rodič zabalí do šatky alebo vloží do tašky jednu hračku a povie: „A present for you!“ Dieťa hračku ohmatá cez látku a háda: „A duck? A cat?“ Keď uhádne, rozbalí ju a povie: „Thank you!“ Potom balí dieťa a háda rodič. Hodia sa zvieratká z farmy, lopta, pastelka alebo pero. Ak rodič anglicky nevie, stačí pustiť vety z tabletu."},
+    {typ:"rozhovor", zacni:"„A present for you!“ (rodič podá dieťaťu zabalenú hračku)",
+     otazky:["Dieťa povie: „Thank you!“","Rodič: „What is it?“ Dieťa rozbalí a povie: „A duck!“ alebo „It's a duck!“","Rodič: „Merry Christmas!“ Dieťa odpovie „Merry Christmas!“ a podá darček ďalej, ďalšiemu z rodiny alebo plyšákovi."],
+     preteba:"Stačí jedno slovo, nemusí to byť celá veta. Chyby neopravujte, len zopakujte správne. Merry Christmas sa vyslovuje približne meri krismas."}
+  ]},
+{ id:"sjl-citame-v", datum:"2026-12-15", predmet:"SJL", obr:"🛶", kod:"SJL-RV-1",
+  nazov:"Čítame s V: Eva volá Ivu. Áno, či nie?",
+  uvod:"Druhý deň s V už čítame vety: Eva volá Ivu. Ivo má veslo. Niektoré vety sú pravdivé a niektoré hlúpe: Sova sa smeje? Dieťa číta a rozhoduje, áno, či nie. Potom vymýšľa hlúpe vety pre rodiča.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet so zvukom, papier, ceruzka"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“",
+  bloky:[
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj vetu nahlas a povedz: áno, alebo nie? Môže to tak byť? Potom ťukni a skontroluj sa.",
+     slova:[["","Eva volá Ivu."],["","Sova sa smeje."],["","Ivo má veslo."],["","Sliva je malá."],["","Sliva volá mamu."],["","Ema máva Ivovi."],["","Lama je sliva."],["","Iva má sovu."]]},
+    {typ:"spolu", text:"Hlúpe vety: rodič napíše tlačeným písmom na papier dve vety, jednu pravdivú a jednu hlúpu, napríklad Iva je malá. a Sova má veslo. Dieťa ich prečíta a hlúpu prečiarkne. Potom vymyslí hlúpu vetu dieťa, rodič ju napíše, dieťa ju prečíta a nakreslí, ako by to vyzeralo. Smiať sa je dovolené."},
+    {typ:"hadanka", text:"Poviem ti hlásky a ty z nich zložíš slovo: v – e – s – l – o. Čo je to?", odpoved:"Veslo 🛶"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané l a L: obťahovanie, bodky a samo, potom slabiky a slová. L je v dnešných slovách veslo, sliva a volá.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-l.pdf"}
+  ]},
+
+/* ---------- 14. 12. 2026 (pondelok) ---------- */
+{ id:"mat-devat-spolu", datum:"2026-12-14", predmet:"MAT", obr:"🧦", kod:"MAT-CO-3",
+  nazov:"Deväť spolu: sčítame do 9",
+  uvod:"Koľko je 5 a 4? Dieťa spája kôpky kociek na tablete, doma hádže ponožkové gule do dvoch košov a sčítava, koľko je v nich spolu. List na celý týždeň precvičí sčítanie a odčítanie do 9.",
+  meta:["dieťa samo aj s rodičom","10 minút","tablet, 9 ponožiek zbalených do gúľ, 2 koše alebo misky"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“",
+  bloky:[
+    {typ:"aktivita", text:"Dve kôpky kociek sa spoja do jednej. Dieťa najprv odhadne, koľko ich bude spolu, a potom to overí. Výzva ide o krok ďalej, až po desať kociek.",
+     hra:{druh:"kocky", rezim:"spoj", urovne:[["●","Ľahšie",{max:7}],["●●","Bežné",{max:9}],["●●●","Výzva",{max:10}]], predvolena:1, kol:4}},
+    {typ:"rozhovor", zacni:"„V jednej ruke mám 5 gombíkov a v druhej 4. Koľko ich mám spolu?“",
+     otazky:["Koľko je 5 a 4? Pomôž si prstami.","Koľko je 6 a 3? A koľko 3 a 6? Prečo je to rovnako?","Ako sa dá poskladať 9 z dvoch čísel? Nájdi aspoň tri spôsoby."],
+     preteba:"5 a 4 je 9. 6 a 3 aj 3 a 6 je 9: keď čísla vymeníme, súčet sa nezmení. Deväť sa dá poskladať ako 0 a 9, 1 a 8, 2 a 7, 3 a 6, 4 a 5 a aj naopak. Na prstoch: 5 na jednej ruke a 4 na druhej."},
+    {typ:"spolu", text:"Ponožkový hod: zbaľte 9 ponožiek do gúľ a postavte dva koše, jeden bližšie a druhý ďalej. Dieťa hodí všetkých 9 gúľ. Potom spolu spočítajte, koľko je v prvom koši, koľko v druhom a koľko na zemi. Dokopy je to vždy 9. Zapíšte si to čiarkami a hádžte znova. Podarí sa dostať všetkých 9 do košov?"},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: koľko chýba do 9, sčítanie s kockami, číselná os, obťahovanie deviatky, príklady, rozklad čísla 9 a porovnávanie. Výzva: rady čísel, schované čísla, delenie napoly a chyták.", subor:"mat-devat-spolu.pdf"}
+  ]},
+{ id:"sjl-v-veverica", datum:"2026-12-14", predmet:"SJL", obr:"🐿️", pismenka:"AMELIJOSUV:obrazok", kod:"SJL-PP-2",
+  nazov:"Písmeno V: veverička, vláčik, váza",
+  uvod:"Nové písmeno V: veverička, vláčik, váza. Dieťa loví doma veci, ktoré sa začínajú na V, a prvýkrát číta slabiky va, ve, vo, vu a slová Eva, Ivo, sova. Na konci hra so slabikami k obrázkom.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"spolu", text:"Lov na V: dieťa má 2 minúty a hľadá doma veci, ktoré sa začínajú na V, napríklad váza, vankúš, vidlička, voda alebo vešiak. Každé slovo povie pomaly a V na začiatku natiahne: vvváza. Potom rodič povie slovo, ktoré sa na V nezačína, napríklad lyžička, a dieťa musí rýchlo povedať: Nie!"},
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Najprv prečítaj nahlas sám. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","va"],["","ve"],["","vo"],["","vu"],["","Eva"],["","Ivo"],["","sova"],["","Iva"]]},
+    {typ:"hadanka", text:"Mám chvost ako štetec, skáčem po stromoch a zbieram oriešky. Začínam sa na V. Kto som?", odpoved:"Veverička 🐿️"},
+    {typ:"rozhovor", zacni:"„Ja poviem slovo a ty mi povieš, či sa začína na V: vláčik!“",
+     otazky:["Začína sa na V slovo voda? A slovo mlieko?","Vymysli tri zvieratká, ktoré sa začínajú na V.","Keď v slove lama vymeníme l a m, vznikne nové slovo. Aké? A čo vznikne zo slova osa, keď vymeníme o a s?"],
+     preteba:"Voda áno, mlieko nie. Zvieratká na V: veverička, vlk, vrana, vydra, včela. Z lama vznikne mala (Ema mala lamu), z osa vznikne soa, to nie je slovo, a aj to je dobrá odpoveď. Pochváľte každý pokus, aj nezmyselné slovo."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané s a S: obťahovanie, bodky a samo, potom slabiky a slová. S je v dnešnom slove sova.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-s.pdf"}
+  ]},
+
+/* =========================================================
    TÝŽDEŇ 7. – 13. 12. 2026
    Jan 4. 12.: trieda začala U, u (Šlabikár s. 52 – 53, Písanka 2 u, U) a preberá číslo 8,
    od budúceho týždňa 9. Sada: U (prvá hláska, čítanie slov a viet, hláska v slove),
