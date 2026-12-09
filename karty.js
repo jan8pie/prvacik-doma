@@ -45,7 +45,7 @@ window.KARTY = [
    Sada: V (prvá hláska, čítanie viet áno či nie, hlásky v okienkach), MAT sčítanie
    do 9 s listom, vianočná reťaz (vzor), príbehy do vrecka. ANJ: darček (mini dialóg),
    zimná riekanka, piatok opakovanie ANJ, sobota príroda: najkratšie dni.
-   List na písanie v ešte nie je, karty SJL majú listy s, l, e.
+   Karty SJL majú list na písanie v (sjl-pisanie-v, Jan 9. 12.: listy iných písmen nedopĺňať).
    ========================================================= */
 
 /* ---------- 19. 12. 2026 (sobota, víkendová rodinná karta) ---------- */
@@ -114,7 +114,7 @@ window.KARTY = [
     {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj slovo nahlas a potom ho povedz po hláskach. Ťukni na kartičku a skontroluj sa.",
      slova:[["","vám"],["","Eva"],["","vlas"],["","veslo"],["","sliva"],["","Vilma"],["","Eva volá: Ivo, sem!"],["","Sova sa volá Viola."]]},
     {typ:"tlac", urovne:3, text:"List na celý týždeň: prvá hláska V, slabiky va, ve, vi, vo, slová k obrázkom, hlásky v okienkach a vety áno, či nie. Výzva: čarovná hláska, tajnička, zlepené vety a chyták so slovom je.", subor:"sjl-hlasky-v-okienkach.pdf"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané e a E: obťahovanie, bodky a samo, potom slabiky a slová. E je v dnešných slovách Eva, veslo a sem.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-e.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané v a V, list z pondelka: dokončite ho alebo ho vytlačte znova a napíšte celý ešte raz. Slová Eva a veslo sú aj v dnešnom čítaní.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v.pdf"}
   ]},
 { id:"mat-vianocna-retaz", datum:"2026-12-16", predmet:"MAT", obr:"🔔", kod:"MAT-ZV-1",
   nazov:"Vianočná reťaz: čo príde ďalej?",
@@ -153,7 +153,7 @@ window.KARTY = [
      slova:[["","Eva volá Ivu."],["","Sova sa smeje."],["","Ivo má veslo."],["","Sliva je malá."],["","Sliva volá mamu."],["","Ema máva Ivovi."],["","Lama je sliva."],["","Iva má sovu."]]},
     {typ:"spolu", text:"Hlúpe vety: rodič napíše tlačeným písmom na papier dve vety, jednu pravdivú a jednu hlúpu, napríklad Iva je malá. a Sova má veslo. Dieťa ich prečíta a hlúpu prečiarkne. Potom vymyslí hlúpu vetu dieťa, rodič ju napíše, dieťa ju prečíta a nakreslí, ako by to vyzeralo. Smiať sa je dovolené."},
     {typ:"hadanka", text:"Poviem ti hlásky a ty z nich zložíš slovo: v – e – s – l – o. Čo je to?", odpoved:"Veslo 🛶"},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané l a L: obťahovanie, bodky a samo, potom slabiky a slová. L je v dnešných slovách veslo, sliva a volá.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-l.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané v a V, ten istý list ako v pondelok: pokračujte tam, kde dieťa skončilo. Slová veslo a volá sú aj v dnešných vetách.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v.pdf"}
   ]},
 
 /* ---------- 14. 12. 2026 (pondelok) ---------- */
@@ -184,7 +184,7 @@ window.KARTY = [
     {typ:"rozhovor", zacni:"„Ja poviem slovo a ty mi povieš, či sa začína na V: vláčik!“",
      otazky:["Začína sa na V slovo voda? A slovo mlieko?","Vymysli tri zvieratká, ktoré sa začínajú na V.","Keď v slove lama vymeníme l a m, vznikne nové slovo. Aké? A čo vznikne zo slova osa, keď vymeníme o a s?"],
      preteba:"Voda áno, mlieko nie. Zvieratká na V: veverička, vlk, vrana, vydra, včela. Z lama vznikne mala (Ema mala lamu), z osa vznikne soa, to nie je slovo, a aj to je dobrá odpoveď. Pochváľte každý pokus, aj nezmyselné slovo."},
-    {typ:"tlac", nadpis:"Píšeme", text:"Písané s a S: obťahovanie, bodky a samo, potom slabiky a slová. S je v dnešnom slove sova.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-s.pdf"}
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané v a V: obťahovanie, bodky a samo, potom slabiky va, ve, vo, Va a slová sova, Eva, veslo, volá.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v.pdf"}
   ]},
 
 /* =========================================================
