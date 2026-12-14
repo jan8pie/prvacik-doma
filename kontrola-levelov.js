@@ -6,7 +6,7 @@ const J = require("./programuj-jadro.js");
 const okno = {};
 vm.runInNewContext(fs.readFileSync(__dirname + "/programuj-levely.js", "utf8"), {window: okno});
 const chyby = [], ids = new Set(), levely = new Set(okno.BV_LEVELY.map(s => s.id));
-function druhy(prog, s = new Set()){ prog.forEach(b => { s.add(b.t); if (b.t === "repeat") druhy(b.telo, s); }); return s; }
+function druhy(prog, s = new Set()){ prog.forEach(b => { s.add(J.druhBloku(b)); if (b.t === "repeat") druhy(b.telo, s); }); return s; }
 
 for (const L of okno.BV_MIESTNOSTI){
   const c = (t) => chyby.push(`${L.id}: ${t}`);

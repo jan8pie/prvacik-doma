@@ -6,6 +6,10 @@
    Znaky v mape:  > < ^ v  Bot a kam sa pozerá     .  zem      D  diamant
                   #  prekážka levelu (ker, strom, skala, ľad)   T  strom   K  kameň   S  snehuliak
                   W  voda (Bot spadne dnu)   B  blato (dá sa prejsť, Bot sa zašpiní)   F  kvet (dá sa prejsť)
+                  2 – 9  kôpka vecí (collect treba toľkokrát)   M  muchotrávka (nezbierať!)
+                  P  plot (cez plot, vodu a kameň K sa dá preskočiť príkazom jump, cez stromy a skaly # nie)
+   Čo sa zbiera, určuje vec v BV_LEVELY (diamant, jablko, krystal, minca); miestnosť ju môže zmeniť poľom vec.
+   Bloky v zásobe: move (forward/backward), kompas (move north/south/east/west), turn, collect, jump, repeat.
    Vzhľad zeme a prekážky # sa berie podľa id levelu (luka, les, bana, sneh) z programuj-kresby.js.
 
    Polia miestnosti:
@@ -22,7 +26,10 @@ window.BV_LEVELY = [
   {id:"luka", nazov:"Lúka", popis:"prvé kroky"},
   {id:"les",  nazov:"Les",  popis:"opakovanie"},
   {id:"bana", nazov:"Baňa", popis:"cúvanie a hádanky"},
-  {id:"sneh", nazov:"Sneh", popis:"veľké výzvy"}
+  {id:"sneh", nazov:"Sneh", popis:"veľké výzvy"},
+  {id:"sad",  nazov:"Sad",  popis:"kôpky jabĺk a muchotrávky", vec:"jablko"},
+  {id:"hory", nazov:"Hory", popis:"nový príkaz jump", vec:"krystal"},
+  {id:"ostrov", nazov:"Ostrov", popis:"svetové strany N, S, E, W", vec:"minca"}
 ];
 
 window.BV_MIESTNOSTI = [
@@ -324,5 +331,226 @@ window.BV_MIESTNOSTI = [
     "#########"],
   bloky:["move","turn","collect","repeat"], najviac:10, najkratsi:8,
   riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
-  tip:"Jedna jaskynka: dva kroky, otoč, krok dnu, zober, cúvni von, otoč späť." }
+  tip:"Jedna jaskynka: dva kroky, otoč, krok dnu, zober, cúvni von, otoč späť." },
+/* ===================== LEVEL 5 SAD: kôpky a muchotrávky ===================== */
+{ id:"sad-1", level:"sad", nazov:"Kôpka jabĺk", kto:"ema",
+  uloha:"Na kôpke sú štyri jablká. Collect zoberie vždy len jedno.",
+  mapa:[
+    "#######",
+    "#F..F.#",
+    "#>..4.#",
+    "#.F...#",
+    "#######"],
+  bloky:["move","turn","collect","repeat"], najviac:8, najkratsi:4,
+  riesenie:"repeat 3 { move forward }, repeat 4 { collect }",
+  tip:"Číslo na kôpke hovorí, koľkokrát treba collect. Skús repeat 4 a dovnútra collect." },
+
+{ id:"sad-2", level:"sad", nazov:"Dve kôpky", kto:"ben",
+  uloha:"Zober jablká z oboch kôpok. Za plot Bot nevojde.",
+  mapa:[
+    "#######",
+    "#>.3.P#",
+    "#PP.PP#",
+    "#F.2.F#",
+    "#######"],
+  bloky:["move","turn","collect","repeat"], najviac:11, najkratsi:9,
+  riesenie:"move forward, move forward, repeat 3 { collect }, turn right, move forward, move forward, repeat 2 { collect }" },
+
+{ id:"sad-3", level:"sad", nazov:"Pozor, muchotrávka!", kto:"ema",
+  uloha:"Jablká zober, ale muchotrávky nie! Po muchotrávke sa dá prejsť.",
+  mapa:[
+    "########",
+    "#F.F..F#",
+    "#>DMDMD#",
+    "#..F.F.#",
+    "########"],
+  bloky:["move","turn","collect","repeat"], najviac:8, najkratsi:6,
+  riesenie:"repeat 2 { move forward, collect, move forward }, move forward, collect",
+  tip:"Na muchotrávke collect nedávaj. Krok, zober, krok bez zbierania, a znova." },
+
+{ id:"sad-4", level:"sad", nazov:"Po dvoch", kto:"ben",
+  uloha:"Na každom políčku sú dve jablká. Dá sa to so štyrmi blokmi.",
+  mapa:[
+    "#######",
+    "#.F.F.#",
+    "#>2222#",
+    "#F.F.F#",
+    "#######"],
+  bloky:["move","turn","collect","repeat"], najviac:6, najkratsi:4,
+  riesenie:"repeat 4 { move forward, repeat 2 { collect } }",
+  tip:"Do repeat môžeš dať aj ďalší repeat." },
+
+{ id:"sad-5", level:"sad", nazov:"Oprav program", kto:"ema", druh:"oprav",
+  uloha:"Bot prišiel ku kôpke, ale jedno jablko tam nechal. Oprav program.",
+  mapa:[
+    "#######",
+    "#>...P#",
+    "#PPP.P#",
+    "#F.P5.#",
+    "#######"],
+  start:"repeat 3 { move forward }, turn right, repeat 2 { move forward }, repeat 4 { collect }",
+  bloky:["move","turn","collect","repeat"], najviac:9, najkratsi:7,
+  riesenie:"repeat 3 { move forward }, turn right, repeat 2 { move forward }, repeat 5 { collect }",
+  tip:"Pozri sa na číslo na kôpke." },
+
+{ id:"sad-6", level:"sad", nazov:"Veľký zber", kto:"ben",
+  uloha:"Výzva! Obíď plot, zober všetky jablká a vyhni sa muchotrávkam.",
+  mapa:[
+    "#######",
+    "#>3M3.#",
+    "#.PPP.#",
+    "#.3M3.#",
+    "#######"],
+  bloky:["move","turn","collect","repeat"], najviac:16, najkratsi:13,
+  riesenie:"repeat 2 { move forward, repeat 3 { collect }, move forward, move forward, repeat 3 { collect }, move forward, turn right, move forward, move forward, turn right }",
+  tip:"Horná a dolná cesta sú rovnaké. Poskladaj jednu cestu aj s otočením a daj ju do repeat 2." },
+
+/* ===================== LEVEL 6 HORY: jump ===================== */
+{ id:"hory-1", level:"hory", nazov:"Hop cez potok", kto:"ema",
+  uloha:"Nový blok jump! Bot skočí o dve políčka a preskočí potok.",
+  mapa:[
+    "#######",
+    "#..W..#",
+    "#>.W.D#",
+    "#..W..#",
+    "#######"],
+  bloky:["move","turn","collect","jump"], najviac:8, najkratsi:4,
+  riesenie:"move forward, jump, move forward, collect",
+  tip:"Postav Bota tesne pred potok a daj jump." },
+
+{ id:"hory-2", level:"hory", nazov:"Kamene v ceste", kto:"ben",
+  uloha:"Cez malé kamene sa dá skákať. Máš najviac šesť blokov.",
+  mapa:[
+    "##########",
+    "#..F..F..#",
+    "#>K.K.K.D#",
+    "#F..F..F.#",
+    "##########"],
+  bloky:["move","turn","collect","jump","repeat"], najviac:6, najkratsi:4,
+  riesenie:"repeat 3 { jump }, move forward, collect" },
+
+{ id:"hory-3", level:"hory", nazov:"Skok a zober", kto:"ema",
+  uloha:"Za každým potokom sú dva krystály.",
+  mapa:[
+    "#########",
+    "#.W.W.W.#",
+    "#>W2W2W2#",
+    "#.W.W.W.#",
+    "#########"],
+  bloky:["move","turn","collect","jump","repeat"], najviac:6, najkratsi:4,
+  riesenie:"repeat 3 { jump, repeat 2 { collect } }" },
+
+{ id:"hory-4", level:"hory", nazov:"Cez skalu nie", kto:"ben",
+  uloha:"Cez vysokú skalu Bot nepreskočí, cez plot áno. Nájdi cestu.",
+  mapa:[
+    "########",
+    "#..P..D#",
+    "#>.#...#",
+    "#..#...#",
+    "########"],
+  bloky:["move","turn","collect","jump","repeat"], najviac:10, najkratsi:8,
+  riesenie:"move forward, turn left, move forward, turn right, jump, move forward, move forward, collect",
+  tip:"Najprv hore k plotu, potom skok cez plot." },
+
+{ id:"hory-5", level:"hory", nazov:"Dokonči program", kto:"ema", druh:"dokonci",
+  uloha:"Bot už preskočil prvý potok. Dokonči program, nech zoberie krystál.",
+  mapa:[
+    "#######",
+    "#>.W.##",
+    "####.##",
+    "#.DW.##",
+    "#######"],
+  start:"move forward, jump, turn right",
+  bloky:["move","turn","collect","jump","repeat"], najviac:10, najkratsi:8,
+  riesenie:"move forward, jump, turn right, move forward, move forward, turn right, jump, collect" },
+
+{ id:"hory-6", level:"hory", nazov:"Horské jazero", kto:"ben",
+  uloha:"Výzva! Na každej strane je potok a kôpka krystálov. Stačí sedem blokov.",
+  mapa:[
+    "#######",
+    "#>.W2.#",
+    "#2###.#",
+    "#W###W#",
+    "#.###2#",
+    "#.2W..#",
+    "#######"],
+  bloky:["move","turn","collect","jump","repeat"], najviac:9, najkratsi:7,
+  riesenie:"repeat 4 { move forward, jump, repeat 2 { collect }, move forward, turn right }",
+  tip:"Každá strana je rovnaká: krok, skok, zober dvakrát, krok, otoč sa." },
+
+/* ===================== LEVEL 7 OSTROV: svetové strany ===================== */
+{ id:"ostrov-1", level:"ostrov", nazov:"Kompas", kto:"ema",
+  uloha:"Nový blok: move north ide na sever, hore na mape. Nezáleží, kam sa Bot pozerá.",
+  mapa:[
+    "#######",
+    "#W.D.W#",
+    "#.....#",
+    "#W.>.W#",
+    "#######"],
+  bloky:["kompas","collect"], najviac:6, najkratsi:3,
+  riesenie:"move north, move north, collect",
+  tip:"N je north, sever, hore. S je south, juh, dole. E je east, východ, vpravo. W je west, západ, vľavo." },
+
+{ id:"ostrov-2", level:"ostrov", nazov:"Na východ a na juh", kto:"ben",
+  uloha:"Choď na východ a potom na juh ku kôpke mincí.",
+  mapa:[
+    "#######",
+    "#v...W#",
+    "#WWW.W#",
+    "#W..3W#",
+    "#######"],
+  bloky:["kompas","collect","repeat"], najviac:8, najkratsi:6,
+  riesenie:"repeat 3 { move east }, repeat 2 { move south }, repeat 3 { collect }" },
+
+{ id:"ostrov-3", level:"ostrov", nazov:"Štyri strany", kto:"ema",
+  uloha:"Mince sú na sever, juh, východ aj západ od Bota. Zober všetky štyri.",
+  mapa:[
+    "#######",
+    "#W.#.W#",
+    "#..D..#",
+    "#.D^D.#",
+    "#..D..#",
+    "#W.#.W#",
+    "#######"],
+  bloky:["kompas","collect","repeat"], najviac:14, najkratsi:11,
+  riesenie:"move north, collect, move south, move east, collect, move west, move south, collect, move north, move west, collect" },
+
+{ id:"ostrov-4", level:"ostrov", nazov:"Kam pôjde Bot?", kto:"ben", druh:"kam",
+  uloha:"Pozri na kompas a ťukni, kde Bot skončí.",
+  mapa:[
+    "#######",
+    "#W...W#",
+    "#.....#",
+    "#...#.#",
+    "#>....#",
+    "#######"],
+  start:"repeat 2 { move east, move north }, move west",
+  bloky:[], najviac:18, najkratsi:4,
+  riesenie:"repeat 2 { move east, move north }, move west" },
+
+{ id:"ostrov-5", level:"ostrov", nazov:"Oprav program", kto:"ema", druh:"oprav",
+  uloha:"Bot ide zlým smerom a narazí do palmy. Oprav jednu svetovú stranu.",
+  mapa:[
+    "#######",
+    "#vDDD.#",
+    "#WWW.W#",
+    "#WW.2W#",
+    "#######"],
+  start:"repeat 3 { move east, collect }, repeat 2 { move north }, repeat 2 { collect }",
+  bloky:["kompas","collect","repeat"], najviac:9, najkratsi:7,
+  riesenie:"repeat 3 { move east, collect }, repeat 2 { move south }, repeat 2 { collect }" },
+
+{ id:"ostrov-6", level:"ostrov", nazov:"Pirátsky poklad", kto:"ben",
+  uloha:"Výzva! Po schodoch z mincí až k veľkému pokladu.",
+  mapa:[
+    "########",
+    "#>.WWWW#",
+    "#WD.WWW#",
+    "#WWD.WW#",
+    "#WWWD.W#",
+    "#WWWWD5#",
+    "########"],
+  bloky:["kompas","collect","repeat"], najviac:9, najkratsi:7,
+  riesenie:"repeat 4 { move east, move south, collect }, move east, repeat 5 { collect }",
+  tip:"Jeden schod: na východ, na juh, zober. Na konci je kôpka piatich mincí." }
 ];

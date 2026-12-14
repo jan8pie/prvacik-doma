@@ -3,7 +3,7 @@
 :root{
   --bg:#EDF1F5; --card:#FFFFFF; --ink:#1C2633; --muted:#5A6676; --line:#D8DFE7; --soft:#F5F7FA;
   --inf:#7B4FC9; --inf-soft:#EEE7FA; --inf-ink:#FFFFFF; --ok:#1F8A4C; --no:#B9473F;
-  --b-move:#3B7DDD; --b-turn:#8E5BD6; --b-collect:#E9A92A; --b-repeat:#E8742C; --b-start:#2E9E5B;
+  --b-move:#3B7DDD; --b-kompas:#1C8FB0; --b-turn:#8E5BD6; --b-collect:#E9A92A; --b-jump:#C2457A; --b-repeat:#E8742C; --b-start:#2E9E5B;
   --f-head:"Lexend","Trebuchet MS",system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --f-kod:ui-monospace,"Cascadia Mono","Consolas","Menlo",monospace;
@@ -72,7 +72,7 @@ button{font:inherit;color:inherit}
 .bv-hlavna{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 @media (min-width:920px){.bv-hlavna{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 .bv-plocha{display:flex;flex-direction:column;gap:10px}
-.bv-scena{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#BFE6FF}
+.bv-scena{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#BFE6FF;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35), 0 6px 18px rgba(28,38,51,.12)}
 .bv-scena > svg{display:block;width:100%;height:auto;max-height:62vh;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .bv-ovladanie{display:flex;gap:8px;flex-wrap:wrap}
 .bv-tl{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--f-head);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
@@ -118,7 +118,7 @@ button{font:inherit;color:inherit}
 
 /* bloky */
 .bv-blok{--bf:var(--b-move);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;font-family:var(--f-head);font-weight:700;font-size:16px;color:#fff;width:max-content;max-width:100%}
-.bv-blok.turn{--bf:var(--b-turn)}.bv-blok.collect{--bf:var(--b-collect)}.bv-blok.repeat{--bf:var(--b-repeat)}
+.bv-blok.turn{--bf:var(--b-turn)}.bv-blok.kompas{--bf:var(--b-kompas)}.bv-blok.jump{--bf:var(--b-jump)}.bv-blok.collect{--bf:var(--b-collect)}.bv-blok.repeat{--bf:var(--b-repeat)}
 .bv-hlava,.bv-klobuk{display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 10px;background:var(--bf);border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18), inset 0 3px 0 rgba(255,255,255,.18)}
 .bv-blok.collect .bv-hlava{color:#3B2A00}
 .bv-ik{width:22px;height:22px;flex:none}
@@ -197,3 +197,27 @@ body.len-text .bv-blok select{font-family:var(--f-kod)}
 .bv-napoveda p{margin:0;flex:1 1 300px}
 .bv-napoveda code{font-family:var(--f-kod);font-size:15px;background:#fff;border-radius:6px;padding:1px 6px;line-height:1.8}
 @media (max-width:620px){.bv-uloha{flex-wrap:wrap}.bv-napoveda-tl{flex:1;justify-content:center}}
+
+/* živšia mapa (14. 12.): iskry, trblietanie vody, fakle, sneženie, dýchanie a žmurkanie Bota */
+.vec .iskra{opacity:0;animation:bv-iskra 3s ease-in-out infinite;animation-delay:var(--oneskor, 0s);transform-box:fill-box;transform-origin:center}
+.vec .iskra path{transform:translate(14px,-16px)}
+@keyframes bv-iskra{0%,70%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.vec .odznak text{font-family:var(--f-head);font-weight:700;font-size:20px}
+.trblet{animation:bv-trblet 3s ease-in-out infinite;opacity:0}
+@keyframes bv-trblet{0%,60%,100%{opacity:0}75%{opacity:.9}}
+.plamen{animation:bv-plamen .5s steps(2) infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bv-plamen{to{transform:scaleY(1.25) scaleX(.85)}}
+.ziara{animation:bv-ziara 1.6s ease-in-out infinite alternate}
+@keyframes bv-ziara{to{opacity:.7}}
+.vlocka{animation:bv-vlocka linear infinite}
+@keyframes bv-vlocka{from{transform:translate(0,0)}50%{transform:translate(14px, calc(var(--h) / 2))}to{transform:translate(0, var(--h))}}
+.oblak{animation:bv-oblak 14s ease-in-out infinite alternate}
+@keyframes bv-oblak{to{translate:30px 0}}
+.bv-bot .bot-dych{animation:bv-dych 2.4s ease-in-out infinite}
+@keyframes bv-dych{50%{transform:translateY(-1.5px)}}
+.bv-bot .oci{animation:bv-zmurk 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bv-zmurk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bv-bot .anten-svetlo{animation:bv-anten 1.8s ease-in-out infinite alternate}
+.bv-bot.zeleny .bot-telo{filter:hue-rotate(-70deg) saturate(1.4)}
+.ruzica text{font-family:var(--f-head);font-weight:700;font-size:15px;fill:#2E2B36}
+@media (prefers-reduced-motion: reduce){.vec .iskra,.trblet,.plamen,.ziara,.vlocka,.oblak,.bv-bot .bot-dych,.bv-bot .oci{animation:none}.vlocka{display:none}}
