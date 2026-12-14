@@ -244,3 +244,9 @@ body.len-text .bv-blok,body.len-text .bv-klobuk{font-family:var(--f-kod);font-si
 .bv-bot.zeleny .bot-telo{filter:hue-rotate(-70deg) saturate(1.4)}
 .ruzica text{font-family:var(--f-head);font-weight:700;font-size:15px;fill:#2E2B36}
 @media (prefers-reduced-motion: reduce){.vec .iskra,.trblet,.plamen,.ziara,.vlocka,.oblak,.bv-bot .bot-dych,.bv-bot .oci{animation:none}.vlocka{display:none}}
+
+/* prepínač jazyka hry SK / EN */
+.bv-jazyk{display:inline-flex;margin-left:auto;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.bv-jazyk button{font-family:var(--f-head);font-weight:700;font-size:17px;min-width:52px;min-height:42px;padding:4px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.bv-jazyk button[aria-pressed="true"]{background:var(--b-start);color:#fff}
+.bv-jazyk button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}

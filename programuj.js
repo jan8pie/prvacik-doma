@@ -2,7 +2,7 @@
    Pravidlá a beh programu sú v programuj-jadro.js, levely v programuj-levely.js, kresby v programuj-kresby.js. */
 (function(){
 "use strict";
-const J = window.BV_JADRO, K = window.BV_KRESBY, LEVELY = window.BV_MIESTNOSTI, SVETY = window.BV_LEVELY, TK = window.TK_KRESBY;
+const J = window.BV_JADRO, K = window.BV_KRESBY, LEVELY = window.BV_MIESTNOSTI, SVETY = window.BV_LEVELY, TK = window.TK_KRESBY, EN = window.BV_EN || {levely:{}, miestnosti:{}};
 const S = K.S, V = K.V, NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 const cakaj = ms => new Promise(r => setTimeout(r, ms));
@@ -11,10 +11,89 @@ const DX = J.DX, DY = J.DY;
 /* ---------------- nastavenia a postup (len v prehliadači) ---------------- */
 function nacitaj(k){ try { return JSON.parse(localStorage.getItem(k)) || null; } catch(e){ return null; } }
 function uloz(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-const nast = Object.assign({zobraz:"ikony", tempo:"bezne", hlas:"1", zvuk:"1"}, nacitaj("bv-nastavenia"));
+const nast = Object.assign({zobraz:"ikony", tempo:"bezne", hlas:"1", zvuk:"1", jazyk:"sk"}, nacitaj("bv-nastavenia"));
 let postup = nacitaj("bv-postup") || {};
 const TEMPO = {pomaly:400, bezne:230, rychlo:130};
 const T = () => TEMPO[nast.tempo] || 230;
+
+/* ---------------- jazyk hry: slovenčina alebo jednoduchá angličtina ---------------- */
+const en = () => nast.jazyk === "en";
+const VECI_EN = {diamant:["diamond", "diamonds"], jablko:["apple", "apples"], krystal:["crystal", "crystals"], minca:["coin", "coins"]};
+const tvarVeci = (vec, n) => en() ? (VECI_EN[vec] || VECI_EN.diamant)[n === 1 ? 0 : 1] : K.tvarVeci(vec, n);
+const nazovSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].nazov : sv.nazov;
+const popisSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].popis : sv.popis;
+const txM = (L, k) => en() && EN.miestnosti[L.id] && EN.miestnosti[L.id][k] || (en() && k === "tip" ? "" : L[k]);
+const NARAZ_EN = {strom:"a tree", kamen:"a stone", plot:"the fence", snehuliak:"a snowman", okraj:"the edge of the map"};
+const PREKAZKA_EN = {luka:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
+const TX = {
+  sk: {
+    miestnosti: (h, n) => `${h} z ${n} miestností`, miestnost: "miestnosť", hotova: ", hotová", z: "z",
+    blokov: n => `${n} blokov`, zMax: (n, m) => `<b>${n}</b> z ${m} blokov`,
+    hadanka: "Hádanka", hadankaText: "Program sa nedá meniť. Prečítaj ho a ťukni na mape na políčko, kde Bot skončí. Potom stlač Spusti.",
+    bloky: "Bloky", kos: "Pusti sem a blok zmizne", kolko: "Koľkokrát", zmen: "Zmeniť", kolkoOkno: "Koľkokrát opakovať", smerOkno: "Vyber smer",
+    clap: "Čľap!", splech: "Špľach!", bum: "Bum!", fuj: "Fuj!",
+    inde: `<b>Bot skončil inde.</b> Pozri sa na program ešte raz. Ťukni na iné políčko a skús znova.`, indeH: "Bot skončil inde. Skús znova.",
+    znova: "Skúsiť znova",
+    vysoko: `<b>Bum!</b> Cez takú vysokú prekážku Bot nepreskočí. Preskočiť sa dá voda, plot a malý kameň.`,
+    naraz: kam => `<b>Bum!</b> Bot narazil ${kam}. Červený blok ukazuje, kde sa to stalo.`, narazH: "Bum! Bot narazil. Skús to opraviť.",
+    voda: `<b>Špľach!</b> Bot spadol do vody. Vylovíme ho, skús inú cestu.`, vodaH: "Špľach! Bot spadol do vody.",
+    prazdne: vec => `<b>Tu nič nie je.</b> Collect zoberie ${vec}, len keď na ňom Bot stojí. Na kôpke zoberie vždy len jeden kus.`, prazdneH: "Tu nič nie je.",
+    jed: `<b>Fuj, muchotrávka!</b> Tá je jedovatá, tú nezbieraj. Po muchotrávke sa dá prejsť, len na nej nedávaj collect.`, jedH: "Fuj, muchotrávka! Tú nezbieraj.",
+    zostali: (n, tv) => `<b>Program skončil</b>, ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`, zostaliH: "Ešte tu niečo ostalo.",
+    dlho: `<b>Bot sa unavil.</b> Program je príliš dlhý.`, dlhoH: "Bot sa unavil.",
+    tipNapoveda: "Nevieš ďalej? Ťukni hore na Nápovedu.",
+    pochvaly: ["Výborne!", "Super, Bot to zvládol!", "Paráda!", "Si programátor!"],
+    celyLevel: n => `Celý level ${n} je hotový!`, hotovo: (h, c, n) => `Hotovo ${h} z ${c} miestností v leveli ${n}.`,
+    dalsiLevel: "Ďalší level", dalsiaMiestnost: "Ďalšia miestnosť", levely: "Levely",
+    rady: {
+      postav: "Pozri, kam sa Bot pozerá, ukazuje to biela šípka. Turn left a turn right sú z pohľadu Bota. Program môžeš púšťať po jednom bloku tlačidlom Krok.",
+      kompas: "Pozri na ružicu v rohu mapy: N je hore, S dole, E vpravo, W vľavo. Pri move north nezáleží, kam sa Bot pozerá.",
+      oprav: "Pusti program tlačidlom Krok. Blok, pri ktorom sa to pokazí, sa zafarbí na červeno. Chyba býva v ňom alebo tesne pred ním.",
+      dokonci: "Najprv pusti hotový začiatok. Kde Bot zastal? Odtiaľ pokračuj ďalšími blokmi.",
+      kam: "Prst daj na Bota a choď s ním po programe políčko po políčku. Pri turn sa otoč s ním."
+    },
+    rada: "Rada:", riesenie: "Riešenie:", riesenieKam: "Bot skončí na políčku so žltým rámikom.",
+    zacni: "Začni takto:", zacniH: "Začiatok programu je napísaný v nápovede.",
+    celeRies: "Celé riešenie:", celeRiesH: "Celé riešenie je napísané v nápovede.", vloz: "Vložiť do programu", viac: "Ešte viac pomôcť",
+    naozajVymaz: "Naozaj vymazať?",
+    html: {levelyTl: "← Levely", napoveda: "Nápoveda", spusti: "Spusti", krok: "Krok", naStart: "Na štart", program: "Program", povodny: "Pôvodný program", vymaz: "Vymazať",
+      tag: "Programovanie", h1: "Programko s Botom", citaj: "Prečítať zadanie", mapa: "Mapa miestnosti s Botom", zasoba: "Zásoba blokov", vyber: "Výber levelu"}
+  },
+  en: {
+    miestnosti: (h, n) => `${h} of ${n} rooms`, miestnost: "room", hotova: ", done", z: "of",
+    blokov: n => `${n} blocks`, zMax: (n, m) => `<b>${n}</b> of ${m} blocks`,
+    hadanka: "Puzzle", hadankaText: "You can't change this program. Read it and tap the square where Bot stops. Then press Run.",
+    bloky: "Blocks", kos: "Drop a block here to delete it", kolko: "How many times", zmen: "Change", kolkoOkno: "How many times?", smerOkno: "Choose a direction",
+    clap: "Squelch!", splech: "Splash!", bum: "Bump!", fuj: "Yuck!",
+    inde: `<b>Bot stopped somewhere else.</b> Look at the program again. Tap a different square and try again.`, indeH: "Bot stopped somewhere else. Try again.",
+    znova: "Try again",
+    vysoko: `<b>Bump!</b> Bot can't jump over something so tall. Bot can jump over water, a fence or a small stone.`,
+    naraz: kam => `<b>Bump!</b> Bot bumped into ${kam}. The red block shows where it happened.`, narazH: "Bump! Bot bumped into something. Try to fix it.",
+    voda: `<b>Splash!</b> Bot fell into the water. We'll get Bot out. Try a different way.`, vodaH: "Splash! Bot fell into the water.",
+    prazdne: vec => `<b>There is nothing here.</b> Collect takes the ${vec} only when Bot stands on it. Collect takes one from a pile.`, prazdneH: "There is nothing here.",
+    jed: `<b>Yuck, a toadstool!</b> It's poisonous. Don't collect it. Bot can walk over it, but don't use collect there.`, jedH: "Yuck, a toadstool! Don't collect it.",
+    zostali: (n, tv) => `<b>The program ended</b>, but there ${n === 1 ? "is still 1 left" : `are still ${n} ${tv} left`}. Look at the numbers on the piles.`, zostaliH: "Something is still here.",
+    dlho: `<b>Bot is tired.</b> The program is too long.`, dlhoH: "Bot is tired.",
+    tipNapoveda: "Stuck? Tap Help at the top.",
+    pochvaly: ["Well done!", "Great, Bot did it!", "Awesome!", "You are a coder!"],
+    celyLevel: n => `The whole ${n} level is done!`, hotovo: (h, c, n) => `${h} of ${c} rooms done in ${n}.`,
+    dalsiLevel: "Next level", dalsiaMiestnost: "Next room", levely: "Levels",
+    rady: {
+      postav: "Look where Bot is looking. The white arrow shows it. Turn left and turn right are from Bot's view. Press Step to run one block at a time.",
+      kompas: "Look at the compass in the corner. N is up, S is down, E is right, W is left. With move north, it doesn't matter where Bot is looking.",
+      oprav: "Run the program with Step. The block where it goes wrong turns red. The mistake is in that block or just before it.",
+      dokonci: "First run the start of the program. Where did Bot stop? Go on from there with more blocks.",
+      kam: "Put your finger on Bot. Follow the program one square at a time. At turn, turn with Bot."
+    },
+    rada: "Tip:", riesenie: "Answer:", riesenieKam: "Bot stops on the square with the yellow frame.",
+    zacni: "Start like this:", zacniH: "The start of the program is in the help box.",
+    celeRies: "Whole answer:", celeRiesH: "The whole answer is in the help box.", vloz: "Put it in the program", viac: "More help",
+    naozajVymaz: "Delete everything?",
+    html: {levelyTl: "← Levels", napoveda: "Help", spusti: "Run", krok: "Step", naStart: "Reset", program: "Program", povodny: "First program", vymaz: "Delete",
+      tag: "Coding", h1: "Programko with Bot", citaj: "Read the task", mapa: "Room map with Bot", zasoba: "Blocks to use", vyber: "Choose a level"}
+  }
+};
+const tx = k => TX[en() ? "en" : "sk"][k];
 
 /* ---------------- zvuky (krátke tóny, nič sa nesťahuje) ---------------- */
 let ac = null;
@@ -53,24 +132,44 @@ const ZVUK = {
   zmaz: () => ton(220, .12, "sine", .1, 0, 120)
 };
 
-/* ---------------- hlas (slovenský hlas zariadenia, ak je) ---------------- */
-let hlasSk = null;
+/* ---------------- hlas: slovenský alebo anglický hlas zariadenia ---------------- */
+let hlasSk = null, hlasEn = null;
 function vyberHlas(){
   if (!("speechSynthesis" in window)) return;
   const v = speechSynthesis.getVoices();
   hlasSk = v.find(h => /^sk(-|_|$)/i.test(h.lang)) || null;
-  $("hlasInfo").textContent = !v.length ? "" : hlasSk ? "Hlas: " + hlasSk.name + "." : "V tomto zariadení chýba slovenský hlas, zadanie si prečítajte spolu.";
+  /* anglický: najprv známe hlasy počítača (Microsoft, Google), inak len jazyk a predvolený hlas zariadenia */
+  const anj = v.filter(h => /^en(-|_|$)/i.test(h.lang));
+  hlasEn = anj.find(h => /^en[-_]GB/i.test(h.lang) && /Microsoft|Google/i.test(h.name)) || anj.find(h => /Microsoft|Google/i.test(h.name)) || null;
+  const maEn = anj.length > 0;
+  $("hlasInfo").textContent = !v.length ? "" : en()
+    ? (maEn ? "Anglický hlas: " + (hlasEn ? hlasEn.name : "predvolený hlas zariadenia") + "." : "V tomto zariadení chýba anglický hlas, zadanie si prečítajte spolu.")
+    : (hlasSk ? "Hlas: " + hlasSk.name + "." : "V tomto zariadení chýba slovenský hlas, zadanie si prečítajte spolu.");
 }
 if ("speechSynthesis" in window){ vyberHlas(); try { speechSynthesis.addEventListener("voiceschanged", vyberHlas); } catch(e){} }
 function povedz(text){
   if (nast.hlas !== "1" || !("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
-    if (!hlasSk) vyberHlas();
-    if (!hlasSk) return;
-    const u = new SpeechSynthesisUtterance(text); u.voice = hlasSk; u.lang = hlasSk.lang; u.rate = .95;
+    if (!hlasSk && !hlasEn) vyberHlas();
+    const u = new SpeechSynthesisUtterance(text);
+    if (en()){
+      if (hlasEn){ u.voice = hlasEn; u.lang = hlasEn.lang; } else u.lang = "en-GB";
+      u.rate = .9;
+    } else {
+      if (!hlasSk) return;
+      u.voice = hlasSk; u.lang = hlasSk.lang; u.rate = .95;
+    }
     speechSynthesis.speak(u);
   } catch(e){}
+}
+/* statické texty stránky podľa jazyka */
+function prelozStranku(){
+  const h = tx("html");
+  document.documentElement.lang = en() ? "en" : "sk";
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = h[e.dataset.t]; });
+  document.querySelectorAll("[data-t-aria]").forEach(e => e.setAttribute("aria-label", h[e.dataset.tAria]));
+  if (!$("btnVymaz").dataset.istota) $("btnVymaz").textContent = h.vymaz;
 }
 
 /* ---------------- ikony blokov ---------------- */
@@ -105,14 +204,14 @@ function vykresliVyber(){
     if (!lv.length) return;
     const hotove = lv.filter(l => postup[l.id]).length;
     const k = document.createElement("div"); k.className = "bv-svet " + sv.id + (hotove === lv.length ? " cely" : "");
-    k.innerHTML = `<div class="bv-svet-ik">${K.ikonaSveta(sv.id, sv.vec)}</div><div class="bv-svet-txt"><span class="bv-svet-cislo">Level ${si + 1}</span><h2>${sv.nazov}</h2><p>${sv.popis}</p>
-      <div class="bv-svet-stav"><span class="bv-pruh"><i style="width:${Math.round(hotove / lv.length * 100)}%"></i></span>${hotove} z ${lv.length} miestností</div></div><div class="bv-lvly"></div>`;
+    k.innerHTML = `<div class="bv-svet-ik">${K.ikonaSveta(sv.id, sv.vec)}</div><div class="bv-svet-txt"><span class="bv-svet-cislo">Level ${si + 1}</span><h2>${nazovSveta(sv)}</h2><p>${popisSveta(sv)}</p>
+      <div class="bv-svet-stav"><span class="bv-pruh"><i style="width:${Math.round(hotove / lv.length * 100)}%"></i></span>${tx("miestnosti")(hotove, lv.length)}</div></div><div class="bv-lvly"></div>`;
     const box = k.querySelector(".bv-lvly");
     lv.forEach((l, i) => {
       const b = document.createElement("a"); b.className = "bv-lv" + (l === dalsi ? " dalsi" : "") + (postup[l.id] ? " hotovy" : "");
       b.href = "#" + l.id;
-      b.innerHTML = `<span class="c">${i + 1}</span><span class="h">${postup[l.id] ? FAJKA : DRUH_IK[l.druh || "postav"]}</span><span class="n">${l.nazov}</span>`;
-      b.setAttribute("aria-label", `Level ${si + 1} ${sv.nazov}, miestnosť ${i + 1}: ${l.nazov}${postup[l.id] ? ", hotová" : ""}`);
+      b.innerHTML = `<span class="c">${i + 1}</span><span class="h">${postup[l.id] ? FAJKA : DRUH_IK[l.druh || "postav"]}</span><span class="n">${txM(l, "nazov")}</span>`;
+      b.setAttribute("aria-label", `Level ${si + 1} ${nazovSveta(sv)}, ${tx("miestnost")} ${i + 1}: ${txM(l, "nazov")}${postup[l.id] ? tx("hotova") : ""}`);
       box.append(b);
     });
     v.append(k);
@@ -136,9 +235,9 @@ function otvorLevel(id){
   st.prog = L.start ? J.rozober(L.start) : [];
   const sv = SVETY.find(s => s.id === L.level), poradie = LEVELY.filter(l => l.level === L.level).indexOf(L) + 1;
   $("vyber").hidden = true; $("hra").hidden = false;
-  $("lvNazov").textContent = `Level ${SVETY.indexOf(sv) + 1} ${sv.nazov} · miestnosť ${poradie} z ${LEVELY.filter(l => l.level === L.level).length} · ${L.nazov}`;
+  $("lvNazov").textContent = `Level ${SVETY.indexOf(sv) + 1} ${nazovSveta(sv)} · ${tx("miestnost")} ${poradie} ${tx("z")} ${LEVELY.filter(l => l.level === L.level).length} · ${txM(L, "nazov")}`;
   st.napoveda = 0; $("napoveda").hidden = true; $("napoveda").innerHTML = "";
-  $("ulohaText").textContent = L.uloha;
+  $("ulohaText").textContent = txM(L, "uloha");
   $("avatar").innerHTML = TK ? `<svg viewBox="30 12 80 80">${TK.postava(L.kto || "ema").replace('class="kruh"', 'class="kruh" display="none"')}</svg>` : "";
   $("btnPovodny").hidden = !(L.druh === "oprav" || L.druh === "dokonci");
   $("hra").classList.toggle("kam", L.druh === "kam");
@@ -146,7 +245,7 @@ function otvorLevel(id){
   vykresliZasobu();
   naStart();
   vykresliProgram();
-  povedz(L.uloha);
+  povedz(txM(L, "uloha"));
   window.scrollTo({top: 0});
 }
 function ukazVyber(){
@@ -265,7 +364,7 @@ function naStart(){
 }
 function aktualizujPocitadlo(){
   const n = mapa ? mapa.spolu : 0;
-  $("pocitadlo").innerHTML = n ? `<svg viewBox="-24 -28 48 48" aria-hidden="true">${K.vec(vecLevelu(st.level))}</svg><b>${st.nazbierane}</b> z ${n}` : "";
+  $("pocitadlo").innerHTML = n ? `<svg viewBox="-24 -28 48 48" aria-hidden="true">${K.vec(vecLevelu(st.level))}</svg><b>${st.nazbierane}</b> ${tx("z")} ${n}` : "";
 }
 
 /* ================= BLOKY: zásoba a program ================= */
@@ -278,7 +377,7 @@ function blokHtml(b, cesta, vZasobe){
   const lenText = nast.zobraz === "text";
   const vyber = (k, hod, moz) => (vZasobe || st.level?.druh === "kam")
     ? `<span class="bv-volba pevna">${hod}</span>`
-    : `<button type="button" class="bv-volba" data-k="${k}" aria-haspopup="true" aria-label="${k === "n" ? "Koľkokrát" : "Zmeniť"}: ${hod}">${hod}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+    : `<button type="button" class="bv-volba" data-k="${k}" aria-haspopup="true" aria-label="${k === "n" ? tx("kolko") : tx("zmen")}: ${hod}">${hod}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   let hlava;
   if (b.t === "move" || b.t === "turn") hlava = `${lenText ? "" : ik(b.o)}<span class="slovo">${b.t}</span>${vyber("o", b.o, VOLBY[druh])}`;
   else if (b.t === "jump") hlava = `${lenText ? "" : ik("jump")}<span class="slovo">jump</span>`;
@@ -302,13 +401,13 @@ function vykresliZasobu(){
   const z = $("zasoba"); z.innerHTML = "";
   const L = st.level;
   if (L.druh === "kam"){
-    z.innerHTML = `<div class="bv-kam-pokyn"><b>Hádanka</b><p>Program sa nedá meniť. Prečítaj ho a ťukni na mape na políčko, kde Bot skončí. Potom stlač Spusti.</p></div>`;
+    z.innerHTML = `<div class="bv-kam-pokyn"><b>${tx("hadanka")}</b><p>${tx("hadankaText")}</p></div>`;
     return;
   }
-  const h = document.createElement("div"); h.className = "bv-zas-nadpis"; h.textContent = "Bloky"; z.append(h);
+  const h = document.createElement("div"); h.className = "bv-zas-nadpis"; h.textContent = tx("bloky"); z.append(h);
   for (const t of L.bloky) z.append(blokHtml(NOVY[t](), null, true));
   const kos = document.createElement("div"); kos.className = "bv-kos"; kos.id = "kos";
-  kos.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H20 M9 7 V4.5 H15 V7 M6.5 7 L7.5 20 H16.5 L17.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 10.5 V16.5 M14 10.5 V16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Pusti sem a blok zmizne</span>`;
+  kos.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H20 M9 7 V4.5 H15 V7 M6.5 7 L7.5 20 H16.5 L17.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 10.5 V16.5 M14 10.5 V16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${tx("kos")}</span>`;
   z.append(kos);
 }
 function vykresliProgram(){
@@ -323,7 +422,7 @@ function vykresliProgram(){
 }
 function aktualizujPocet(){
   const n = J.pocetBlokov(st.prog), max = st.level.najviac;
-  $("pocBlokov").innerHTML = st.level.druh === "kam" ? `<b>${n}</b> blokov` : `<b>${n}</b> z ${max} blokov`;
+  $("pocBlokov").innerHTML = st.level.druh === "kam" ? tx("blokov")(`<b>${n}</b>`) : tx("zMax")(n, max);
   $("pocBlokov").classList.toggle("plny", n >= max && st.level.druh !== "kam");
   document.querySelectorAll("#zasoba .bv-blok").forEach(b => b.classList.toggle("vypnuty", n >= max));
 }
@@ -455,7 +554,7 @@ function otvorVolby(btn){
   const lenText = nast.zobraz === "text";
   volbyPre = {cesta, k, btn};
   volbyOkno.className = `bv-volby ${druh}` + (k === "n" ? " cisla" : "") + (druh === "kompas" ? " ruzica" : "");
-  volbyOkno.setAttribute("aria-label", k === "n" ? "Koľkokrát opakovať" : "Vyber smer");
+  volbyOkno.setAttribute("aria-label", k === "n" ? tx("kolkoOkno") : tx("smerOkno"));
   volbyOkno.innerHTML = `<div class="bv-volby-nadpis">${k === "n" ? "repeat … times" : b.t}</div><div class="bv-volby-mriezka">${moz.map(m =>
     `<button type="button" data-hod="${m}" data-smer="${m}"${String(m) === String(hod) ? ' class="zvolena" aria-pressed="true"' : ' aria-pressed="false"'}>${k === "n" || lenText ? "" : ik(m)}<span>${m}</span></button>`).join("")}</div>`;
   volbyOkno.hidden = false;
@@ -563,7 +662,7 @@ async function prehraj(k){
     st.bot.classList.remove("ide");
     if (k.akcia === "move"){
       botVRade(k.y);
-      if (k.blato){ st.zablateny = true; botSmer(k.smer); fxText("Čľap!", k.x, k.y, "#6B4A2C"); sum(.2, .15); }
+      if (k.blato){ st.zablateny = true; botSmer(k.smer); fxText(tx("clap"), k.x, k.y, "#6B4A2C"); sum(.2, .15); }
       stopa(k.x, k.y);
       await cakaj(60);
       return;
@@ -583,7 +682,7 @@ async function prehraj(k){
     kvapky(k.x, k.y);
     await anim(hyb, [{transform:"translate(0,0)", opacity:1}, {transform:"translate(0,26px) scale(1,.6)", opacity:.25}], 600);
     hyb.style.opacity = .25; hyb.style.transform = "translate(0,26px) scale(1,.6)";
-    fxText("Špľach!", k.x, k.y, "#1D6FB0");
+    fxText(tx("splech"), k.x, k.y, "#1D6FB0");
     await cakaj(400);
     return;
   }
@@ -620,7 +719,7 @@ async function prehraj(k){
     await anim(hyb, [{transform:"translate(0,0)"}, {transform:`translate(${DX[sm] * 26}px,${DY[sm] * 26}px)`, offset:.45}, {transform:`translate(${DX[sm] * 10}px,${DY[sm] * 10}px) rotate(${DX[sm] ? -DX[sm] * 8 : 6}deg)`, offset:.7}, {transform:"translate(0,0)"}], t * 1.3);
     trasMapu();
     hviezdicky(k.x, k.y);
-    fxText("Bum!", k.x, k.y, "#C0392B");
+    fxText(tx("bum"), k.x, k.y, "#C0392B");
     await cakaj(500);
     return;
   }
@@ -630,7 +729,7 @@ async function prehraj(k){
     if (m) anim(m, [{transform:"translateY(0)"}, {transform:"translateY(-10px)"}, {transform:"translateY(0)"}], 400);
     st.bot.classList.add("zeleny");
     await anim(hyb, [{transform:"rotate(0)"}, {transform:"rotate(-10deg)"}, {transform:"rotate(10deg)"}, {transform:"rotate(-6deg)"}, {transform:"rotate(0)"}], 700);
-    fxText("Fuj!", k.x, k.y, "#2E8B3A");
+    fxText(tx("fuj"), k.x, k.y, "#2E8B3A");
     await cakaj(400);
     return;
   }
@@ -711,24 +810,25 @@ async function koniec(){
     const ok = st.odhad && st.odhad.x === v.bot.x && st.odhad.y === v.bot.y;
     if (ok) return vyhra();
     st.pokusy++;
-    return sprava(`<b>Bot skončil inde.</b> Pozri sa na program ešte raz. Ťukni na iné políčko a skús znova.`, [["Skúsiť znova", () => { st.odhad = null; naStart(); }]], "chyba", "Bot skončil inde. Skús znova.");
+    return sprava(tx("inde"), [[tx("znova"), () => { st.odhad = null; naStart(); }]], "chyba", tx("indeH"));
   }
   if (v.koniec.typ === "vyhra") return vyhra();
   st.pokusy++;
   let text, hlas;
-  if (v.koniec.typ === "naraz"){
-    const kam = v.koniec.do === "prekazka" ? K.SVETY[L.level].meno : NARAZ_TEXT[v.koniec.do];
-    text = v.koniec.vysoko ? `<b>Bum!</b> Cez takú vysokú prekážku Bot nepreskočí. Preskočiť sa dá voda, plot a malý kameň.`
-      : `<b>Bum!</b> Bot narazil ${kam}. Červený blok ukazuje, kde sa to stalo.`;
-    hlas = "Bum! Bot narazil. Skús to opraviť.";
+  const typ = v.koniec.typ;
+  if (typ === "naraz"){
+    const kam = en() ? (v.koniec.do === "prekazka" ? PREKAZKA_EN[L.level] || "something" : NARAZ_EN[v.koniec.do])
+      : (v.koniec.do === "prekazka" ? K.SVETY[L.level].meno : NARAZ_TEXT[v.koniec.do]);
+    text = v.koniec.vysoko ? tx("vysoko") : tx("naraz")(kam);
+    hlas = tx("narazH");
   }
-  else if (v.koniec.typ === "voda"){ text = `<b>Špľach!</b> Bot spadol do vody. Vylovíme ho, skús inú cestu.`; hlas = "Špľach! Bot spadol do vody."; }
-  else if (v.koniec.typ === "prazdne"){ const vec = K.tvarVeci(vecLevelu(L), 1); text = `<b>Tu nič nie je.</b> Collect zoberie ${vec}, len keď na ňom Bot stojí. Na kôpke zoberie vždy len jeden kus.`; hlas = "Tu nič nie je."; }
-  else if (v.koniec.typ === "jed"){ text = `<b>Fuj, muchotrávka!</b> Tá je jedovatá, tú nezbieraj. Po muchotrávke sa dá prejsť, len na nej nedávaj collect.`; hlas = "Fuj, muchotrávka! Tú nezbieraj."; }
-  else if (v.koniec.typ === "zostali"){ const n = v.koniec.pocet, tv = K.tvarVeci(vecLevelu(L), n); text = `<b>Program skončil</b>, ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`; hlas = "Ešte tu niečo ostalo."; }
-  else { text = `<b>Bot sa unavil.</b> Program je príliš dlhý.`; hlas = "Bot sa unavil."; }
-  const tip = st.pokusy >= 2 && !st.napoveda ? `<span class="bv-tip">Nevieš ďalej? Ťukni hore na Nápovedu.</span>` : "";
-  sprava(text + tip, [["Skúsiť znova", naStart]], "chyba", hlas);
+  else if (typ === "voda"){ text = tx("voda"); hlas = tx("vodaH"); }
+  else if (typ === "prazdne"){ text = tx("prazdne")(tvarVeci(vecLevelu(L), 1)); hlas = tx("prazdneH"); }
+  else if (typ === "jed"){ text = tx("jed"); hlas = tx("jedH"); }
+  else if (typ === "zostali"){ const n = v.koniec.pocet; text = tx("zostali")(n, tvarVeci(vecLevelu(L), n)); hlas = tx("zostaliH"); }
+  else { text = tx("dlho"); hlas = tx("dlhoH"); }
+  const tip = st.pokusy >= 2 && !st.napoveda ? `<span class="bv-tip">${tx("tipNapoveda")}</span>` : "";
+  sprava(text + tip, [[tx("znova"), naStart]], "chyba", hlas);
 }
 async function vyhra(){
   const L = st.level;
@@ -740,43 +840,36 @@ async function vyhra(){
   const i = levelIdx(L.id), dalsi = LEVELY[i + 1], lv = LEVELY.filter(l => l.level === L.level);
   const hotove = lv.filter(l => postup[l.id]).length, sv = SVETY.find(s => s.id === L.level);
   const koniecLevelu = !dalsi || dalsi.level !== L.level;
-  const pochvala = ["Výborne!", "Super, Bot to zvládol!", "Paráda!", "Si programátor!"][Math.floor(Math.random() * 4)];
-  const stav = hotove === lv.length ? `Celý level ${sv.nazov} je hotový!` : `Hotovo ${hotove} z ${lv.length} miestností v leveli ${sv.nazov}.`;
+  const pochvaly = tx("pochvaly"), pochvala = pochvaly[Math.floor(Math.random() * pochvaly.length)];
+  const stav = hotove === lv.length ? tx("celyLevel")(nazovSveta(sv)) : tx("hotovo")(hotove, lv.length, nazovSveta(sv));
   const tl = [];
-  if (dalsi) tl.push([koniecLevelu ? "Ďalší level" : "Ďalšia miestnosť", () => { location.hash = dalsi.id; }, "hlavne"]);
-  tl.push(["Levely", () => { location.hash = ""; }]);
+  if (dalsi) tl.push([koniecLevelu ? tx("dalsiLevel") : tx("dalsiaMiestnost"), () => { location.hash = dalsi.id; }, "hlavne"]);
+  tl.push([tx("levely"), () => { location.hash = ""; }]);
   await cakaj(500);
   sprava(`<span class="bv-pohar">${FAJKA}</span><b>${pochvala}</b><span class="bv-tip">${stav}</span>`, tl, "vyhra", pochvala);
 }
 
 /* ================= NÁPOVEDA: tri kroky (rada, začiatok, celé riešenie) ================= */
-const RADY = {
-  postav: "Pozri, kam sa Bot pozerá, ukazuje to biela šípka. Turn left a turn right sú z pohľadu Bota. Program môžeš púšťať po jednom bloku tlačidlom Krok.",
-  kompas: "Pozri na ružicu v rohu mapy: N je hore, S dole, E vpravo, W vľavo. Pri move north nezáleží, kam sa Bot pozerá.",
-  oprav: "Pusti program tlačidlom Krok. Blok, pri ktorom sa to pokazí, sa zafarbí na červeno. Chyba býva v ňom alebo tesne pred ním.",
-  dokonci: "Najprv pusti hotový začiatok. Kde Bot zastal? Odtiaľ pokračuj ďalšími blokmi.",
-  kam: "Prst daj na Bota a choď s ním po programe políčko po políčku. Pri turn sa otoč s ním."
-};
 function napoveda(){
   const L = st.level, box = $("napoveda"), druh = L.druh || "postav";
   st.napoveda = Math.min(3, (st.napoveda || 0) + 1);
   const ries = J.rozober(L.riesenie);
   let html, hlas;
-  const rada = L.tip || (druh === "postav" && pouzivaKompas(L) ? RADY.kompas : RADY[druh]);
-  if (st.napoveda === 1){ html = `<b>Rada:</b> ${rada}`; hlas = rada; }
+  const RADY = tx("rady"), rada = txM(L, "tip") || (druh === "postav" && pouzivaKompas(L) ? RADY.kompas : RADY[druh]);
+  if (st.napoveda === 1){ html = `<b>${tx("rada")}</b> ${rada}`; hlas = rada; }
   else if (druh === "kam"){
     const v = J.spusti(L, ries);
-    html = `<b>Riešenie:</b> Bot skončí na políčku so žltým rámikom.`; hlas = "Bot skončí na políčku so žltým rámikom.";
+    html = `<b>${tx("riesenie")}</b> ${tx("riesenieKam")}`; hlas = tx("riesenieKam");
     st.odhad = {x:v.bot.x, y:v.bot.y}; naStart(); st.napoveda = 3;
   }
   else if (st.napoveda === 2){
     const zac = ries.slice(0, Math.max(1, Math.ceil(ries.length / 3)));
-    html = `<b>Začni takto:</b> <code>${J.naText(zac)}</code> …`; hlas = "Začiatok programu je napísaný v nápovede.";
+    html = `<b>${tx("zacni")}</b> <code>${J.naText(zac)}</code> …`; hlas = tx("zacniH");
   } else {
-    html = `<b>Celé riešenie:</b> <code>${J.naText(ries)}</code> <button type="button" class="bv-tl-mal" id="btnVlozRies">Vložiť do programu</button>`;
-    hlas = "Celé riešenie je napísané v nápovede.";
+    html = `<b>${tx("celeRies")}</b> <code>${J.naText(ries)}</code> <button type="button" class="bv-tl-mal" id="btnVlozRies">${tx("vloz")}</button>`;
+    hlas = tx("celeRiesH");
   }
-  box.innerHTML = `<p>${html}</p>` + (st.napoveda < 3 ? `<button type="button" class="bv-tl-mal" id="btnViac">Ešte viac pomôcť</button>` : "");
+  box.innerHTML = `<p>${html}</p>` + (st.napoveda < 3 ? `<button type="button" class="bv-tl-mal" id="btnViac">${tx("viac")}</button>` : "");
   box.hidden = false;
   povedz(hlas);
   const viac = $("btnViac"); if (viac) viac.addEventListener("click", napoveda);
@@ -822,8 +915,8 @@ $("btnLevely").addEventListener("click", () => { location.hash = ""; });
 $("btnVymaz").addEventListener("click", () => {
   const b = $("btnVymaz");
   if (!st.prog.length) return;
-  if (b.dataset.istota !== "1"){ b.dataset.istota = "1"; b.textContent = "Naozaj vymazať?"; setTimeout(() => { b.dataset.istota = ""; b.textContent = "Vymazať"; }, 2500); return; }
-  b.dataset.istota = ""; b.textContent = "Vymazať";
+  if (b.dataset.istota !== "1"){ b.dataset.istota = "1"; b.textContent = tx("naozajVymaz"); setTimeout(() => { b.dataset.istota = ""; b.textContent = tx("html").vymaz; }, 2500); return; }
+  b.dataset.istota = ""; b.textContent = tx("html").vymaz;
   st.prog = []; st.vybrany = null; ZVUK.zmaz(); zmenaProgramu(); naStart();
 });
 $("btnPovodny").addEventListener("click", () => { st.prog = J.rozober(st.level.start); zmenaProgramu(); naStart(); });
@@ -833,12 +926,26 @@ $("btnZmazPostup").addEventListener("click", () => {
   postup = {}; uloz("bv-postup", postup); b.dataset.istota = ""; b.textContent = "Zmazať postup";
   if (!st.level) vykresliVyber();
 });
-$("ulohaRepro").addEventListener("click", () => { if (nast.hlas !== "1"){ nast.hlas = "1"; ulozNast(); } povedz(st.level.uloha); });
+$("ulohaRepro").addEventListener("click", () => { if (nast.hlas !== "1"){ nast.hlas = "1"; ulozNast(); } povedz(txM(st.level, "uloha")); });
 document.querySelectorAll("[data-nast]").forEach(b => b.addEventListener("click", () => {
   nast[b.dataset.nast] = b.dataset.hod; ulozNast();
   if (b.dataset.nast === "zobraz" && st.level){ vykresliZasobu(); vykresliProgram(); }
   if (b.dataset.nast === "hlas" && nast.hlas !== "1" && "speechSynthesis" in window) speechSynthesis.cancel();
+  if (b.dataset.nast === "jazyk") zmenJazyk();
 }));
+function zmenJazyk(){
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  prelozStranku(); vyberHlas(); zavriVolby(false);
+  if (st.level){
+    const L = st.level, sv = SVETY.find(s => s.id === L.level), lv = LEVELY.filter(l => l.level === L.level);
+    $("lvNazov").textContent = `Level ${SVETY.indexOf(sv) + 1} ${nazovSveta(sv)} · ${tx("miestnost")} ${lv.indexOf(L) + 1} ${tx("z")} ${lv.length} · ${txM(L, "nazov")}`;
+    $("ulohaText").textContent = txM(L, "uloha");
+    if (st.napoveda){ st.napoveda--; napoveda(); }
+    if (!st.bezi) naStart();
+    vykresliZasobu(); vykresliProgram(); aktualizujPocitadlo();
+    povedz(txM(L, "uloha"));
+  } else vykresliVyber();
+}
 function ulozNast(){
   uloz("bv-nastavenia", nast);
   document.querySelectorAll("[data-nast]").forEach(b => b.setAttribute("aria-pressed", String(nast[b.dataset.nast] === b.dataset.hod)));
@@ -850,5 +957,6 @@ document.addEventListener("keydown", e => {
 });
 
 ulozNast();
+prelozStranku();
 podlaAdresy();
 })();
