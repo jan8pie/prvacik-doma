@@ -13,8 +13,8 @@ function nacitaj(k){ try { return JSON.parse(localStorage.getItem(k)) || null; }
 function uloz(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 const nast = Object.assign({zobraz:"ikony", tempo:"bezne", hlas:"1", zvuk:"1"}, nacitaj("bv-nastavenia"));
 let postup = nacitaj("bv-postup") || {};
-const TEMPO = {pomaly:720, bezne:460, rychlo:230};
-const T = () => TEMPO[nast.tempo] || 460;
+const TEMPO = {pomaly:400, bezne:230, rychlo:130};
+const T = () => TEMPO[nast.tempo] || 230;
 
 /* ---------------- zvuky (krátke tóny, nič sa nesťahuje) ---------------- */
 let ac = null;
