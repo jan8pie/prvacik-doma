@@ -12,7 +12,7 @@ Web: https://jan8pie.github.io/prvacik-doma/
 - `stav.js` – čo trieda už preberala (písmená, čísla). Jediné miesto, kde sa to zapisuje; na webe sa nenačíta.
 - `sada.js` – prehľad pred výrobou novej sady kariet: `node sada.js` (stav triedy, karty z minulých týždňov, čo opakovať), `node sada.js --karta id` vypíše jednu kartu ako vzor.
 - `kocky.html`, `pismenka.html`, `slovnik.html` – tri hry; spoločná hlavička je v `hlavicka.css`.
-- `programuj.html` – Programko s Botom (bloky move, turn, collect, repeat). Levely a miestnosti sú v `programuj-levely.js`, po úprave spusti `node kontrola-levelov.js`.
+- `programuj.html` – Programko s Botom (bloky move, turn, collect, repeat, jump, kompas; prepínač SK/EN). Levely a miestnosti sú v `programuj-levely.js`, anglické texty v `programuj-levely-en.js`, po úprave spusti `node kontrola-levelov.js`.
 - `pismo.css`, `pismo/` – písma uložené v repe (stránka nič nesťahuje od tretích strán).
 - `manifest.webmanifest`, `sw.js`, `ikony/` – ikona na plochu a práca bez internetu.
 - `.nojekyll` – hovorí GitHub Pages, aby súbory zobrazil tak, ako sú.

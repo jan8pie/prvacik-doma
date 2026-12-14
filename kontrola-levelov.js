@@ -5,6 +5,8 @@ const fs = require("fs"), vm = require("vm");
 const J = require("./programuj-jadro.js");
 const okno = {};
 vm.runInNewContext(fs.readFileSync(__dirname + "/programuj-levely.js", "utf8"), {window: okno});
+vm.runInNewContext(fs.readFileSync(__dirname + "/programuj-levely-en.js", "utf8"), {window: okno});
+const EN = okno.BV_EN;
 const chyby = [], ids = new Set(), levely = new Set(okno.BV_LEVELY.map(s => s.id));
 function druhy(prog, s = new Set()){ prog.forEach(b => { s.add(J.druhBloku(b)); if (b.t === "repeat") druhy(b.telo, s); }); return s; }
 
@@ -12,6 +14,9 @@ for (const L of okno.BV_MIESTNOSTI){
   const c = (t) => chyby.push(`${L.id}: ${t}`);
   if (ids.has(L.id)) c("id sa opakuje"); ids.add(L.id);
   if (!levely.has(L.level)) c("neznámy level " + L.level);
+  const en = EN.miestnosti[L.id];
+  if (!en || !en.nazov || !en.uloha) c("chýba anglický text v programuj-levely-en.js");
+  else if (L.tip && !en.tip) c("chýba anglický tip");
   if (new Set(L.mapa.map(r => r.length)).size > 1) c("riadky mapy nemajú rovnakú dĺžku");
   try { J.nacitajMapu(L); } catch (e) { c(e.message); continue; }
   let r;
@@ -34,5 +39,7 @@ for (const L of okno.BV_MIESTNOSTI){
   }
   console.log(`${L.id.padEnd(8)} ${(L.druh || "postav").padEnd(8)} ${String(n).padStart(2)} blokov  ${L.nazov}`);
 }
+for (const sv of okno.BV_LEVELY) if (!EN.levely[sv.id]) chyby.push(`level ${sv.id}: chýba anglický názov v programuj-levely-en.js`);
+for (const id in EN.miestnosti) if (!ids.has(id)) chyby.push(`${id}: anglický text bez miestnosti`);
 if (chyby.length){ console.log("\nCHYBY:\n" + chyby.join("\n")); process.exit(1); }
 console.log(`\nVšetkých ${okno.BV_MIESTNOSTI.length} miestností je v poriadku.`);
