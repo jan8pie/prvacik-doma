@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programko s Botom · Prváčik doma</title>
+<meta name="description" content="Programovanie pre prvákov: z blokov move, turn, collect a repeat skladáš program pre robotíka Bota, ktorý v kockovom svete zbiera diamanty.">
+<link rel="stylesheet" href="pismo.css">
+<link rel="stylesheet" href="hlavicka.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikony/ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikony/ikona-180.png">
+<link rel="stylesheet" href="programuj.css?v=1">
+</head>
+<body>
+<div class="bv-wrap">
+  <header class="hl inf">
+    <a class="hl-spat" href="./">← Prváčik doma</a>
+    <div class="hl-r"><span class="hl-tag">Programovanie</span><h1>Programko s Botom</h1></div>
+    <details class="hl-info" id="info"><summary>Pre rodiča</summary>
+      <p>Hra je ako na informatickom krúžku: dieťa skladá z blokov program a robotík Bot ho vykoná. Bloky sú po anglicky: <i>move forward / backward</i> (krok dopredu alebo cúvnuť), <i>turn left / right</i> (otočiť sa na mieste), <i>collect</i> (zobrať diamant) a <i>repeat</i> (zopakovať bloky vo vnútri).</p>
+      <p>Bloky sa ťahajú myšou alebo prstom zo zásoby do programu. Ťuk na blok v zásobe ho pridá na koniec programu, a ak je vybraný blok repeat (ťuk naň), pridá sa dovnútra. Blok sa zmaže tak, že ho dieťa vytiahne z programu von. Voľbu v bloku (forward, left, číslo) zmení ťuk na ňu.</p>
+      <p><b>Spusti</b> prejde celý program, <b>Krok</b> vykoná jeden blok (dobré na hľadanie chyby), <b>Na štart</b> vráti Bota späť. Blok, ktorý Bot práve robí, svieti. Nič sa nehodnotí, čas sa nemeria, chyba nič nestojí.</p>
+      <p>Okrem skladania sú tu úlohy <b>Oprav program</b>, <b>Dokonči program</b> a <b>Kam pôjde Bot?</b> (dieťa číta program a ťukne na políčko, kde Bot skončí). Každý level (Lúka, Les, Baňa, Sneh) má 6 miestností. Všetky sú otvorené, odporúčaná ďalšia miestnosť bliká a hotové majú fajku. Postup sa ukladá len v tomto prehliadači.</p>
+      <p><b>Nápoveda</b> má tri kroky: rada, začiatok programu a celé riešenie s tlačidlom na vloženie.</p>
+      <div class="bv-nast">
+        <div class="bv-seg" role="group" aria-label="Zobrazenie blokov"><span>Bloky</span>
+          <button type="button" data-nast="zobraz" data-hod="ikony">Ikona a text</button>
+          <button type="button" data-nast="zobraz" data-hod="text">Len text</button></div>
+        <div class="bv-seg" role="group" aria-label="Rýchlosť Bota"><span>Bot</span>
+          <button type="button" data-nast="tempo" data-hod="pomaly">Pomaly</button>
+          <button type="button" data-nast="tempo" data-hod="bezne">Bežne</button>
+          <button type="button" data-nast="tempo" data-hod="rychlo">Rýchlo</button></div>
+        <div class="bv-seg" role="group" aria-label="Hlas"><span>Hlas</span>
+          <button type="button" data-nast="hlas" data-hod="1">Áno</button>
+          <button type="button" data-nast="hlas" data-hod="0">Nie</button></div>
+        <div class="bv-seg" role="group" aria-label="Zvuky"><span>Zvuky</span>
+          <button type="button" data-nast="zvuk" data-hod="1">Áno</button>
+          <button type="button" data-nast="zvuk" data-hod="0">Nie</button></div>
+                <button type="button" class="bv-tl-mal" id="btnZmazPostup">Zmazať postup</button>
+      </div>
+      <p class="bv-hlas-info" id="hlasInfo"></p>
+    </details>
+  </header>
+
+  <!-- výber levelu -->
+  <section class="bv-vyber" id="vyber" aria-label="Výber levelu"></section>
+
+  <!-- jeden level -->
+  <section class="bv-hra" id="hra" hidden>
+    <div class="bv-lista">
+      <button type="button" class="bv-tl-mal" id="btnLevely">← Levely</button>
+      <span class="bv-lv-nazov" id="lvNazov"></span>
+      <span class="bv-pocitadlo" id="pocitadlo"></span>
+    </div>
+    <div class="bv-uloha">
+      <span class="bv-avatar" id="avatar" aria-hidden="true"></span>
+      <p id="ulohaText"></p>
+      <button type="button" class="bv-repro" id="ulohaRepro" aria-label="Prečítať zadanie"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 15 H14 L23 7 V33 L14 25 H7 Z" fill="currentColor"/><path d="M27.5 15 Q31 20 27.5 25" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M31.5 10.5 Q38 20 31.5 29.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="bv-napoveda-tl" id="btnNapoveda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="18.5" width="6" height="2.2" rx="1" fill="currentColor"/></svg>Nápoveda</button>
+    </div>
+    <div class="bv-napoveda" id="napoveda" hidden aria-live="polite"></div>
+    <div class="bv-hlavna">
+      <div class="bv-plocha">
+        <div class="bv-scena" id="scena">
+          <svg id="svg" role="img" aria-label="Mapa miestnosti s Botom"></svg>
+        </div>
+        <div class="bv-sprava" id="sprava" hidden aria-live="polite"></div>
+        <div class="bv-ovladanie">
+          <button type="button" class="bv-tl bv-spusti" id="btnSpusti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor"/></svg>Spusti</button>
+          <button type="button" class="bv-tl" id="btnKrok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L13 12 L5 19 Z" fill="currentColor"/><rect x="15" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>Krok</button>
+          <button type="button" class="bv-tl" id="btnNaStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9 A7.5 7.5 0 1 0 19.5 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 4 V10 H14.5 Z" fill="currentColor"/></svg>Na štart</button>
+        </div>
+      </div>
+      <div class="bv-dielna" id="dielna">
+        <div class="bv-zasoba" id="zasoba" aria-label="Zásoba blokov"></div>
+        <div class="bv-program-obal">
+          <div class="bv-prog-hlava"><span class="bv-prog-nadpis">Program</span><span class="bv-poc-blokov" id="pocBlokov"></span>
+            <button type="button" class="bv-tl-mal" id="btnPovodny" hidden>Pôvodný program</button>
+            <button type="button" class="bv-tl-mal" id="btnVymaz">Vymazať</button></div>
+          <div class="bv-program" id="program" aria-label="Program"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="tukaj-kresby.js?v=1"></script>
+<script src="programuj-jadro.js?v=1"></script>
+<script src="programuj-levely.js?v=1"></script>
+<script src="programuj-kresby.js?v=1"></script>
+<script src="programuj.js?v=1"></script>
+</body>
+</html>

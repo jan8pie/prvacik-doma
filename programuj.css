@@ -1,0 +1,199 @@
+/* Botova výprava – vzhľad (triedy bv-). Farby a písma ako ostatné hry, fialová = programovanie.
+   Rozloženie hry: na PC vľavo mapa s tlačidlami, vpravo zásoba blokov a program; na mobile pod sebou. */
+:root{
+  --bg:#EDF1F5; --card:#FFFFFF; --ink:#1C2633; --muted:#5A6676; --line:#D8DFE7; --soft:#F5F7FA;
+  --inf:#7B4FC9; --inf-soft:#EEE7FA; --inf-ink:#FFFFFF; --ok:#1F8A4C; --no:#B9473F;
+  --b-move:#3B7DDD; --b-turn:#8E5BD6; --b-collect:#E9A92A; --b-repeat:#E8742C; --b-start:#2E9E5B;
+  --f-head:"Lexend","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-kod:ui-monospace,"Cascadia Mono","Consolas","Menlo",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171E; --card:#1B222C; --ink:#E7ECF2; --muted:#9AA6B5; --line:#2D3745; --soft:#222B37;
+  --inf:#A985EE; --inf-soft:#2B2340; --inf-ink:#140D22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171E; --card:#1B222C; --ink:#E7ECF2; --muted:#9AA6B5; --line:#2D3745; --soft:#222B37;
+  --inf:#A985EE; --inf-soft:#2B2340; --inf-ink:#140D22; color-scheme:dark}
+.hl.inf{--hc:var(--inf);--hc-ink:var(--inf-ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+h1,h2{font-family:var(--f-head);font-weight:700}
+.bv-wrap{max-width:1200px;margin:0 auto;padding-block:12px 28px;padding-left:max(14px, env(safe-area-inset-left, 0px));padding-right:max(14px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:12px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--inf);outline-offset:2px}
+
+/* nastavenia pre rodiča */
+.bv-nast{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+.bv-seg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bv-seg span{font-weight:700;color:var(--muted);margin-right:2px}
+.bv-seg button,.bv-tl-mal{font-size:15px;min-height:36px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bv-seg button[aria-pressed="true"]{background:var(--inf);border-color:var(--inf);color:var(--inf-ink);font-weight:700}
+.bv-tl-mal:hover,.bv-seg button:hover{border-color:var(--inf)}
+.bv-hlas-info{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* ================= výber levelu ================= */
+.bv-vyber{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.bv-vyber{grid-template-columns:1fr 1fr}}
+.bv-svet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:10px 14px;align-items:center}
+.bv-svet-ik svg{display:block;width:96px;height:auto;border-radius:12px}
+.bv-svet h2{margin:0;font-size:22px}
+.bv-svet p{margin:2px 0 0;color:var(--muted);display:flex;align-items:center;gap:4px}
+.bv-lvly{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.bv-lvly{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bv-lv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;min-height:92px;transition:transform .12s, border-color .12s}
+.bv-lv:hover{transform:translateY(-2px);border-color:var(--inf)}
+.bv-lv .c{font-family:var(--f-head);font-weight:700;font-size:24px;line-height:1.1}
+.bv-lv .h{display:flex;gap:1px}
+.bv-lv .n{font-size:12px;color:var(--muted);text-align:center;line-height:1.2}
+.bv-lv.hotovy{border-color:#E9C46A;background:#FFF8E3}
+.bv-lv.dalsi{border-color:var(--inf);background:var(--inf-soft);animation:bv-pulz 1.6s ease-in-out infinite}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bv-lv.hotovy{background:#3A321A}}
+@keyframes bv-pulz{50%{box-shadow:0 0 0 5px color-mix(in srgb, var(--inf) 30%, transparent)}}
+.bv-hv{width:16px;height:16px;fill:#D5DBE3;stroke:#A7B0BC;stroke-width:1.2}
+.bv-hv.plna{fill:#FFC93C;stroke:#C98A00}
+
+/* ================= hra ================= */
+.bv-hra{display:flex;flex-direction:column;gap:10px}
+.bv-lista{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bv-lv-nazov{font-family:var(--f-head);font-weight:700;font-size:18px;flex:1}
+.bv-pocitadlo{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-head);font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 14px 2px 8px}
+.bv-pocitadlo:empty{display:none}
+.bv-pocitadlo svg{width:28px;height:28px}
+.bv-pocitadlo.cink{animation:bv-cink .5s}
+@keyframes bv-cink{40%{transform:scale(1.25)}}
+.bv-uloha{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px}
+.bv-avatar{flex:none;width:58px;height:58px;border-radius:14px;background:var(--inf-soft);overflow:hidden}
+.bv-avatar svg{width:100%;height:100%;display:block}
+.bv-uloha p{margin:0;flex:1;font-size:18px;font-weight:700;font-family:var(--f-head);line-height:1.35}
+.bv-repro{flex:none;width:46px;height:46px;border-radius:12px;border:none;background:var(--inf);color:var(--inf-ink);cursor:pointer;display:grid;place-items:center}
+.bv-repro svg{width:28px;height:28px}
+
+.bv-hlavna{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media (min-width:920px){.bv-hlavna{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.bv-plocha{display:flex;flex-direction:column;gap:10px}
+.bv-scena{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#BFE6FF}
+.bv-scena > svg{display:block;width:100%;height:auto;max-height:62vh;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bv-ovladanie{display:flex;gap:8px;flex-wrap:wrap}
+.bv-tl{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--f-head);font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bv-tl svg{width:22px;height:22px}
+.bv-tl:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.bv-tl:disabled{opacity:.45;cursor:default;transform:none}
+.bv-tl.bv-spusti,.bv-tl.hlavne{background:var(--b-start);border-color:#23804A;color:#fff;box-shadow:0 3px 0 #1D6B3D;flex:1;max-width:240px}
+
+/* správa o výsledku cez spodok mapy */
+.bv-sprava{animation:bv-vyjdi .3s ease-out}
+@keyframes bv-vyjdi{from{opacity:0;transform:translateY(-12px)}}
+.bv-sprava-in{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.12);border:3px solid var(--line);text-align:center}
+.bv-sprava.vyhra .bv-sprava-in{border-color:#FFC93C}
+.bv-sprava.chyba .bv-sprava-in{border-color:#F2B0A8}
+.bv-sprava p{margin:0 0 10px;font-size:17px}
+.bv-sprava p b{font-family:var(--f-head);font-size:20px;display:block}
+.bv-sprava-tl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bv-sprava .bv-tl{min-height:44px;font-size:16px;padding:4px 14px}
+.bv-hviezdy{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.bv-hviezdy .bv-hv{width:44px;height:44px}
+.bv-hviezdy .bv-hv.plna{animation:bv-hviezda .5s backwards}
+.bv-hviezdy .bv-hv:nth-child(2){animation-delay:.15s}.bv-hviezdy .bv-hv:nth-child(3){animation-delay:.3s}
+@keyframes bv-hviezda{from{transform:scale(0) rotate(-90deg)}}
+.bv-tip{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+
+/* ================= dielňa: zásoba a program ================= */
+.bv-dielna{display:grid;grid-template-columns:minmax(150px,205px) minmax(0,1fr);gap:10px;align-items:stretch}
+@media (max-width:520px){.bv-dielna{grid-template-columns:132px minmax(0,1fr)}}
+.bv-zasoba{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;position:relative}
+.bv-zas-nadpis,.bv-prog-nadpis{font-family:var(--f-head);font-weight:700;color:var(--muted);font-size:15px}
+.bv-program-obal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bv-prog-hlava{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bv-prog-hlava .bv-prog-nadpis{flex:1}
+.bv-poc-blokov{font-size:14px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:2px 10px}
+.bv-poc-blokov.plny{color:var(--no)}
+.bv-poc-blokov.trasie{animation:bv-tras .4s}
+@keyframes bv-tras{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bv-prog-hlava .bv-tl-mal{min-height:32px;font-size:14px;padding:2px 10px}
+.bv-program{min-height:340px;max-height:64vh;overflow:auto;border-radius:12px;padding:10px 10px 40px;background-color:var(--soft);
+  background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.bv-kam-pokyn{background:var(--inf-soft);border-radius:12px;padding:10px;font-size:15px}
+.bv-kam-pokyn p{margin:4px 0 0}
+
+/* bloky */
+.bv-blok{--bf:var(--b-move);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;font-family:var(--f-head);font-weight:700;font-size:16px;color:#fff;width:max-content;max-width:100%}
+.bv-blok.turn{--bf:var(--b-turn)}.bv-blok.collect{--bf:var(--b-collect)}.bv-blok.repeat{--bf:var(--b-repeat)}
+.bv-hlava,.bv-klobuk{display:flex;align-items:center;gap:6px;min-height:44px;padding:5px 10px;background:var(--bf);border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18), inset 0 3px 0 rgba(255,255,255,.18)}
+.bv-blok.collect .bv-hlava{color:#3B2A00}
+.bv-ik{width:22px;height:22px;flex:none}
+.bv-blok select{font:inherit;font-size:14px;color:inherit;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.55);border-radius:6px;padding:2px 4px;cursor:pointer;max-width:120px}
+.bv-blok select option{color:#1C2633;background:#fff}
+.bv-blok select:disabled{opacity:1;cursor:inherit;border-color:rgba(255,255,255,.35)}
+.bv-zasoba .bv-blok{width:100%}
+.bv-zasoba .bv-hlava{flex-wrap:wrap}
+.bv-zasoba .bv-blok.vypnuty{opacity:.4;cursor:not-allowed}
+.bv-klobuk{--bf:var(--b-start);color:#fff;font-family:var(--f-head);font-weight:700;width:max-content;border-radius:16px 16px 6px 6px;cursor:default}
+/* repeat: hlava, telo s ľavou lištou, päta */
+.bv-blok.repeat .bv-vnutro{border-left:16px solid var(--bf);padding:2px 0 2px 6px;min-height:34px}
+.bv-blok.repeat .bv-pata{height:16px;width:80px;background:var(--bf);border-radius:0 0 6px 6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.bv-blok.repeat > .bv-hlava{border-radius:6px 6px 6px 0}
+.bv-zasoba .bv-blok.repeat .bv-vnutro{min-height:18px}
+.kolo{background:#fff;color:#B24D10;border-radius:999px;padding:0 8px;font-size:14px;margin-left:4px}
+/* sloty (miesta medzi blokmi) */
+.bv-slot{height:6px;transition:height .12s}
+.bv-slot.ciel{height:44px;border:3px dashed var(--inf);border-radius:8px;background:color-mix(in srgb, var(--inf) 12%, transparent);margin:2px 0}
+.bv-zoznam.prazdny > .bv-slot{height:30px;border:2px dashed rgba(255,255,255,.0);border-radius:6px;background:rgba(232,116,44,.12)}
+.bv-zoznam.prazdny > .bv-slot.ciel{height:44px;border:3px dashed var(--inf)}
+/* stav blokov */
+.bv-blok.vybrany > .bv-hlava{outline:4px solid var(--inf);outline-offset:2px}
+.bv-blok.tazeny{opacity:.3}
+.bv-blok.bezi > .bv-hlava{outline:4px solid #FFD23F;outline-offset:1px;box-shadow:0 0 0 8px rgba(255,210,63,.35), inset 0 -4px 0 rgba(0,0,0,.18)}
+.bv-blok.chyba > .bv-hlava{outline:4px solid #E0463F;outline-offset:1px;animation:bv-tras .4s}
+.bv-duch{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:.92;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+body.bv-tahanie,body.bv-tahanie *{cursor:grabbing!important}
+.bv-program.len-citat .bv-blok{cursor:default}
+/* kôš na mazanie (ukáže sa pri ťahaní bloku z programu) */
+.bv-kos{display:none;flex-direction:column;align-items:center;gap:4px;padding:10px;border:3px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
+.bv-kos svg{width:32px;height:32px}
+.bv-dielna.maze .bv-kos{display:flex}
+.bv-kos.nad{border-color:var(--no);color:var(--no);background:color-mix(in srgb, var(--no) 10%, transparent)}
+/* len text: písané príkazy */
+body.len-text .bv-blok,body.len-text .bv-klobuk{font-family:var(--f-kod);font-size:16px}
+body.len-text .bv-blok select{font-family:var(--f-kod)}
+
+/* počas behu sa program nedá meniť */
+.bv-hra.bezi .bv-dielna{pointer-events:none}
+.bv-hra.bezi .bv-zasoba{opacity:.6}
+.bv-hra.kam #btnVymaz{display:none}
+
+/* ================= mapa (SVG) ================= */
+.bv-bot .noha{transform-box:fill-box;transform-origin:50% 0}
+.bv-bot.ide .nl{animation:bv-krok .26s ease-in-out infinite alternate}
+.bv-bot.ide .np{animation:bv-krok .26s ease-in-out infinite alternate-reverse}
+@keyframes bv-krok{to{transform:translateY(-5px)}}
+.bv-bot .anten{animation:bv-anten 1.8s ease-in-out infinite}
+@keyframes bv-anten{50%{transform:translateY(-3px)}}
+.bv-bot .bot-hyb{transform-box:fill-box;transform-origin:50% 100%}
+.diamant .bob{animation:bv-bob 1.8s ease-in-out infinite}
+@keyframes bv-bob{50%{transform:translateY(-6px)}}
+.vlny{animation:bv-vlny 2.4s ease-in-out infinite}
+@keyframes bv-vlny{50%{transform:translateX(6px)}}
+.bublina text{font-family:var(--f-head);font-weight:700;font-size:26px}
+.bv-tuk{fill:transparent;cursor:pointer}
+.bv-tuk:hover{fill:rgba(255,210,63,.28)}
+@media (prefers-reduced-motion: reduce){.diamant .bob,.vlny,.bv-bot .anten,.bv-lv.dalsi{animation:none}}
+
+/* výber: level s miestnosťami, bez hodnotenia (len čo je hotové) */
+.bv-svet-cislo{font-size:13px;font-weight:700;color:var(--inf);text-transform:uppercase;letter-spacing:.05em}
+.bv-svet-stav{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:4px}
+.bv-pruh{flex:0 1 140px;height:10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bv-pruh i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.bv-svet.cely{border-color:var(--ok)}
+.bv-fajka{width:22px;height:22px;fill:var(--ok)}
+.bv-druh{width:20px;height:20px;fill:var(--muted);stroke:var(--muted)}
+.bv-lv.hotovy{border-color:color-mix(in srgb, var(--ok) 55%, var(--line));background:color-mix(in srgb, var(--ok) 10%, var(--card))}
+.bv-pohar{display:flex;justify-content:center;margin-bottom:4px}
+.bv-pohar .bv-fajka{width:52px;height:52px;animation:bv-hviezda .5s backwards}
+/* nápoveda */
+.bv-napoveda-tl{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 14px;border-radius:12px;border:2px solid #E9C46A;background:#FFF6D6;color:#6B4E00;font-family:var(--f-head);font-weight:700;cursor:pointer}
+.bv-napoveda-tl svg{width:22px;height:22px}
+.bv-napoveda{background:#FFF6D6;border:2px solid #E9C46A;border-radius:14px;padding:10px 14px;color:#3D2E00;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.bv-napoveda p{margin:0;flex:1 1 300px}
+.bv-napoveda code{font-family:var(--f-kod);font-size:15px;background:#fff;border-radius:6px;padding:1px 6px;line-height:1.8}
+@media (max-width:620px){.bv-uloha{flex-wrap:wrap}.bv-napoveda-tl{flex:1;justify-content:center}}
