@@ -276,7 +276,9 @@ function blokHtml(b, cesta, vZasobe){
   if (cesta !== null) d.dataset.cesta = cesta;
   d.dataset.typ = druh;
   const lenText = nast.zobraz === "text";
-  const vyber = (k, hod, moz) => `<select data-k="${k}" aria-label="${k}"${vZasobe || st.level?.druh === "kam" ? " disabled tabindex=\"-1\"" : ""}>${moz.map(m => `<option value="${m}"${String(m) === String(hod) ? " selected" : ""}>${m}</option>`).join("")}</select>`;
+  const vyber = (k, hod, moz) => (vZasobe || st.level?.druh === "kam")
+    ? `<span class="bv-volba pevna">${hod}</span>`
+    : `<button type="button" class="bv-volba" data-k="${k}" aria-haspopup="true" aria-label="${k === "n" ? "Koľkokrát" : "Zmeniť"}: ${hod}">${hod}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   let hlava;
   if (b.t === "move" || b.t === "turn") hlava = `${lenText ? "" : ik(b.o)}<span class="slovo">${b.t}</span>${vyber("o", b.o, VOLBY[druh])}`;
   else if (b.t === "jump") hlava = `${lenText ? "" : ik("jump")}<span class="slovo">jump</span>`;
@@ -321,7 +323,7 @@ function vykresliProgram(){
 }
 function aktualizujPocet(){
   const n = J.pocetBlokov(st.prog), max = st.level.najviac;
-  $("pocBlokov").textContent = st.level.druh === "kam" ? `${n} blokov` : `${n} z ${max} blokov`;
+  $("pocBlokov").innerHTML = st.level.druh === "kam" ? `<b>${n}</b> blokov` : `<b>${n}</b> z ${max} blokov`;
   $("pocBlokov").classList.toggle("plny", n >= max && st.level.druh !== "kam");
   document.querySelectorAll("#zasoba .bv-blok").forEach(b => b.classList.toggle("vypnuty", n >= max));
 }
@@ -339,7 +341,7 @@ let tah = null;
 $("dielna").addEventListener("pointerdown", e => {
   if (e.button > 0) return;
   const b = e.target.closest(".bv-blok");
-  if (!b || e.target.closest("select") || st.level.druh === "kam") return;
+  if (!b || e.target.closest(".bv-volba") || st.level.druh === "kam") return;
   if (st.bezi) return;
   tah = {el:b, zasoba:b.classList.contains("v-zasobe"), typ:b.dataset.typ, cesta:b.dataset.cesta, x0:e.clientX, y0:e.clientY, zacal:false, id:e.pointerId};
   const r = b.getBoundingClientRect(); tah.dx = e.clientX - r.left; tah.dy = e.clientY - r.top;
@@ -439,14 +441,65 @@ function plnyProgram(){
   const p = $("pocBlokov"); p.classList.remove("trasie"); void p.offsetWidth; p.classList.add("trasie");
   ZVUK.nic();
 }
-$("program").addEventListener("change", e => {
-  const s = e.target.closest("select"); if (!s) return;
-  const b = blokPodla(s.closest(".bv-blok").dataset.cesta);
-  if (s.dataset.k === "n") b.n = Number(s.value); else b.o = s.value;
+/* ---------- výber voľby v bloku: veľké tlačidlá pre prst ---------- */
+const volbyOkno = document.createElement("div");
+volbyOkno.className = "bv-volby"; volbyOkno.id = "volby"; volbyOkno.hidden = true;
+volbyOkno.setAttribute("role", "dialog");
+document.body.append(volbyOkno);
+let volbyPre = null;
+function otvorVolby(btn){
+  const blok = btn.closest(".bv-blok"), cesta = blok.dataset.cesta, b = blokPodla(cesta);
+  const k = btn.dataset.k, druh = J.druhBloku(b);
+  const moz = k === "n" ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : VOLBY[druh];
+  const hod = k === "n" ? b.n : b.o;
+  const lenText = nast.zobraz === "text";
+  volbyPre = {cesta, k, btn};
+  volbyOkno.className = `bv-volby ${druh}` + (k === "n" ? " cisla" : "") + (druh === "kompas" ? " ruzica" : "");
+  volbyOkno.setAttribute("aria-label", k === "n" ? "Koľkokrát opakovať" : "Vyber smer");
+  volbyOkno.innerHTML = `<div class="bv-volby-nadpis">${k === "n" ? "repeat … times" : b.t}</div><div class="bv-volby-mriezka">${moz.map(m =>
+    `<button type="button" data-hod="${m}" data-smer="${m}"${String(m) === String(hod) ? ' class="zvolena" aria-pressed="true"' : ' aria-pressed="false"'}>${k === "n" || lenText ? "" : ik(m)}<span>${m}</span></button>`).join("")}</div>`;
+  volbyOkno.hidden = false;
+  umiestniVolby();
+  (volbyOkno.querySelector(".zvolena") || volbyOkno.querySelector("button")).focus({preventScroll:true});
+}
+function umiestniVolby(){
+  if (!volbyPre || volbyOkno.hidden) return;
+  const r = volbyPre.btn.getBoundingClientRect(), w = volbyOkno.offsetWidth, h = volbyOkno.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+  let y = r.bottom + 8;
+  if (y + h > vh - 8) y = r.top - h - 8;
+  if (y < 8) y = Math.max(8, (vh - h) / 2);
+  volbyOkno.style.left = x + "px"; volbyOkno.style.top = y + "px";
+}
+function zavriVolby(vratFokus){
+  if (volbyOkno.hidden) return;
+  volbyOkno.hidden = true;
+  const p = volbyPre; volbyPre = null;
+  if (vratFokus && p){ const b = $("program").querySelector(`.bv-blok[data-cesta="${p.cesta}"] .bv-volba[data-k="${p.k}"]`); if (b) b.focus({preventScroll:true}); }
+}
+$("program").addEventListener("click", e => {
+  const v = e.target.closest(".bv-volba"); if (!v || v.classList.contains("pevna") || st.bezi) return;
+  if (volbyPre && volbyPre.btn === v && !volbyOkno.hidden){ zavriVolby(false); return; }
+  otvorVolby(v);
+});
+volbyOkno.addEventListener("click", e => {
+  const t = e.target.closest("button[data-hod]"); if (!t || !volbyPre) return;
+  const cesta = volbyPre.cesta, k = volbyPre.k, b = blokPodla(cesta);
+  if (k === "n") b.n = Number(t.dataset.hod); else b.o = t.dataset.hod;
+  zavriVolby(false);
   zmenaProgramu();
+  const nb = $("program").querySelector(`.bv-blok[data-cesta="${cesta}"] .bv-volba[data-k="${k}"]`);
+  if (nb){ nb.focus({preventScroll:true}); nb.classList.add("zmenena"); }
 });
 document.addEventListener("pointerdown", e => {
-  if (st.vybrany !== null && !e.target.closest(".bv-blok") && !e.target.closest("#zasoba")){ st.vybrany = null; vykresliProgram(); }
+  if (!volbyOkno.hidden && !e.target.closest("#volby") && !e.target.closest(".bv-volba")) zavriVolby(false);
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !volbyOkno.hidden){ zavriVolby(true); e.preventDefault(); } });
+window.addEventListener("resize", umiestniVolby);
+window.addEventListener("scroll", umiestniVolby, true);
+document.addEventListener("pointerdown", e => {
+  if (st.vybrany !== null && !e.target.closest(".bv-blok") && !e.target.closest("#zasoba") && !e.target.closest("#volby")){ st.vybrany = null; vykresliProgram(); }
 });
 
 /* ================= BEH PROGRAMU ================= */
@@ -792,7 +845,7 @@ function ulozNast(){
   document.body.classList.toggle("len-text", nast.zobraz === "text");
 }
 document.addEventListener("keydown", e => {
-  if (!st.level || e.target.closest("select, button, input")) return;
+  if (!st.level || e.target.closest("select, button, input, #volby")) return;
   if (e.key === "Enter"){ spusti(false); e.preventDefault(); }
 });
 
