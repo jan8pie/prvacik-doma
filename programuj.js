@@ -39,7 +39,7 @@ const TX = {
     voda: `<b>Špľach!</b> Bot spadol do vody. Vylovíme ho, skús inú cestu.`, vodaH: "Špľach! Bot spadol do vody.",
     prazdne: vec => `<b>Tu nič nie je.</b> Collect zoberie ${vec}, len keď na ňom Bot stojí. Na kôpke zoberie vždy len jeden kus.`, prazdneH: "Tu nič nie je.",
     jed: `<b>Fuj, muchotrávka!</b> Tá je jedovatá, tú nezbieraj. Po muchotrávke sa dá prejsť, len na nej nedávaj collect.`, jedH: "Fuj, muchotrávka! Tú nezbieraj.",
-    zostali: (n, tv) => `<b>Program skončil</b>, ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`, zostaliH: "Ešte tu niečo ostalo.",
+    zostali: (n, tv) => `<b>Program skončil.</b> Ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`, zostaliH: "Ešte tu niečo ostalo.",
     dlho: `<b>Bot sa unavil.</b> Program je príliš dlhý.`, dlhoH: "Bot sa unavil.",
     tipNapoveda: "Nevieš ďalej? Ťukni hore na Nápovedu.",
     /* miestnosti so vzorom (vzor:true): kolá opakovania a východzia poloha */
@@ -79,7 +79,7 @@ const TX = {
     voda: `<b>Splash!</b> Bot fell into the water. We'll get Bot out. Try a different way.`, vodaH: "Splash! Bot fell into the water.",
     prazdne: vec => `<b>There is nothing here.</b> Collect takes the ${vec} only when Bot stands on it. Collect takes one from a pile.`, prazdneH: "There is nothing here.",
     jed: `<b>Yuck, a toadstool!</b> It's poisonous. Don't collect it. Bot can walk over it, but don't use collect there.`, jedH: "Yuck, a toadstool! Don't collect it.",
-    zostali: (n, tv) => `<b>The program ended</b>, but there ${n === 1 ? "is still 1 left" : `are still ${n} ${tv} left`}. Look at the numbers on the piles.`, zostaliH: "Something is still here.",
+    zostali: (n, tv) => `<b>The program ended.</b> But there ${n === 1 ? "is still 1 left" : `are still ${n} ${tv} left`}. Look at the numbers on the piles.`, zostaliH: "Something is still here.",
     dlho: `<b>Bot is tired.</b> The program is too long.`, dlhoH: "Bot is tired.",
     tipNapoveda: "Stuck? Tap Help at the top.",
     kolo: n => `Round ${n}`, start: "start",
@@ -249,6 +249,7 @@ function otvorLevel(id){
   st.prog = L.start ? J.rozober(L.start) : [];
   const sv = SVETY.find(s => s.id === L.level), poradie = LEVELY.filter(l => l.level === L.level).indexOf(L) + 1;
   $("vyber").hidden = true; $("hra").hidden = false;
+  document.body.classList.add("v-hre");
   $("lvNazov").textContent = `Level ${SVETY.indexOf(sv) + 1} ${nazovSveta(sv)} · ${tx("miestnost")} ${poradie} ${tx("z")} ${LEVELY.filter(l => l.level === L.level).length} · ${txM(L, "nazov")}`;
   st.napoveda = 0; $("napoveda").hidden = true; $("napoveda").innerHTML = "";
   $("ulohaText").textContent = txM(L, "uloha");
@@ -261,11 +262,14 @@ function otvorLevel(id){
   vykresliProgram();
   povedz(txM(L, "uloha"));
   window.scrollTo({top: 0});
+  prisposobPlochu();
 }
 function ukazVyber(){
   zastavBeh();
   st.level = null;
   $("hra").hidden = true; $("vyber").hidden = false;
+  document.body.classList.remove("v-hre");
+  $("svg").style.maxHeight = "";
   delete document.body.dataset.svet;
   vykresliVyber();
 }
@@ -452,19 +456,27 @@ function zmenaProgramu(){ st.vysl = null; if (st.idx || st.vysledokUkazany) naSt
 
 /* ---------- ťahanie a ťuky ---------- */
 let tah = null;
+/* Blok sa dá chytiť kdekoľvek, aj za slovo alebo voľbu (forward, left, číslo). Ak sa prst nepohne, je to ťuk:
+   na voľbe otvorí okno s voľbami, na bloku v zásobe ho pridá. Prst má väčšiu toleranciu chvenia ako myš. */
+/* Ťuk na voľbu vybavíme hneď pri pustení prsta (click po dotyku na tablete niekedy nepríde). Click, ktorý prehliadač
+   pošle potom (alebo po pustení ťahaného bloku), už nič nerobí; klávesnica (Enter, medzera) ide cez click ako doteraz. */
+let ignorujKlikDo = 0;
 $("dielna").addEventListener("pointerdown", e => {
-  if (e.button > 0) return;
+  ignorujKlikDo = 0;
+  if (e.button > 0 || tah) return;
   const b = e.target.closest(".bv-blok");
-  if (!b || e.target.closest(".bv-volba") || st.level.druh === "kam") return;
+  if (!b || st.level.druh === "kam") return;
   if (st.bezi) return;
-  tah = {el:b, zasoba:b.classList.contains("v-zasobe"), typ:b.dataset.typ, cesta:b.dataset.cesta, x0:e.clientX, y0:e.clientY, zacal:false, id:e.pointerId};
+  const volba = e.target.closest(".bv-volba:not(.pevna)");
+  tah = {el:b, zasoba:b.classList.contains("v-zasobe"), typ:b.dataset.typ, cesta:b.dataset.cesta, x0:e.clientX, y0:e.clientY, zacal:false, id:e.pointerId,
+    volba, prah:e.pointerType === "mouse" ? 6 : 11};
   const r = b.getBoundingClientRect(); tah.dx = e.clientX - r.left; tah.dy = e.clientY - r.top;
   e.preventDefault();
 });
 document.addEventListener("pointermove", e => {
   if (!tah || e.pointerId !== tah.id) return;
   if (!tah.zacal){
-    if (Math.hypot(e.clientX - tah.x0, e.clientY - tah.y0) < 7) return;
+    if (Math.hypot(e.clientX - tah.x0, e.clientY - tah.y0) < tah.prah) return;
     zacniTah();
   }
   tah.duch.style.transform = `translate(${e.clientX - tah.dx}px, ${e.clientY - tah.dy}px)`;
@@ -474,7 +486,8 @@ document.addEventListener("pointermove", e => {
 document.addEventListener("pointerup", e => {
   if (!tah || e.pointerId !== tah.id) return;
   const t = tah; tah = null;
-  if (!t.zacal){ tuk(t); return; }
+  ignorujKlikDo = performance.now() + 700;
+  if (!t.zacal){ if (t.volba) prepniVolby(t.volba); else tuk(t); return; }
   dokonciTah(t);
 });
 document.addEventListener("pointercancel", () => { if (tah && tah.zacal) zrusTah(tah); tah = null; });
@@ -593,10 +606,15 @@ function zavriVolby(vratFokus){
   if (vratFokus && p){ const b = $("program").querySelector(`.bv-blok[data-cesta="${p.cesta}"] .bv-volba[data-k="${p.k}"]`); if (b) b.focus({preventScroll:true}); }
 }
 $("program").addEventListener("click", e => {
-  const v = e.target.closest(".bv-volba"); if (!v || v.classList.contains("pevna") || st.bezi) return;
+  const v = e.target.closest(".bv-volba"); if (!v) return;
+  if (performance.now() < ignorujKlikDo){ ignorujKlikDo = 0; return; }
+  prepniVolby(v);
+});
+function prepniVolby(v){
+  if (v.classList.contains("pevna") || st.bezi) return;
   if (volbyPre && volbyPre.btn === v && !volbyOkno.hidden){ zavriVolby(false); return; }
   otvorVolby(v);
-});
+}
 volbyOkno.addEventListener("click", e => {
   const t = e.target.closest("button[data-hod]"); if (!t || !volbyPre) return;
   const cesta = volbyPre.cesta, k = volbyPre.k, b = blokPodla(cesta);
@@ -942,11 +960,44 @@ function sprava(html, tlacidla, druh, hlas){
   const box = s.querySelector(".bv-sprava-tl");
   for (const [t, f, c] of tlacidla){ const b = document.createElement("button"); b.type = "button"; b.className = "bv-tl" + (c ? " " + c : ""); b.textContent = t; b.addEventListener("click", f); box.append(b); }
   s.hidden = false;
+  prisposobPlochu();
   if (hlas) povedz(hlas);
   const prvy = box.querySelector("button"); if (prvy) prvy.focus({preventScroll:true});
   const r = s.getBoundingClientRect(); if (r.bottom > innerHeight) s.scrollIntoView({block:"nearest", behavior:"smooth"});
 }
-function skryjSpravu(){ $("sprava").hidden = true; st.vysledokUkazany = false; }
+function skryjSpravu(){ $("sprava").hidden = true; st.vysledokUkazany = false; prisposobPlochu(); }
+
+/* ---------- výška mapy: Spusti, Krok a Na štart musia byť vždy na obrazovke ----------
+   Mapu zmenšíme len toľko, aby sa pod ňu (pri stránke hore) zmestila správa a tlačidlá. Rátame s malou výškou okna
+   (lišta prehliadača ukázaná) a so spodným pásom systému (env(safe-area-inset-bottom) pri zobrazení cez celý displej). */
+const sondaSpodok = document.createElement("div");
+sondaSpodok.style.cssText = "position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom, 0px);visibility:hidden;pointer-events:none";
+document.body.append(sondaSpodok);
+function prisposobPlochu(){
+  if (!st.level || $("hra").hidden) return;
+  const svg = $("svg"), plocha = svg.closest(".bv-plocha");
+  const vh = document.documentElement.clientHeight || innerHeight;
+  const rs = svg.getBoundingClientRect(), rp = plocha.getBoundingClientRect();
+  /* poloha plochy pri stránke na začiatku (lepkavá plocha na PC a tablete začína hore v mriežke hry) */
+  const hore = getComputedStyle(plocha).position === "sticky" ? $("hra").getBoundingClientRect().top : rp.top;
+  const nad = hore + scrollY + (rs.top - rp.top);
+  const pod = rp.bottom - rs.bottom;
+  const volne = vh - nad - pod - sondaSpodok.offsetHeight - 14;
+  const najmenej = Math.min(240, vh * .45);
+  svg.style.maxHeight = Math.round(Math.max(najmenej, volne)) + "px";
+}
+if ("ResizeObserver" in window){
+  const ro = new ResizeObserver(() => prisposobPlochu());
+  [document.querySelector(".hl"), document.querySelector(".bv-lista"), document.querySelector(".bv-uloha"), $("napoveda"), $("sprava"), document.querySelector(".bv-ovladanie")].forEach(e => e && ro.observe(e));
+}
+window.addEventListener("resize", prisposobPlochu);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(prisposobPlochu);
+
+/* „Pre rodiča“ v hre: plávajúci panel sa zavrie ťukom mimo neho */
+document.addEventListener("pointerdown", e => {
+  const d = $("info");
+  if (d.open && document.body.classList.contains("v-hre") && !e.target.closest("#info")) d.open = false;
+});
 
 /* ---------- hádanka: ťuk na políčko ---------- */
 $("svg").addEventListener("click", e => {

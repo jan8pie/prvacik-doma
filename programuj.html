@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikony/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikony/ikona-180.png">
-<link rel="stylesheet" href="programuj.css?v=4">
+<link rel="stylesheet" href="programuj.css?v=5">
 </head>
 <body>
 <div class="bv-wrap">
@@ -18,7 +18,7 @@
     <a class="hl-spat" href="./">← Prváčik doma</a>
     <div class="hl-r"><span class="hl-tag" data-t="tag">Programovanie</span><h1 data-t="h1">Programko s Botom</h1>
       <div class="bv-jazyk" role="group" aria-label="Jazyk hry / Game language"><button type="button" data-nast="jazyk" data-hod="sk" lang="sk">SK</button><button type="button" data-nast="jazyk" data-hod="en" lang="en">EN</button></div></div>
-    <details class="hl-info" id="info"><summary>Pre rodiča</summary>
+    <details class="hl-info" id="info"><summary>Pre rodiča</summary><div class="hl-info-obsah">
       <p>Hra je ako na informatickom krúžku: dieťa skladá z blokov program a robotík Bot ho vykoná. Bloky sú po anglicky: <i>move forward / backward</i> (krok dopredu alebo cúvnuť), <i>turn left / right</i> (otočiť sa na mieste), <i>collect</i> (zobrať jednu vec) a <i>repeat</i> (zopakovať bloky vo vnútri). V neskorších leveloch pribudne <i>jump</i> (skok o dve políčka cez vodu, plot alebo malý kameň) a <i>move north / south / east / west</i> (krok podľa svetovej strany, nezáleží, kam sa Bot pozerá).</p>
       <p>Číslo na kôpke hovorí, koľko vecí na nej je: každý <i>collect</i> zoberie jednu. Muchotrávku v Sade zbierať nesmie, prejsť cez ňu môže.</p>
       <p>Bloky sa ťahajú myšou alebo prstom zo zásoby do programu. Ťuk na blok v zásobe ho pridá na koniec programu, a ak je vybraný blok repeat (ťuk naň), pridá sa dovnútra. Blok sa zmaže tak, že ho dieťa vytiahne z programu von. Voľbu v bloku (forward, left, číslo) zmení ťuk na ňu.</p>
@@ -44,7 +44,7 @@
                 <button type="button" class="bv-tl-mal" id="btnZmazPostup">Zmazať postup</button>
       </div>
       <p class="bv-hlas-info" id="hlasInfo"></p>
-    </details>
+    </div></details>
   </header>
 
   <!-- výber levelu -->
@@ -64,26 +64,24 @@
       <button type="button" class="bv-napoveda-tl" id="btnNapoveda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="18.5" width="6" height="2.2" rx="1" fill="currentColor"/></svg><span data-t="napoveda">Nápoveda</span></button>
     </div>
     <div class="bv-napoveda" id="napoveda" hidden aria-live="polite"></div>
-    <div class="bv-hlavna">
-      <div class="bv-plocha">
-        <div class="bv-scena" id="scena">
-          <svg id="svg" role="img" aria-label="Mapa miestnosti s Botom" data-t-aria="mapa"></svg>
-        </div>
-        <div class="bv-sprava" id="sprava" hidden aria-live="polite"></div>
-        <div class="bv-ovladanie">
-          <button type="button" class="bv-tl bv-spusti" id="btnSpusti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor"/></svg><span data-t="spusti">Spusti</span></button>
-          <button type="button" class="bv-tl" id="btnKrok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L13 12 L5 19 Z" fill="currentColor"/><rect x="15" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span data-t="krok">Krok</span></button>
-          <button type="button" class="bv-tl" id="btnNaStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9 A7.5 7.5 0 1 0 19.5 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 4 V10 H14.5 Z" fill="currentColor"/></svg><span data-t="naStart">Na štart</span></button>
-        </div>
+    <div class="bv-plocha">
+      <div class="bv-scena" id="scena">
+        <svg id="svg" role="img" aria-label="Mapa miestnosti s Botom" data-t-aria="mapa"></svg>
       </div>
-      <div class="bv-dielna" id="dielna">
-        <div class="bv-zasoba" id="zasoba" aria-label="Zásoba blokov" data-t-aria="zasoba"></div>
-        <div class="bv-program-obal">
-          <div class="bv-prog-hlava"><span class="bv-prog-nadpis" data-t="program">Program</span><span class="bv-poc-blokov" id="pocBlokov"></span>
-            <button type="button" class="bv-tl-mal" id="btnPovodny" hidden data-t="povodny">Pôvodný program</button>
-            <button type="button" class="bv-tl-mal" id="btnVymaz">Vymazať</button></div>
-          <div class="bv-program" id="program" aria-label="Program"></div>
-        </div>
+      <div class="bv-sprava" id="sprava" hidden aria-live="polite"></div>
+      <div class="bv-ovladanie">
+        <button type="button" class="bv-tl bv-spusti" id="btnSpusti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L19 12 L7 19.5 Z" fill="currentColor"/></svg><span data-t="spusti">Spusti</span></button>
+        <button type="button" class="bv-tl" id="btnKrok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L13 12 L5 19 Z" fill="currentColor"/><rect x="15" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span data-t="krok">Krok</span></button>
+        <button type="button" class="bv-tl" id="btnNaStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9 A7.5 7.5 0 1 0 19.5 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 4 V10 H14.5 Z" fill="currentColor"/></svg><span data-t="naStart">Na štart</span></button>
+      </div>
+    </div>
+    <div class="bv-dielna" id="dielna">
+      <div class="bv-zasoba" id="zasoba" aria-label="Zásoba blokov" data-t-aria="zasoba"></div>
+      <div class="bv-program-obal">
+        <div class="bv-prog-hlava"><span class="bv-prog-nadpis" data-t="program">Program</span><span class="bv-poc-blokov" id="pocBlokov"></span>
+          <button type="button" class="bv-tl-mal" id="btnPovodny" hidden data-t="povodny">Pôvodný program</button>
+          <button type="button" class="bv-tl-mal" id="btnVymaz">Vymazať</button></div>
+        <div class="bv-program" id="program" aria-label="Program"></div>
       </div>
     </div>
   </section>
@@ -93,6 +91,6 @@
 <script src="programuj-levely.js?v=3"></script>
 <script src="programuj-levely-en.js?v=2"></script>
 <script src="programuj-kresby.js?v=3"></script>
-<script src="programuj.js?v=6"></script>
+<script src="programuj.js?v=7"></script>
 </body>
 </html>
