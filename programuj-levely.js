@@ -21,10 +21,14 @@
      najviac    najviac blokov v programe (krúžok má najviac 18)
      najkratsi  počet blokov riešenia (len pre kontrolu)
      riesenie   jedno správne riešenie (ukáže ho posledný krok nápovedy)
-     tip        prvý krok nápovedy (nepovinné, inak sa ukáže všeobecná rada)                                  */
+     tip        prvý krok nápovedy (nepovinné, inak sa ukáže všeobecná rada)
+     vzor       true = miestnosť učí, ako funguje repeat: na štarte ostane priesvitný Bot (východzia poloha),
+                začiatok každého kola sa farebne označí (zelená = Bot sa pozerá ako v 1. kole, oranžová = inak)
+                a hlásenia pri chybe vysvetlia, že na konci kola má byť Bot zas ako na začiatku            */
 window.BV_LEVELY = [
   {id:"luka", nazov:"Lúka", popis:"prvé kroky"},
   {id:"les",  nazov:"Les",  popis:"opakovanie"},
+  {id:"vzory", nazov:"Vzory", popis:"ako funguje repeat"},
   {id:"bana", nazov:"Baňa", popis:"cúvanie a hádanky"},
   {id:"sneh", nazov:"Sneh", popis:"veľké výzvy"},
   {id:"sad",  nazov:"Sad",  popis:"kôpky jabĺk a muchotrávky", vec:"jablko"},
@@ -153,7 +157,7 @@ window.BV_MIESTNOSTI = [
     "#>.####",
     "#######"],
   bloky:["move","turn","collect","repeat"], najviac:8, najkratsi:6,
-  riesenie:"repeat 3 { move forward, turn left, move forward, turn right, collect }",
+  riesenie:"repeat 3 { move forward, turn left, move forward, turn right, collect }", vzor:true,
   tip:"Najprv poskladaj jeden schod. Potom ho celý vlož do repeat." },
 
 { id:"les-5", level:"les", nazov:"Oprav program", kto:"ema", druh:"oprav",
@@ -183,7 +187,90 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, move forward, collect, move forward, move forward, turn right }",
   tip:"Každá strana jazera je rovnaká. Poskladaj jednu stranu a daj ju do repeat 4." },
 
-/* ===================== LEVEL 3 BAŇA: cúvanie, hádanky, dokončenie ===================== */
+/* ===================== LEVEL 3 VZORY: ako funguje repeat =====================
+   Krok po kroku k tomu, že kolo opakovania musí skončiť tak, ako začalo (Bot na rovnakom mieste vzoru, otočený rovnako):
+   1 dlhý program bez repeat (cítiť, že sa to opakuje), 2 hotový jeden schod zabaliť do repeat, 3 prečítať repeat,
+   4 opraviť kolo, ktoré nekončí vo východzej polohe, 5 najprv sa pripraviť do východzej polohy, 6 vrátiť sa po diamante. */
+{ id:"vzory-1", level:"vzory", nazov:"Schod po schode", kto:"ema", vzor:true,
+  uloha:"Zober tri diamanty na schodoch. Repeat tu ešte nie je. Všimni si, čo robíš stále dookola.",
+  mapa:[
+    "#######",
+    "#>D.F.#",
+    "#F.D..#",
+    "#.F.D.#",
+    "#######"],
+  bloky:["move","turn","collect"], najviac:14, najkratsi:12,
+  riesenie:"move forward, collect, turn right, move forward, turn left, move forward, collect, turn right, move forward, turn left, move forward, collect",
+  tip:"Jeden schod: move forward, collect, turn right, move forward, turn left. Po schode sa Bot pozerá zas doprava, ako na začiatku. Potom urob ten istý schod znova." },
+
+{ id:"vzory-2", level:"vzory", nazov:"Zabaľ schod do repeat", kto:"ben", druh:"dokonci", vzor:true,
+  uloha:"Program na jeden schod je hotový. Pusti ho a pozri, ako Bot skončí. Potom celý program vlož do repeat.",
+  mapa:[
+    "########",
+    "#>D.F..#",
+    "#F.D..T#",
+    "#.F.D..#",
+    "#T...D.#",
+    "#.F.T..#",
+    "########"],
+  start:"move forward, collect, turn right, move forward, turn left",
+  bloky:["move","turn","collect","repeat"], najviac:7, najkratsi:6,
+  riesenie:"repeat 4 { move forward, collect, turn right, move forward, turn left }",
+  tip:"Pridaj repeat a presuň doň všetkých päť blokov. Diamanty sú štyri, tak repeat 4." },
+
+{ id:"vzory-3", level:"vzory", nazov:"Kam zíde Bot?", kto:"ema", druh:"kam", vzor:true,
+  uloha:"Bot zopakuje jeden schod trikrát. Ťukni na políčko, kde Bot skončí.",
+  mapa:[
+    "#######",
+    "#>..F.#",
+    "#.F...#",
+    "#F....#",
+    "#..#..#",
+    "#######"],
+  start:"repeat 3 { move forward, turn right, move forward, turn left }",
+  bloky:[], najviac:18, najkratsi:5,
+  riesenie:"repeat 3 { move forward, turn right, move forward, turn left }",
+  tip:"Jedno kolo je jeden schod: o políčko doprava a o políčko dolu. Kolá sú tri, tak Bot zíde tri schody." },
+
+{ id:"vzory-4", level:"vzory", nazov:"Oprav kolo", kto:"ben", druh:"oprav", vzor:true,
+  uloha:"Prvé kolo vyjde, ale v druhom Bot narazí. Na konci kola sa Bot nepozerá tak ako na začiatku. Oprav to.",
+  mapa:[
+    "#######",
+    "####D.#",
+    "###D.F#",
+    "##D..T#",
+    "#>.F..#",
+    "#######"],
+  start:"repeat 3 { move forward, turn left, move forward, collect }",
+  bloky:["move","turn","collect","repeat"], najviac:7, najkratsi:6,
+  riesenie:"repeat 3 { move forward, turn left, move forward, turn right, collect }",
+  tip:"Na začiatku kola sa Bot pozerá doprava. Na konci kola sa musí pozerať zas doprava. Chýba jeden turn." },
+
+{ id:"vzory-5", level:"vzory", nazov:"Najprv sa priprav", kto:"ema", vzor:true,
+  uloha:"Bot sa pozerá hore, ale schody idú doprava dolu. Najprv ho otoč do východzej polohy. Potom opakuj schod.",
+  mapa:[
+    "#######",
+    "#^D.F.#",
+    "#F.D..#",
+    "#.F.D.#",
+    "#T..F.#",
+    "#######"],
+  bloky:["move","turn","collect","repeat"], najviac:7, najkratsi:7,
+  riesenie:"turn right, repeat 3 { move forward, collect, turn right, move forward, turn left }",
+  tip:"Prvý blok je turn right, ten je mimo repeat. Až potom repeat 3 a v ňom jeden schod." },
+
+{ id:"vzory-6", level:"vzory", nazov:"Výklenky", kto:"ben", vzor:true,
+  uloha:"Výzva! Diamanty sú v malých výklenkoch. Po každom diamante sa Bot vráti a otočí, aby mohol ísť ďalej.",
+  mapa:[
+    "#########",
+    "###D#D#D#",
+    "#>......#",
+    "#########"],
+  bloky:["move","turn","collect","repeat"], najviac:9, najkratsi:8,
+  riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
+  tip:"Jedno kolo: dva kroky, otoč sa doľava, krok, collect, cúvni, otoč sa doprava. Potom je Bot zas ako na začiatku kola." },
+
+/* ===================== LEVEL 4 BAŇA: cúvanie, hádanky, dokončenie ===================== */
 { id:"bana-1", level:"bana", nazov:"Kam pôjde Bot?", kto:"ema", druh:"kam",
   uloha:"Prečítaj program. Ťukni na políčko, kde Bot skončí.",
   mapa:[
@@ -256,10 +343,10 @@ window.BV_MIESTNOSTI = [
     "#####.##",
     "########"],
   bloky:["move","turn","collect","repeat"], najviac:7, najkratsi:6,
-  riesenie:"repeat 4 { move forward, collect, turn right, move forward, turn left }",
-  tip:"Jeden schod dolu: krok, zober, otoč, krok, otoč späť." },
+  riesenie:"repeat 4 { move forward, collect, turn right, move forward, turn left }", vzor:true,
+  tip:"Jeden schod dolu: krok, zober, otoč, krok, otoč späť. Potom sa Bot pozerá zas doprava ako na začiatku a schod sa môže zopakovať." },
 
-/* ===================== LEVEL 4 SNEH: všetko spolu ===================== */
+/* ===================== LEVEL 5 SNEH: všetko spolu ===================== */
 { id:"sneh-1", level:"sneh", nazov:"Snehová cesta", kto:"ema",
   uloha:"Zober tri diamanty medzi snehuliakmi.",
   mapa:[
@@ -332,7 +419,7 @@ window.BV_MIESTNOSTI = [
   bloky:["move","turn","collect","repeat"], najviac:10, najkratsi:8,
   riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
   tip:"Jedna jaskynka: dva kroky, otoč, krok dnu, zober, cúvni von, otoč späť." },
-/* ===================== LEVEL 5 SAD: kôpky a muchotrávky ===================== */
+/* ===================== LEVEL 6 SAD: kôpky a muchotrávky ===================== */
 { id:"sad-1", level:"sad", nazov:"Kôpka jabĺk", kto:"ema",
   uloha:"Na kôpke sú štyri jablká. Collect zoberie vždy len jedno.",
   mapa:[
@@ -405,7 +492,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 2 { move forward, repeat 3 { collect }, move forward, move forward, repeat 3 { collect }, move forward, turn right, move forward, move forward, turn right }",
   tip:"Horná a dolná cesta sú rovnaké. Poskladaj jednu cestu aj s otočením a daj ju do repeat 2." },
 
-/* ===================== LEVEL 6 HORY: jump ===================== */
+/* ===================== LEVEL 7 HORY: jump ===================== */
 { id:"hory-1", level:"hory", nazov:"Hop cez potok", kto:"ema",
   uloha:"Nový blok jump! Bot skočí o dve políčka a preskočí potok.",
   mapa:[
@@ -478,7 +565,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, jump, repeat 2 { collect }, move forward, turn right }",
   tip:"Každá strana je rovnaká: krok, skok, zober dvakrát, krok, otoč sa." },
 
-/* ===================== LEVEL 7 OSTROV: svetové strany ===================== */
+/* ===================== LEVEL 8 OSTROV: svetové strany ===================== */
 { id:"ostrov-1", level:"ostrov", nazov:"Kompas", kto:"ema",
   uloha:"Nový blok: move north ide na sever, hore na mape. Nezáleží, kam sa Bot pozerá.",
   mapa:[

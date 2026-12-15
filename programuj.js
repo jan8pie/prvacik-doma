@@ -24,7 +24,7 @@ const nazovSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].nazov : sv.
 const popisSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].popis : sv.popis;
 const txM = (L, k) => en() && EN.miestnosti[L.id] && EN.miestnosti[L.id][k] || (en() && k === "tip" ? "" : L[k]);
 const NARAZ_EN = {strom:"a tree", kamen:"a stone", plot:"the fence", snehuliak:"a snowman", okraj:"the edge of the map"};
-const PREKAZKA_EN = {luka:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
+const PREKAZKA_EN = {luka:"a bush", vzory:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
 const TX = {
   sk: {
     miestnosti: (h, n) => `${h} z ${n} miestností`, miestnost: "miestnosť", hotova: ", hotová", z: "z",
@@ -42,6 +42,13 @@ const TX = {
     zostali: (n, tv) => `<b>Program skončil.</b> Ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`, zostaliH: "Ešte tu niečo ostalo.",
     dlho: `<b>Bot sa unavil.</b> Program je príliš dlhý.`, dlhoH: "Bot sa unavil.",
     tipNapoveda: "Nevieš ďalej? Ťukni hore na Nápovedu.",
+    /* miestnosti so vzorom (vzor:true): kolá opakovania a východzia poloha */
+    kolo: n => `${n}. kolo`, start: "štart",
+    vzorDoRepeat: (n, tv) => `<b>Pozri: Bot sa teraz pozerá rovnako ako na štarte</b> (priesvitný Bot). Je zas vo východzej polohe, len o kúsok ďalej. Preto sa celý program môže zopakovať. ${ostava(n, tv)}: daj celý program do repeat.`,
+    vzorDoRepeatH: "Bot sa pozerá rovnako ako na štarte. Celý program sa môže zopakovať. Daj ho do repeat.",
+    vzorViac: (n, tv) => `<b>Každé kolo skončilo tak, ako začalo.</b> Bot môže ísť ešte ďalšie kolá. ${ostava(n, tv)}: zvýš číslo v repeat.`,
+    vzorViacH: "Každé kolo skončilo dobre. Zvýš číslo v repeat.",
+    kolaInak: n => `Pozri na farebné políčka kôl: v ${n}. kole sa Bot na začiatku pozeral inam než v 1. kole (oranžová). Na konci kola sa musí Bot pozerať tak ako na začiatku kola.`,
     pochvaly: ["Výborne!", "Super, Bot to zvládol!", "Paráda!", "Si programátor!"],
     celyLevel: n => `Celý level ${n} je hotový!`, hotovo: (h, c, n) => `Hotovo ${h} z ${c} miestností v leveli ${n}.`,
     dalsiLevel: "Ďalší level", dalsiaMiestnost: "Ďalšia miestnosť", levely: "Levely",
@@ -75,6 +82,12 @@ const TX = {
     zostali: (n, tv) => `<b>The program ended.</b> But there ${n === 1 ? "is still 1 left" : `are still ${n} ${tv} left`}. Look at the numbers on the piles.`, zostaliH: "Something is still here.",
     dlho: `<b>Bot is tired.</b> The program is too long.`, dlhoH: "Bot is tired.",
     tipNapoveda: "Stuck? Tap Help at the top.",
+    kolo: n => `Round ${n}`, start: "start",
+    vzorDoRepeat: (n, tv) => `<b>Look: Bot now looks the same way as at the start</b> (the see-through Bot). Bot is in the start position again, just a bit further on. So the whole program can repeat. There ${n === 1 ? "is" : "are"} still ${n} ${tv} left: put the whole program inside repeat.`,
+    vzorDoRepeatH: "Bot looks the same way as at the start. The whole program can repeat. Put it inside repeat.",
+    vzorViac: (n, tv) => `<b>Every round ended the way it started.</b> Bot can do more rounds. There ${n === 1 ? "is" : "are"} still ${n} ${tv} left: make the number in repeat bigger.`,
+    vzorViacH: "Every round ended well. Make the number in repeat bigger.",
+    kolaInak: n => `Look at the coloured squares of the rounds: at the start of round ${n}, Bot looked a different way than in round 1 (orange). At the end of a round, Bot must look the same way as at the start of the round.`,
     pochvaly: ["Well done!", "Great, Bot did it!", "Awesome!", "You are a coder!"],
     celyLevel: n => `The whole ${n} level is done!`, hotovo: (h, c, n) => `${h} of ${c} rooms done in ${n}.`,
     dalsiLevel: "Next level", dalsiaMiestnost: "Next room", levely: "Levels",
@@ -94,6 +107,7 @@ const TX = {
   }
 };
 const tx = k => TX[en() ? "en" : "sk"][k];
+const ostava = (n, tv) => `${n >= 2 && n <= 4 ? "Ostávajú" : "Ostáva"} ešte ${n} ${tv}`;
 
 /* ---------------- zvuky (krátke tóny, nič sa nesťahuje) ---------------- */
 let ac = null;
@@ -356,10 +370,11 @@ function botSmer(smer){
 }
 function naStart(){
   zastavBeh();
-  st.vysl = null; st.idx = 0; st.nazbierane = 0; st.zablateny = false;
+  st.vysl = null; st.idx = 0; st.nazbierane = 0; st.zablateny = false; st.kola = {}; st.kolaInak = 0;
   vykresliMapu();
   const b = mapa.bot;
   botVRade(b.y); botSmer(b.smer); botNa(b.x, b.y, b.smer, 0);
+  if (st.level.vzor) duchBota(b.x, b.y, b.smer, "#FFD23F", tx("start"));
   if (st.odhad) ukazOdhad(st.odhad.x, st.odhad.y);
   skryjSpravu();
   oznacBlok(null);
@@ -666,6 +681,7 @@ async function prehraj(k){
   if (k.akcia === "kolo"){
     const kolo = b && b.querySelector(":scope > .bv-hlava .kolo");
     if (kolo){ kolo.hidden = false; kolo.textContent = `${k.kolo}/${k.z}`; }
+    znackaKola(k);
     await cakaj(Math.min(160, t / 3));
     return;
   }
@@ -758,6 +774,40 @@ async function prehraj(k){
     await cakaj(300);
   }
 }
+/* ---------- kolá opakovania: kde a ako otočený Bot začal každé kolo ----------
+   Len pri vonkajšom repeat s aspoň dvoma blokmi vo vnútri. Všade: políčko s číslom kola a šípkou smeru.
+   V miestnostiach so vzorom aj priesvitný Bot a farba: zlatá 1. kolo, zelená = otočený ako v 1. kole, oranžová = inak. */
+function znackaKola(k){
+  if (k.cesta.length !== 1) return;
+  const r = st.prog[k.cesta[0]];
+  if (!r || r.t !== "repeat" || r.telo.length < 2) return;
+  const vzor = !!st.level.vzor, kluc = k.cesta[0], x = st.bx, y = st.by, smer = st.smer;
+  if (k.kolo === 1) st.kola[kluc] = {smer};
+  const prve = st.kola[kluc] || {smer};
+  const rovnako = smer === prve.smer;
+  if (vzor && !rovnako && !st.kolaInak) st.kolaInak = k.kolo;
+  const farba = !vzor ? "#FFFFFF" : k.kolo === 1 ? "#FFD23F" : rovnako ? "#3FB65A" : "#F07A3A";
+  const px = x * S, py = y * S + V;
+  /* na štarte už priesvitný Bot stojí, druhého netreba */
+  const naStarte = vzor && x === mapa.bot.x && y === mapa.bot.y && smer === mapa.bot.smer;
+  if (vzor && !naStarte) duchBota(x, y, smer, farba);
+  else $("stopy").append(el("g", {class:"kolo-znacka"}, `<rect x="${px + 5}" y="${py + 5}" width="${S - 10}" height="${S - 10}" rx="10" fill="${farba}" fill-opacity=".22" stroke="${farba}" stroke-width="4"/>`
+    + (vzor ? "" : `<g transform="translate(${px + S / 2} ${py + S / 2}) rotate(${smer * 90})" opacity=".85"><path d="M0 -20 L14 -4 H6 V14 H-6 V-4 H-14 Z" fill="${farba}" stroke="${K.INK}" stroke-width="2.5" stroke-linejoin="round"/></g>`)));
+  /* číslo kola v rohu políčka (navrchu, aby ho nič nezakrylo) */
+  $("fx").append(el("g", {class:"kolo-cislo", transform:`translate(${px + 18} ${py + 18})`},
+    `<circle r="15" fill="${farba}" stroke="${K.INK}" stroke-width="3"/><text y="7" text-anchor="middle" fill="${K.INK}" font-size="20" font-weight="800">${k.kolo}</text>`));
+  if (vzor && k.kolo > 1) fxText(tx("kolo")(k.kolo), x, y, rovnako ? "#2E8B3A" : "#C2551F");
+}
+/* priesvitný Bot na zemi: východzia poloha (štart) alebo začiatok kola */
+function duchBota(x, y, smer, farba, napis){
+  const px = x * S, py = y * S + V;
+  let h = `<rect x="${px + 5}" y="${py + 5}" width="${S - 10}" height="${S - 10}" rx="10" fill="${farba}" fill-opacity=".25" stroke="${farba}" stroke-width="4" stroke-dasharray="${napis ? "10 6" : "none"}"/>`
+    + `<g transform="translate(${px + S / 2} ${py + S * .72})" opacity=".42">${K.sipka(smer)}${K.botTelo(smer)}</g>`;
+  $("stopy").append(el("g", {class:"duch-bota"}, h));
+  /* nápis navrchu, aby ho neprekryl Bot ani značka kola */
+  if (napis) $("fx").append(el("g", {class:"duch-napis", transform:`translate(${px + S / 2} ${py + S - 4})`},
+    `<rect x="-26" y="-13" width="52" height="22" rx="11" fill="${farba}" stroke="${K.INK}" stroke-width="2.5"/><text y="4" text-anchor="middle" fill="${K.INK}" font-size="15" font-weight="800">${napis}</text>`));
+}
 function prach(x, y){
   const [cx, cy] = bodMapy(x, y), fx = $("fx");
   for (let i = 0; i < 6; i++){
@@ -832,7 +882,7 @@ async function koniec(){
   }
   if (v.koniec.typ === "vyhra") return vyhra();
   st.pokusy++;
-  let text, hlas;
+  let text, hlas, druhSpravy = "chyba";
   const typ = v.koniec.typ;
   if (typ === "naraz"){
     const kam = en() ? (v.koniec.do === "prekazka" ? PREKAZKA_EN[L.level] || "something" : NARAZ_EN[v.koniec.do])
@@ -843,10 +893,19 @@ async function koniec(){
   else if (typ === "voda"){ text = tx("voda"); hlas = tx("vodaH"); }
   else if (typ === "prazdne"){ text = tx("prazdne")(tvarVeci(vecLevelu(L), 1)); hlas = tx("prazdneH"); }
   else if (typ === "jed"){ text = tx("jed"); hlas = tx("jedH"); }
-  else if (typ === "zostali"){ const n = v.koniec.pocet; text = tx("zostali")(n, tvarVeci(vecLevelu(L), n)); hlas = tx("zostaliH"); }
+  else if (typ === "zostali"){
+    const n = v.koniec.pocet, tv = tvarVeci(vecLevelu(L), n), m0 = mapa.bot;
+    const opak = st.prog.map((b, i) => b.t === "repeat" ? i : -1).filter(i => i >= 0), bezRepeat = !JSON.stringify(st.prog).includes('"repeat"');
+    const prveKolo = opak.length === 1 ? st.kola[opak[0]] : null;
+    /* vzor: Bot skončil otočený ako na štarte, ale inde, takže program sa dá zopakovať */
+    if (L.vzor && bezRepeat && v.bot.smer === m0.smer && (v.bot.x !== m0.x || v.bot.y !== m0.y)){ text = tx("vzorDoRepeat")(n, tv); hlas = tx("vzorDoRepeatH"); druhSpravy = "rada"; }
+    else if (L.vzor && prveKolo && !st.kolaInak && v.bot.smer === prveKolo.smer){ text = tx("vzorViac")(n, tv); hlas = tx("vzorViacH"); druhSpravy = "rada"; }
+    else { text = tx("zostali")(n, tv); hlas = tx("zostaliH"); }
+  }
   else { text = tx("dlho"); hlas = tx("dlhoH"); }
-  const tip = st.pokusy >= 2 && !st.napoveda ? `<span class="bv-tip">${tx("tipNapoveda")}</span>` : "";
-  sprava(text + tip, [[tx("znova"), naStart]], "chyba", hlas);
+  const tip = L.vzor && st.kolaInak ? `<span class="bv-tip">${tx("kolaInak")(st.kolaInak)}</span>`
+    : st.pokusy >= 2 && !st.napoveda ? `<span class="bv-tip">${tx("tipNapoveda")}</span>` : "";
+  sprava(text + tip, [[tx("znova"), naStart]], druhSpravy, hlas);
 }
 async function vyhra(){
   const L = st.level;

@@ -105,6 +105,9 @@ function fakla(px, py){
 const SVETY = {
   luka: {nebo:["#7CC8F5", "#CDEEFF"], ozdoba:"oblaky", zem:["#8DCB5D", "#86C456"], trava:"#6FAE45", bok:"#94653B", bokTm:"#7A5230", voda:"#3F8FD6",
     prekazka:ker, meno:"do kríka"},
+  /* Vzory: záhrada s dlažbou, výraznejšie šachovnicové políčka, aby sa dali ľahko počítať kroky a vidieť opakovaný vzor */
+  vzory: {nebo:["#9FD3F2", "#E3F4FF"], ozdoba:"oblaky", zem:["#AEDB78", "#93C862"], trava:"#78B04A", bok:"#94653B", bokTm:"#7A5230", voda:"#3F8FD6",
+    prekazka:ker, meno:"do kríka"},
   les:  {nebo:["#8CCBB0", "#DDF3E7"], ozdoba:"oblaky", zem:["#76B957", "#6EB150"], trava:"#5E9C43", bok:"#8A5E37", bokTm:"#6E4A2B", voda:"#3A86C8",
     prekazka:(px, py, x, y) => strom(px, py, x, y), meno:"do stromu"},
   bana: {nebo:["#15131C", "#2E2A38"], ozdoba:"tma", zem:["#6B5A4C", "#645345"], trava:"#57483C", bok:"#4A3F38", bokTm:"#3A312B", voda:"#2F6FA8",
@@ -158,7 +161,7 @@ function zem(svet, px, py, x, y){
     <rect x="${px}" y="${py}" width="${S}" height="3" fill="#FFFFFF" opacity=".16"/><rect x="${px}" y="${py}" width="3" height="${S}" fill="#FFFFFF" opacity=".1"/>
     <rect x="${px}" y="${py + S - 2}" width="${S}" height="2" fill="#000" opacity=".06"/>`
     + pixely(px, py, S, S, [sv.trava, mix(sv.zem[0], 1.1)], 3, x, y, 11);
-  if ((svet === "luka" || svet === "les" || svet === "sad") && hash(x, y, 31) > .55){
+  if ((svet === "luka" || svet === "les" || svet === "sad" || svet === "vzory") && hash(x, y, 31) > .55){
     const a = px + 10 + Math.floor(hash(x, y, 32) * 7) * 8, b = py + 14 + Math.floor(hash(x, y, 33) * 6) * 8;
     s += `<rect x="${a}" y="${b}" width="3" height="8" fill="${sv.trava}"/><rect x="${a + 4}" y="${b - 3}" width="3" height="11" fill="${sv.trava}"/><rect x="${a + 8}" y="${b + 1}" width="3" height="7" fill="${sv.trava}"/>`;
   }
