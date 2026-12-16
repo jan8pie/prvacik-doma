@@ -1,6 +1,6 @@
-/* Ťukaj a povedz (ANJ): miestnosti vedľa seba, medzi nimi šípky hore (postavy prejdú do vedľajšej miestnosti).
-   Izba (druh „skumaj“): dieťa ťuká na veci, kamarát povie krátku frázu, dieťa ju opakuje.
-   Trieda (druh „otazky“): kamarát sa pýta (bublina s reproduktorom), dieťa ťukne na správnu vec.
+/* Ťukaj a povedz (ANJ): miestnosti vedľa seba, nad scénou lišta s miestnosťami (postavy prejdú do vybranej miestnosti).
+   Izba a Farma (druh „skumaj“): dieťa ťuká na veci, kamarát povie krátku frázu, dieťa ju opakuje.
+   Trieda a Lúka (druh „otazky“): kamarát sa pýta (bublina s reproduktorom), dieťa ťukne na správnu vec.
    Dáta miestností sú v anj-sceny.js (ANJ_SCENY), kresby v tukaj-kresby.js (TK_KRESBY). Postavy Ema, Ben a robotík Bot sú vlastné kresby v kockovom štýle.
    Nič sa nenahráva, nič sa neposiela. Nastavenie (tempo, pauza, kamarát) si pamätá len tento prehliadač. */
 (function(){
@@ -129,12 +129,14 @@ PORADIE.forEach((id, i) => {
   const g = el("g", {class:"miestnost", "data-m":id, transform:`translate(${i*1200} 0)`}, K.MIESTNOSTI[id]());
   const gVeci = el("g", {class:"veci"});
   g.appendChild(gVeci); svet.appendChild(g);
+  /* kuriatka idú pred zvieratá (vpredu na tráve), ťuky nimi prechádzajú */
+  const kura = g.querySelector(".kura"); if(kura) g.appendChild(kura);
   const M = {id, d, i, g, gVeci, STAV:{}, uvod:false, ot:null};
   d.veci.forEach((v, j) => {
-    const f = d.farby[(j*2) % d.farby.length];
+    const f = v.farby ? paleta(d, v)[0] : d.farby[(j*2) % d.farby.length];
     const gv = el("g", {class:"vec", "data-id":v.id, "data-m":id, role:"button", tabindex:"-1", "aria-label":v.en});
     const pohyb = el("g", {class:"pohyb"});
-    const pos = el("g", {transform:`translate(${v.x} ${v.y}) scale(${v.s})`});
+    const pos = el("g", {transform:`translate(${v.x} ${v.y}) scale(${v.zrkadlo ? -v.s : v.s} ${v.s})`});
     const kr = K.VECI[v.kresba];
     pos.appendChild(el("g", {class:"tien-v"}, `<ellipse cx="0" cy="${kr.tien[0]}" rx="${kr.tien[1]}" ry="${Math.max(6,kr.tien[1]*.17)}" fill="#1B2430" opacity=".16"/>`));
     const tvar = el("g", {class:"tvar"}, kr.k(f.hex));
@@ -148,35 +150,62 @@ PORADIE.forEach((id, i) => {
     M.STAV[v.id] = {vec:v, farba:f, krok:0, kola:0, g:gv, pohyb, M}; gv.dataset.farba = f.en;
   });
   if(d.druh === "otazky") rozdajFarby(M, false);
+  M.kura = g.querySelectorAll(".kura-i").length ? 7 + Math.floor(Math.random()*3) : 0;
   MIEST[id] = M;
+  ukazKura(M);
 });
 let aktualna = Math.max(0, PORADIE.indexOf(location.hash.slice(1)));
 const akt = () => MIEST[PORADIE[aktualna]];
 svet.style.transform = `translateX(${-aktualna*1200}px)`;
 nastavTabIndex();
 
+/* farby, aké vec môže mať: vlastný zoznam (zvieratá majú len prirodzené farby) alebo všetky farby miestnosti */
+function paleta(d, v){
+  if(!v.farby) return d.farby;
+  const p = v.farby.map(en => d.farby.find(f => f.en===en)).filter(Boolean);
+  return p.length ? p : d.farby;
+}
 function nastavFarbu(s, f){
   s.farba = f; s.g.dataset.farba = f.en;
   s.g.querySelectorAll(".farba").forEach(e=>e.setAttribute("fill", f.hex));
   s.g.querySelectorAll(".farba-tm").forEach(e=>e.setAttribute("fill", tmavsia(f.hex,.7)));
+  s.g.querySelectorAll(".farba-kon").forEach(e=>e.setAttribute("fill", K.kontrast(f.hex)));
 }
 /* nová farba: iná ako doteraz a iná ako farby vecí rovnakého druhu v miestnosti (otázky musia byť jednoznačné) */
 function inaFarba(s){
+  const p = paleta(s.M.d, s.vec);
+  if(p.length < 2) return;   /* prasiatko je vždy ružové */
   const obsadene = Object.values(s.M.STAV).filter(t => t.vec.en===s.vec.en).map(t => t.farba.en);
-  const ine = s.M.d.farby.filter(f => !obsadene.includes(f.en));
-  nastavFarbu(s, nahodne(ine.length ? ine : s.M.d.farby.filter(f=>f.en!==s.farba.en)));
+  const ine = p.filter(f => !obsadene.includes(f.en));
+  nastavFarbu(s, nahodne(ine.length ? ine : p.filter(f=>f.en!==s.farba.en)));
 }
 /* trieda: veci rovnakého druhu dostanú rôzne farby; s animáciou „puf“ pri novom kole */
 function rozdajFarby(M, anim){
   const druhy = {};
   Object.values(M.STAV).forEach(s => (druhy[s.vec.en] = druhy[s.vec.en] || []).push(s));
   Object.values(druhy).forEach(zoz => {
-    const farby = zamiesaj(M.d.farby);
+    const farby = zamiesaj(paleta(M.d, zoz[0].vec));
     zoz.forEach((s, i) => {
-      if(!anim){ nastavFarbu(s, farby[i]); return; }
-      setTimeout(() => { s.g.classList.remove("puf"); reflow(s.g); s.g.classList.add("puf"); setTimeout(()=>nastavFarbu(s, farby[i]), 220); }, Math.random()*350);
+      const f = farby[i % farby.length];
+      if(!anim){ nastavFarbu(s, f); return; }
+      setTimeout(() => { s.g.classList.remove("puf"); reflow(s.g); s.g.classList.add("puf"); setTimeout(()=>nastavFarbu(s, f), 220); }, Math.random()*350);
     });
   });
+}
+
+/* kuriatka na farme: ukáže sa ich M.kura (7 – 9), ostatné sa schovajú */
+function ukazKura(M, anim){
+  M.g.querySelectorAll(".kura-i").forEach(k => {
+    const vid = +k.dataset.i < M.kura;
+    if(anim && vid !== !k.classList.contains("prec")){ k.classList.remove("puf-k"); reflow(k); k.classList.add("puf-k"); }
+    k.classList.toggle("prec", !vid);
+  });
+}
+function zmenKura(M){
+  if(!M.kura) return;
+  const ine = [7, 8, 9].filter(n => n !== M.kura);
+  M.kura = nahodne(ine);
+  ukazKura(M, true);
 }
 
 /* postavy: Ema vľavo, Ben vpravo (rovnako v každej miestnosti); uhly rúk podľa strany */
@@ -217,8 +246,11 @@ const esc = s => s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])
 function zvyrazniSlova(text, s, svg){
   let html = esc(text);
   if(!s) return html;
-  const fh = s.farba.en==="yellow" ? "#C99A00" : s.farba.hex;
-  html = html.replace(new RegExp("\\b"+s.farba.en+"\\b","gi"), m => svg ? `<tspan fill="${fh}">${m}</tspan>` : `<span class="f" style="color:${fh}">${m}</span>`)
+  const fh = s.farba.en==="yellow" ? "#C99A00" : s.farba.hex, biela = s.farba.en==="white";
+  /* biela a svetlé farby dostanú tmavý obrys, inak by na bielej bubline zmizli */
+  html = html.replace(new RegExp("\\b"+s.farba.en+"\\b","gi"), m => svg
+      ? (biela ? `<tspan fill="#FFFFFF" stroke="#1F2433" stroke-width="2.4" paint-order="stroke">${m}</tspan>` : `<tspan fill="${fh}">${m}</tspan>`)
+      : `<span class="f${biela ? " biela" : ""}" style="color:${fh}">${m}</span>`)
              .replace(new RegExp("\\b"+s.vec.en+"\\b","g"), m => svg ? `<tspan text-decoration="underline">${m}</tspan>` : `<u>${m}</u>`);
   return html;
 }
@@ -276,8 +308,21 @@ function pruz(s){ s.g.classList.remove("pruz","zle"); reflow(s.g); s.g.classList
 
 /* ---------------- texty viet ---------------- */
 const clen = slovo => /^[aeiou]/i.test(slovo) ? "an" : "a";
+const CISLA = ["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+const velke = t => t.charAt(0).toUpperCase() + t.slice(1);
 function vyplnText(en, s){
+  const M = s ? s.M : akt();
+  if(M && M.kura) en = en.replace("{Pocet}", velke(CISLA[M.kura])).replace("{pocet}", CISLA[M.kura]);
   if(!s) return en;
+  /* {fv}: farba len vtedy, keď je v miestnosti viac vecí toho druhu (Where is the pig? / Where is the black cat?) */
+  const viac = Object.values(s.M.STAV).filter(t => t.vec.en===s.vec.en).length > 1;
+  const fv = (viac ? s.farba.en + " " : "") + s.vec.en;
+  if(en.includes("{a_iny}")){
+    const ine = [...new Set(s.M.d.veci.map(v => v.en))].filter(x => x !== s.vec.en);
+    const iny = nahodne(ine.length ? ine : [s.vec.en]);
+    en = en.replace("{a_iny}", clen(iny)+" "+iny);
+  }
+  en = en.replace("{a_fv}", clen(fv)+" "+fv).replace(/\{fv\}/g, fv);
   return en.replace("{a_vec}", clen(s.vec.en)+" "+s.vec.en)
            .replace("{a_farba}", clen(s.farba.en)+" "+s.farba.en)
            .replace("{A_farba}", (clen(s.farba.en)==="an"?"An":"A")+" "+s.farba.en)
@@ -339,6 +384,7 @@ async function prehrajRiadky(riadky, s, id){
   const M = akt();
   for(const r of riadky){
     if(id !== beh) return;
+    if(r.pocitaj){ if(!await pocitajKura(M, id)) return; await pockaj(350); continue; }
     const kto = kto2(r);
     if(r.riekanka){ s = M.STAV[r.riekanka]; inaFarba(s); pruz(s); }
     if(r.riekanka || r.tanec) for(const k of ["ema","ben","bot"]) gPostava[k].classList.add("tanec");
@@ -346,7 +392,8 @@ async function prehrajRiadky(riadky, s, id){
     poza(kto, r.poza);
     if(r.akcia==="podaj") akcia("podaj", s, kto);
     /* prevzatie roly: od 3. kola kamarát odpoveď najprv nepovie */
-    if(r.rola && s && s.kola >= 2 && NAST.rola){
+    const rolaOd = M.d.rola_od == null ? 2 : M.d.rola_od;
+    if(r.rola && NAST.rola && (s ? (s.koloTeraz ?? s.kola) >= rolaOd : (botKrok[M.id] || 0) >= 2)){
       gPostava[kto].classList.add("tvoj-rad");
       ukazBublinu(kto, "?", null, pauzaNa(text) + 400);
       await pockaj(pauzaNa(text));
@@ -363,6 +410,21 @@ async function prehrajRiadky(riadky, s, id){
   }
 }
 
+/* Bot ráta kuriatka: každé pri svojom čísle poskočí a ukáže sa nad ním číslica (spojenie s matematikou) */
+async function pocitajKura(M, id){
+  const kura = [...M.g.querySelectorAll(".kura-i")].filter(k => !k.classList.contains("prec"));
+  for(let i = 0; i < kura.length; i++){
+    if(id !== beh) return false;
+    const k = kura[i];
+    k.querySelector(".kura-c").textContent = i + 1;
+    k.classList.remove("skok"); reflow(k); k.classList.add("skok", "ratane");
+    if(!await hovor("bot", velke(CISLA[i+1]), null, id, true)) return false;
+    await pockaj(120);
+  }
+  setTimeout(() => kura.forEach(k => k.classList.remove("ratane")), 4000);
+  return id === beh;
+}
+
 /* ---------------- miestnosť „skúmaj“ (izba): ťuky na vec v pevnom poradí krokov ---------------- */
 function tukSkumaj(s){
   const M = s.M;
@@ -371,6 +433,7 @@ function tukSkumaj(s){
   pruz(s); iskry(...stredVeci(s), [s.farba.hex, "#FFFFFF", "#FFD23F"], 8, 70);
   if(s.krok===0 && s.kola>0) inaFarba(s);
   const riadky = M.d.kroky[s.krok];
+  s.koloTeraz = s.kola;   /* kolo, v ktorom je tento ťuk (s.kola sa po poslednom kroku hneď zvýši) */
   s.krok = (s.krok + 1) % M.d.kroky.length;
   if(s.krok===0) s.kola++;
   prehraj(riadky, s, id);
@@ -474,7 +537,8 @@ function tukBot(){
   const k = botKrok[M.id] || 0, id = beh, riadky = M.d.bot[k % M.d.bot.length];
   botKrok[M.id] = k + 1;
   iskry(bubPos("bot")[0], bubPos("bot")[1] + 60, ["#7CF29B","#73C2E6","#FFD23F"], 8, 60);
-  prehraj(riadky, null, id);
+  /* po rátaní sa kuriatka rozbehnú a nabudúce ich je iný počet */
+  prehraj(riadky, null, id).then(() => { if(id === beh && riadky.some(r => r.pocitaj)) setTimeout(() => { if(id === beh) zmenKura(M); }, 1600); });
 }
 /* pointerdown by bol na tablete rýchlejší, ale click neodpáli ťuk pri posúvaní stránky */
 svg.addEventListener("click", e => {
@@ -490,18 +554,36 @@ function nastavTabIndex(){
   for(const id in MIEST) for(const sid in MIEST[id].STAV) MIEST[id].STAV[sid].g.setAttribute("tabindex", id===PORADIE[aktualna] ? "0" : "-1");
 }
 
-/* ---------------- miestnosti: vstup, šípky a prechod (postavy kráčajú, svet sa posunie) ---------------- */
+/* ---------------- miestnosti: lišta nad scénou, vstup a prechod (postavy kráčajú, svet sa posunie) ----------------
+   Lišta ukáže všetky miestnosti naraz (po skupinách podľa lekcie), takže aj do vzdialenej miestnosti stačí jeden ťuk.
+   Postavy pri tom prejdú cez miestnosti medzi nimi (dlhší posun), aby dieťa videlo, kam išli. */
 const SKLON = {ema:"s Emou", ben:"s Benom"};
-const sipL = $("sipL"), sipP = $("sipP");
-function obnovSipky(){
-  const l = PORADIE[aktualna-1], p = PORADIE[aktualna+1];
-  sipL.hidden = !l; sipP.hidden = !p;
-  if(l){ sipL.querySelector(".ik").innerHTML = K.IKONY[l] || ""; sipL.setAttribute("aria-label", "Do miestnosti " + SCENY[l].nazov); }
-  if(p){ sipP.querySelector(".ik").innerHTML = K.IKONY[p] || ""; sipP.setAttribute("aria-label", "Do miestnosti " + SCENY[p].nazov); }
+const mapa = $("mapa"), tlMiest = {};
+{
+  const skupiny = (SCENY.skupiny || []).map(sk => ({...sk, miestnosti: sk.miestnosti.filter(id => PORADIE.includes(id))})).filter(sk => sk.miestnosti.length);
+  const zarad = new Set(skupiny.flatMap(sk => sk.miestnosti));
+  const zvysok = PORADIE.filter(id => !zarad.has(id));
+  if(zvysok.length) skupiny.push({nazov:"", miestnosti:zvysok});
+  for(const sk of skupiny){
+    const g = document.createElement("div"); g.className = "tk-skup"; g.setAttribute("role", "group");
+    if(sk.nazov){ g.setAttribute("aria-label", sk.nazov); const n = document.createElement("span"); n.className = "tk-skup-n"; n.textContent = sk.nazov; g.appendChild(n); }
+    const r = document.createElement("div"); r.className = "tk-skup-r"; g.appendChild(r);
+    for(const id of sk.miestnosti){
+      const b = document.createElement("button"); b.type = "button"; b.className = "tk-m"; b.dataset.m = id;
+      b.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true">${K.IKONY[id] || ""}</svg><span>${esc(SCENY[id].kratko || SCENY[id].nazov)}</span>`;
+      b.setAttribute("aria-label", SCENY[id].nazov);
+      b.addEventListener("click", () => chodDo(PORADIE.indexOf(id)));
+      r.appendChild(b); tlMiest[id] = b;
+    }
+    mapa.appendChild(g);
+  }
+}
+function obnovMiestnost(){
+  for(const id in tlMiest){ const tu = id === PORADIE[aktualna]; tlMiest[id].setAttribute("aria-current", tu ? "true" : "false"); }
   const M = akt();
   $("pokyn").textContent = M.d.pokyn;
   svg.setAttribute("aria-label", M.d.nazov + " s Emou, Benom a robotíkom Botom");
-  if(M.d.druh === "otazky") ukazOtazku(M); else otEl.hidden = true;
+  if(NAST.kamarat && M.d.druh === "otazky" && M.ot) ukazOtazku(M); else otEl.hidden = true;
 }
 /* vstup do miestnosti: prvýkrát slovenský pokyn, potom podľa druhu (pozdrav alebo otázka) */
 function vstup(){
@@ -537,28 +619,39 @@ function presunBota(M, anim){
   m.style.transform = ciel;
   g.setAttribute("transform", `scale(${s})`);
 }
+/* pred výberom kamaráta (alebo pri zníženom pohybe nie) sa miestnosť len prepne, bez chôdze */
+function skocDo(novy){
+  aktualna = novy;
+  svet.style.transitionDuration = "0ms";
+  svet.style.transform = `translateX(${-novy*1200}px)`;
+  history.replaceState(null, "", "#" + PORADIE[novy]);
+  presunBota(akt(), false);
+  nastavTabIndex(); obnovMiestnost();
+}
 async function chodDo(novy){
-  if(!NAST.kamarat || prechod || novy < 0 || novy >= PORADIE.length || novy === aktualna) return;
+  if(prechod || novy < 0 || novy >= PORADIE.length || novy === aktualna) return;
+  if(!NAST.kamarat){ skocDo(novy); return; }
   prechod = true;
   stichni(); skryBubliny(); otEl.hidden = true;
-  sipL.hidden = sipP.hidden = true;
-  const smer = novy > aktualna ? 1 : -1;
+  const smer = novy > aktualna ? 1 : -1, krokov = Math.abs(novy - aktualna);
+  /* cez viac miestností dlhší posun (1,8 s na susednú, najviac 3,2 s) */
+  const trvanie = Math.min(3200, 1800 + (krokov - 1) * 700);
+  svet.style.transitionDuration = trvanie + "ms";
+  for(const id in tlMiest) tlMiest[id].setAttribute("aria-current", id === PORADIE[novy] ? "true" : "false");
   /* postavy sa otočia smerom chôdze a kráčajú; Bot poskakuje; svet sa posunie (miestnosti sú vedľa seba) */
   for(const k of ["ema","ben","bot"]){ gPostava[k].classList.add("ide"); gPostava[k].style.setProperty("--smer", smer); }
   await pockaj(380);
   aktualna = novy;
   svet.style.transform = `translateX(${-novy*1200}px)`;
   history.replaceState(null, "", "#" + PORADIE[novy]);
-  await pockaj(1850);
+  await pockaj(trvanie + 50);
   presunBota(akt(), true);
   await pockaj(500);
   for(const k of ["ema","ben","bot"]) gPostava[k].classList.remove("ide");
   prechod = false;
-  nastavTabIndex(); obnovSipky();
+  nastavTabIndex(); obnovMiestnost();
   vstup();
 }
-sipL.addEventListener("click", () => chodDo(aktualna - 1));
-sipP.addEventListener("click", () => chodDo(aktualna + 1));
 document.addEventListener("keydown", e => {
   if(e.target.closest && e.target.closest("input,textarea,select,details")) return;
   if(e.key === "ArrowLeft") chodDo(aktualna - 1);
@@ -575,7 +668,7 @@ function zacni(kto){
   NAST.kamarat = kto; ulozNast();
   $("start").hidden = true;
   for(const id in MIEST) MIEST[id].uvod = false;
-  obnovSipky();
+  obnovMiestnost();
   vstup();
 }
 $("btnZmen").addEventListener("click", () => { stichni(); skryBubliny(); $("start").hidden = false; $("info").open = false; window.scrollTo(0,0); });
@@ -588,7 +681,7 @@ function obnovTlacidla(){
 document.querySelectorAll("[data-tempo]").forEach(b=>b.addEventListener("click", ()=>{ NAST.tempo = +b.dataset.tempo; ulozNast(); obnovTlacidla(); }));
 document.querySelectorAll("[data-rola]").forEach(b=>b.addEventListener("click", ()=>{ NAST.rola = b.dataset.rola==="1"; ulozNast(); obnovTlacidla(); }));
 obnovTlacidla();
-obnovSipky(); sipL.hidden = sipP.hidden = true;   /* šípky až po výbere kamaráta */
+obnovMiestnost();
 otEl.hidden = true;
 /* svet sa posúva plynulo až po prvom vykreslení (pri otvorení s #trieda bez posunu) */
 requestAnimationFrame(() => requestAnimationFrame(() => svet.classList.add("plynule")));
