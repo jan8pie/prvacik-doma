@@ -11,7 +11,7 @@ const DX = J.DX, DY = J.DY;
 /* ---------------- nastavenia a postup (len v prehliadači) ---------------- */
 function nacitaj(k){ try { return JSON.parse(localStorage.getItem(k)) || null; } catch(e){ return null; } }
 function uloz(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-const nast = Object.assign({zobraz:"ikony", tempo:"bezne", hlas:"1", zvuk:"1", jazyk:"sk"}, nacitaj("bv-nastavenia"));
+const nast = Object.assign({zobraz:"ikony", tempo:"bezne", hlas:"1", zvuk:"1", jazyk:"sk", ruky:"level"}, nacitaj("bv-nastavenia"));
 let postup = nacitaj("bv-postup") || {};
 const TEMPO = {pomaly:400, bezne:230, rychlo:130};
 const T = () => TEMPO[nast.tempo] || 230;
@@ -24,7 +24,7 @@ const nazovSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].nazov : sv.
 const popisSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].popis : sv.popis;
 const txM = (L, k) => en() && EN.miestnosti[L.id] && EN.miestnosti[L.id][k] || (en() && k === "tip" ? "" : L[k]);
 const NARAZ_EN = {strom:"a tree", kamen:"a stone", plot:"the fence", snehuliak:"a snowman", okraj:"the edge of the map"};
-const PREKAZKA_EN = {luka:"a bush", vzory:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
+const PREKAZKA_EN = {luka:"a bush", otocky:"a bush", vzory:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
 const TX = {
   sk: {
     miestnosti: (h, n) => `${h} z ${n} miestností`, miestnost: "miestnosť", hotova: ", hotová", z: "z",
@@ -42,6 +42,22 @@ const TX = {
     zostali: (n, tv) => `<b>Program skončil.</b> Ale ${n === 1 ? `ostal ešte 1 kus` : `ostalo ešte ${n} ${tv}`}. Pozri aj na čísla na kôpkach.`, zostaliH: "Ešte tu niečo ostalo.",
     dlho: `<b>Bot sa unavil.</b> Program je príliš dlhý.`, dlhoH: "Bot sa unavil.",
     tipNapoveda: "Nevieš ďalej? Ťukni hore na Nápovedu.",
+    /* level Vľavo, vpravo: cvičenie otočiek (druh otoc) a pomôcky left/right */
+    otocNadpis: "Kam sa Bot pozrie?",
+    otocText: "Bot urobí, čo je v programe. Ťukni na políčko, kam sa bude pozerať. Pomôžu ti Botove ruky:",
+    otazka: (smery, pohyb) => `Bot sa otočí ${smery.map(o => o === "left" ? "doľava" : "doprava").join(" a potom ")}${pohyb ? " a urobí krok. Kam pôjde?" : ". Kam sa bude pozerať?"}`,
+    otocDobre: ["Áno!", "Správne!", "Presne tak!", "Super!"],
+    otocInam: "<b>Bot sa pozrel inam.</b>", otocInamH: "Bot sa pozrel inam.",
+    pohlady: ["Bot sa pozerá hore, rovnako ako ty. Jeho left je aj tvoja ľavá strana.",
+      "Bot sa pozerá doprava. Jeho left ruka (modrá) je hore, right ruka (oranžová) dole.",
+      "Bot sa pozerá na teba, preto je to naopak: jeho left ruka (modrá) je na tvojej pravej strane, right ruka (oranžová) na tvojej ľavej.",
+      "Bot sa pozerá doľava. Jeho left ruka (modrá) je dole, right ruka (oranžová) hore."],
+    pravidlo: "Turn left otočí Bota k modrej ruke, turn right k oranžovej.",
+    dveOtocky: "Sú tu dva bloky turn: Bot sa otočí dvakrát, jeden po druhom.",
+    znackyZapnute: "Pri Botovi sa ukázali značky left a right. Pomôžu ti.",
+    otocZnacky: "Pozri na farebné značky pri Botovi: modrá je left, oranžová je right.",
+    otocRiesenie: "Správne políčko má žltý rámik. Ťukni naň.",
+    kolOtoc: (k, n) => `Kolo ${k} z ${n}`, rukyTl: "Ukázať alebo skryť značky left a right pri Botovi",
     /* miestnosti so vzorom (vzor:true): kolá opakovania a východzia poloha */
     kolo: n => `${n}. kolo`, start: "štart",
     vzorDoRepeat: (n, tv) => `<b>Pozri: Bot sa teraz pozerá rovnako ako na štarte</b> (priesvitný Bot). Je zas vo východzej polohe, len o kúsok ďalej. Preto sa celý program môže zopakovať. ${ostava(n, tv)}: daj celý program do repeat.`,
@@ -59,6 +75,7 @@ const TX = {
       dokonci: "Najprv pusti hotový začiatok. Kde Bot zastal? Odtiaľ pokračuj ďalšími blokmi.",
       kam: "Prst daj na Bota a choď s ním po programe políčko po políčku. Pri turn sa otoč s ním."
     },
+    radaOtocky: "Turn left otočí Bota k modrej ruke, turn right k oranžovej. Pusti program tlačidlom Krok a pri každom turn sa pozri, ktorú ruku Bot zdvihne.",
     rada: "Rada:", riesenie: "Riešenie:", riesenieKam: "Bot skončí na políčku so žltým rámikom.",
     zacni: "Začni takto:", zacniH: "Začiatok programu je napísaný v nápovede.",
     celeRies: "Celé riešenie:", celeRiesH: "Celé riešenie je napísané v nápovede.", vloz: "Vložiť do programu", viac: "Ešte viac pomôcť",
@@ -82,6 +99,21 @@ const TX = {
     zostali: (n, tv) => `<b>The program ended.</b> But there ${n === 1 ? "is still 1 left" : `are still ${n} ${tv} left`}. Look at the numbers on the piles.`, zostaliH: "Something is still here.",
     dlho: `<b>Bot is tired.</b> The program is too long.`, dlhoH: "Bot is tired.",
     tipNapoveda: "Stuck? Tap Help at the top.",
+    otocNadpis: "Where will Bot look?",
+    otocText: "Bot does what is in the program. Tap the square where Bot will look. Bot's hands will help you:",
+    otazka: (smery, pohyb) => `Bot turns ${smery.join(" and then ")}${pohyb ? " and takes a step. Where will Bot go?" : ". Where will Bot look?"}`,
+    otocDobre: ["Yes!", "That's right!", "Exactly!", "Great!"],
+    otocInam: "<b>Bot looked a different way.</b>", otocInamH: "Bot looked a different way.",
+    pohlady: ["Bot looks up, the same way as you. Bot's left is your left too.",
+      "Bot looks right. Bot's left hand (blue) is up, and the right hand (orange) is down.",
+      "Bot looks at you, so it's the other way round: Bot's left hand (blue) is on your right side, and the right hand (orange) is on your left side.",
+      "Bot looks left. Bot's left hand (blue) is down, and the right hand (orange) is up."],
+    pravidlo: "Turn left turns Bot to the blue hand. Turn right turns Bot to the orange hand.",
+    dveOtocky: "There are two turn blocks: Bot turns two times, one after the other.",
+    znackyZapnute: "Now you can see the left and right signs next to Bot. They will help you.",
+    otocZnacky: "Look at the coloured signs next to Bot: blue is left, orange is right.",
+    otocRiesenie: "The right square has a yellow frame. Tap it.",
+    kolOtoc: (k, n) => `Round ${k} of ${n}`, rukyTl: "Show or hide the left and right signs next to Bot",
     kolo: n => `Round ${n}`, start: "start",
     vzorDoRepeat: (n, tv) => `<b>Look: Bot now looks the same way as at the start</b> (the see-through Bot). Bot is in the start position again, just a bit further on. So the whole program can repeat. There ${n === 1 ? "is" : "are"} still ${n} ${tv} left: put the whole program inside repeat.`,
     vzorDoRepeatH: "Bot looks the same way as at the start. The whole program can repeat. Put it inside repeat.",
@@ -98,6 +130,7 @@ const TX = {
       dokonci: "First run the start of the program. Where did Bot stop? Go on from there with more blocks.",
       kam: "Put your finger on Bot. Follow the program one square at a time. At turn, turn with Bot."
     },
+    radaOtocky: "Turn left turns Bot to the blue hand. Turn right turns Bot to the orange hand. Run the program with Step. At every turn, look which hand Bot puts up.",
     rada: "Tip:", riesenie: "Answer:", riesenieKam: "Bot stops on the square with the yellow frame.",
     zacni: "Start like this:", zacniH: "The start of the program is in the help box.",
     celeRies: "Whole answer:", celeRiesH: "The whole answer is in the help box.", vloz: "Put it in the program", viac: "More help",
@@ -184,6 +217,7 @@ function prelozStranku(){
   document.querySelectorAll("[data-t]").forEach(e => { e.textContent = h[e.dataset.t]; });
   document.querySelectorAll("[data-t-aria]").forEach(e => e.setAttribute("aria-label", h[e.dataset.tAria]));
   if (!$("btnVymaz").dataset.istota) $("btnVymaz").textContent = h.vymaz;
+  $("btnRuky").setAttribute("aria-label", tx("rukyTl"));
 }
 
 /* ---------------- ikony blokov ---------------- */
@@ -207,6 +241,12 @@ const NOVY = {move:() => ({t:"move", o:"forward"}), kompas:() => ({t:"move", o:"
 
 /* ---------------- stav ---------------- */
 const st = {level:null, prog:[], vysl:null, idx:0, bezi:false, stop:false, pokusy:0, vybrany:null, tip:null, odhad:null, nazbierane:0, zablateny:false, bot:null};
+/* level Vľavo, vpravo (pomoc:true v BV_LEVELY): farebné ruky Bota a značky left/right; ruky aj v iných leveloch podľa nastavenia */
+const svetPomoc = L => !!(L && (SVETY.find(s => s.id === L.level) || {}).pomoc);
+const rukyFarebne = () => !!st.level && (svetPomoc(st.level) || nast.ruky === "vzdy");
+const lenCitaj = L => !!L && (L.druh === "kam" || L.druh === "otoc");
+/* pri cvičení otočiek má každé kolo vlastný smer Bota na štarte: mapa kola je kópia miestnosti s iným znakom Bota */
+const aktL = () => st.kolaL || st.level;
 const levelIdx = id => LEVELY.findIndex(l => l.id === id);
 
 /* ================= VÝBER LEVELU ================= */
@@ -237,6 +277,7 @@ const DRUH_IK = {
   postav: `<svg class="bv-druh" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="6" rx="1.5"/><rect x="7" y="11" width="13" height="6" rx="1.5"/><rect x="4" y="18" width="8" height="3" rx="1"/></svg>`,
   oprav: `<svg class="bv-druh" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a5 5 0 0 0-5.6 6.7L3.5 15.6 5 19l3.4 1.5 5.4-5.4a5 5 0 0 0 6.7-5.6l-3 3-3.2-.8-.8-3.2z"/></svg>`,
   dokonci: `<svg class="bv-druh" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="6" rx="1.5"/><rect x="7" y="12" width="13" height="6" rx="1.5" fill="none" stroke-dasharray="3 2" stroke-width="2"/></svg>`,
+  otoc: `<svg class="bv-druh" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 H6.5 A3.5 3.5 0 0 0 3 9.5 V15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 2.5 L14 6 L10 9.5 Z"/><path d="M14 18 H17.5 A3.5 3.5 0 0 0 21 14.5 V9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M14 14.5 L10 18 L14 21.5 Z"/></svg>`,
   kam: `<svg class="bv-druh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 5 6.5 12.5 6.5 12.5S18.5 14 18.5 9A6.5 6.5 0 0 0 12 2.5z"/><circle cx="12" cy="9" r="2.4" fill="#fff"/></svg>`
 };
 
@@ -247,6 +288,9 @@ function otvorLevel(id){
   zastavBeh();
   st.level = L; st.pokusy = 0; st.vybrany = null; st.odhad = null;
   st.prog = L.start ? J.rozober(L.start) : [];
+  st.kolaL = null; st.kolo = 0; st.otocCaka = false;
+  st.sipkyLR = svetPomoc(L) && L.pomoc !== "po-chybe";
+  if (L.druh === "otoc") nastavKolo();
   const sv = SVETY.find(s => s.id === L.level), poradie = LEVELY.filter(l => l.level === L.level).indexOf(L) + 1;
   $("vyber").hidden = true; $("hra").hidden = false;
   document.body.classList.add("v-hre");
@@ -256,11 +300,13 @@ function otvorLevel(id){
   $("avatar").innerHTML = TK ? `<svg viewBox="30 12 80 80">${TK.postava(L.kto || "ema").replace('class="kruh"', 'class="kruh" display="none"')}</svg>` : "";
   $("btnPovodny").hidden = !(L.druh === "oprav" || L.druh === "dokonci");
   $("hra").classList.toggle("kam", L.druh === "kam");
+  $("hra").classList.toggle("otoc", L.druh === "otoc");
   document.body.dataset.svet = L.level;
+  aktualizujRuky();
   vykresliZasobu();
   naStart();
   vykresliProgram();
-  povedz(txM(L, "uloha"));
+  povedz(txM(L, "uloha") + (L.druh === "otoc" ? " " + otazka() : ""));
   window.scrollTo({top: 0});
   prisposobPlochu();
 }
@@ -268,7 +314,7 @@ function ukazVyber(){
   zastavBeh();
   st.level = null;
   $("hra").hidden = true; $("vyber").hidden = false;
-  document.body.classList.remove("v-hre");
+  document.body.classList.remove("v-hre", "pomoc-lr");
   $("svg").style.maxHeight = "";
   delete document.body.dataset.svet;
   vykresliVyber();
@@ -290,7 +336,7 @@ function el(meno, attr = {}, html = ""){
 const vecLevelu = L => L.vec || (SVETY.find(s => s.id === L.level) || {}).vec || "diamant";
 const pouzivaKompas = L => (L.bloky || []).includes("kompas") || /north|south|east|west/.test(L.start || "");
 function vykresliMapu(){
-  const L = st.level, m = J.nacitajMapu(L), svet = L.level, sv = K.SVETY[svet], vec = vecLevelu(L);
+  const L = st.level, m = J.nacitajMapu(aktL()), svet = L.level, sv = K.SVETY[svet], vec = vecLevelu(L);
   mapa = m;
   const svg = $("svg"), W = m.w * S, H = m.h * S + V + 34, N = K.NEBO;
   svg.setAttribute("viewBox", `0 ${-N} ${W} ${H + N}`);
@@ -343,11 +389,12 @@ function vykresliMapu(){
   /* bubliny a efekty navrchu */
   svg.append(el("g", {id:"fx"}));
   /* ťuky na políčka pri hádanke */
-  if (L.druh === "kam"){
+  if (lenCitaj(L)){
     const tuk = el("g", {id:"tuky"});
     for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++){
       const p = m.pole[y][x];
       if (p.stop) continue;
+      if (L.druh === "otoc" && Math.abs(x - m.bot.x) + Math.abs(y - m.bot.y) !== 1) continue;
       tuk.append(el("rect", {class:"bv-tuk", x:x * S, y:y * S + V, width:S, height:S, "data-x":x, "data-y":y}));
     }
     svg.append(tuk);
@@ -365,8 +412,8 @@ function botVRade(y){
   else if (pred) pred.parentNode.insertBefore(st.bot, pred);
 }
 function botSmer(smer){
-  st.bot.querySelector(".bot-telo").innerHTML = K.botTelo(smer) + (st.zablateny ? `<g class="skvrny"><rect x="-18" y="-20" width="8" height="6" fill="#6B4A2C"/><rect x="6" y="-36" width="7" height="7" fill="#6B4A2C"/><rect x="-6" y="-58" width="9" height="5" fill="#6B4A2C"/><rect x="10" y="-14" width="6" height="6" fill="#6B4A2C"/></g>` : "");
-  st.bot.querySelector(".bot-sipka").innerHTML = K.sipka(smer);
+  st.bot.querySelector(".bot-telo").innerHTML = K.botTelo(smer, rukyFarebne()) + (st.zablateny ? `<g class="skvrny"><rect x="-18" y="-20" width="8" height="6" fill="#6B4A2C"/><rect x="6" y="-36" width="7" height="7" fill="#6B4A2C"/><rect x="-6" y="-58" width="9" height="5" fill="#6B4A2C"/><rect x="10" y="-14" width="6" height="6" fill="#6B4A2C"/></g>` : "");
+  st.bot.querySelector(".bot-sipka").innerHTML = K.sipka(smer) + (st.sipkyLR && rukyFarebne() ? K.stranyLR(smer) : "");
 }
 function naStart(){
   zastavBeh();
@@ -382,6 +429,11 @@ function naStart(){
   aktualizujTlacidla();
 }
 function aktualizujPocitadlo(){
+  if (st.level && st.level.druh === "otoc"){
+    const n = st.level.kola.length, k = Math.min(st.kolo, n - 1);
+    $("pocitadlo").innerHTML = `<span class="bv-kola" role="img" aria-label="${tx("kolOtoc")(k + 1, n)}">${st.level.kola.map((_, i) => `<i class="${i < st.kolo ? "hotove" : i === st.kolo ? "teraz" : ""}"></i>`).join("")}</span>`;
+    return;
+  }
   const n = mapa ? mapa.spolu : 0;
   $("pocitadlo").innerHTML = n ? `<svg viewBox="-24 -28 48 48" aria-hidden="true">${K.vec(vecLevelu(st.level))}</svg><b>${st.nazbierane}</b> ${tx("z")} ${n}` : "";
 }
@@ -393,8 +445,9 @@ function blokHtml(b, cesta, vZasobe){
   d.className = `bv-blok ${b.t}` + (druh !== b.t ? " " + druh : "") + (vZasobe ? " v-zasobe" : "");
   if (cesta !== null) d.dataset.cesta = cesta;
   d.dataset.typ = druh;
+  if (b.o) d.dataset.o = b.o;
   const lenText = nast.zobraz === "text";
-  const vyber = (k, hod, moz) => (vZasobe || st.level?.druh === "kam")
+  const vyber = (k, hod, moz) => (vZasobe || lenCitaj(st.level))
     ? `<span class="bv-volba pevna">${hod}</span>`
     : `<button type="button" class="bv-volba" data-k="${k}" aria-haspopup="true" aria-label="${k === "n" ? tx("kolko") : tx("zmen")}: ${hod}">${hod}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 L6 6.5 L11 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   let hlava;
@@ -423,6 +476,10 @@ function vykresliZasobu(){
     z.innerHTML = `<div class="bv-kam-pokyn"><b>${tx("hadanka")}</b><p>${tx("hadankaText")}</p></div>`;
     return;
   }
+  if (L.druh === "otoc"){
+    z.innerHTML = `<div class="bv-kam-pokyn"><b>${tx("otocNadpis")}</b><p>${tx("otocText")} <span class="lr-chip l">left</span> <span class="lr-chip r">right</span></p></div>`;
+    return;
+  }
   const h = document.createElement("div"); h.className = "bv-zas-nadpis"; h.textContent = tx("bloky"); z.append(h);
   for (const t of L.bloky) z.append(blokHtml(NOVY[t](), null, true));
   const kos = document.createElement("div"); kos.className = "bv-kos"; kos.id = "kos";
@@ -435,14 +492,14 @@ function vykresliProgram(){
   p.append(k);
   p.append(zoznamHtml(st.prog, ""));
   if (st.vybrany !== null){ const v = p.querySelector(`.bv-blok[data-cesta="${st.vybrany}"]`); if (v) v.classList.add("vybrany"); else st.vybrany = null; }
-  p.classList.toggle("len-citat", st.level.druh === "kam");
+  p.classList.toggle("len-citat", lenCitaj(st.level));
   aktualizujPocet();
   aktualizujTlacidla();
 }
 function aktualizujPocet(){
   const n = J.pocetBlokov(st.prog), max = st.level.najviac;
-  $("pocBlokov").innerHTML = st.level.druh === "kam" ? tx("blokov")(`<b>${n}</b>`) : tx("zMax")(n, max);
-  $("pocBlokov").classList.toggle("plny", n >= max && st.level.druh !== "kam");
+  $("pocBlokov").innerHTML = st.level.druh === "otoc" ? "" : st.level.druh === "kam" ? tx("blokov")(`<b>${n}</b>`) : tx("zMax")(n, max);
+  $("pocBlokov").classList.toggle("plny", n >= max && !lenCitaj(st.level));
   document.querySelectorAll("#zasoba .bv-blok").forEach(b => b.classList.toggle("vypnuty", n >= max));
 }
 function blokPodla(cesta){
@@ -465,7 +522,7 @@ $("dielna").addEventListener("pointerdown", e => {
   ignorujKlikDo = 0;
   if (e.button > 0 || tah) return;
   const b = e.target.closest(".bv-blok");
-  if (!b || st.level.druh === "kam") return;
+  if (!b || lenCitaj(st.level)) return;
   if (st.bezi) return;
   const volba = e.target.closest(".bv-volba:not(.pevna)");
   tah = {el:b, zasoba:b.classList.contains("v-zasobe"), typ:b.dataset.typ, cesta:b.dataset.cesta, x0:e.clientX, y0:e.clientY, zacal:false, id:e.pointerId,
@@ -656,7 +713,7 @@ async function spusti(poKroku){
   if (st.bezi) return;
   const L = st.level;
   if (st.vysl && st.idx >= st.vysl.kroky.length) naStart();
-  if (!st.vysl){ st.vysl = J.spusti(L, st.prog); st.idx = 0; }
+  if (!st.vysl){ st.vysl = J.spusti(aktL(), st.prog); st.idx = 0; }
   st.bezi = true; st.stop = false; skryjSpravu(); aktualizujTlacidla();
   const kroky = st.vysl.kroky;
   while (st.idx < kroky.length && !st.stop){
@@ -668,6 +725,13 @@ async function spusti(poKroku){
   st.bezi = false;
   if (st.idx >= kroky.length) await koniec();
   aktualizujTlacidla();
+}
+/* pred otočkou Bot zdvihne ruku, ku ktorej sa otočí, a značka na tej strane zabliká */
+async function mavni(o, t){
+  const r = st.bot.querySelector(".ruka-" + o), z = st.bot.querySelector(".lr-" + o), d = Math.max(420, t * 1.6);
+  if (r) anim(r, [{transform:"translateY(0)"}, {transform:"translateY(-10px)", offset:.3}, {transform:"translateY(-5px)", offset:.55}, {transform:"translateY(-10px)", offset:.8}, {transform:"translateY(0)"}], d);
+  if (z) anim(z, [{opacity:1}, {opacity:.3}, {opacity:1}, {opacity:.3}, {opacity:1}], d);
+  await cakaj(d * .85);
 }
 async function otocSa(smer, t){
   ZVUK.otoc();
@@ -720,7 +784,7 @@ async function prehraj(k){
     await cakaj(400);
     return;
   }
-  if (k.akcia === "turn"){ await otocSa(k.smer, t); await cakaj(t * .15); return; }
+  if (k.akcia === "turn"){ if (rukyFarebne()) await mavni(k.o, t); await otocSa(k.smer, t); await cakaj(t * .15); return; }
   if (k.akcia === "collect"){
     const d = $("d-" + k.x + "-" + k.y);
     ZVUK.cink();
@@ -872,6 +936,7 @@ function konfety(){
 const NARAZ_TEXT = {strom:"do stromu", kamen:"do kameňa", plot:"do plota", snehuliak:"do snehuliaka", okraj:"do okraja mapy"};
 async function koniec(){
   const L = st.level, v = st.vysl, kam = L.druh === "kam";
+  if (L.druh === "otoc") return otocKoniec(v);
   oznacBlok(v.koniec.typ === "vyhra" || v.koniec.typ === "zostali" ? null : v.kroky[v.kroky.length - 1].cesta, true);
   st.vysledokUkazany = true;
   if (kam){
@@ -903,9 +968,65 @@ async function koniec(){
     else { text = tx("zostali")(n, tv); hlas = tx("zostaliH"); }
   }
   else { text = tx("dlho"); hlas = tx("dlhoH"); }
-  const tip = L.vzor && st.kolaInak ? `<span class="bv-tip">${tx("kolaInak")(st.kolaInak)}</span>`
+  let tip = L.vzor && st.kolaInak ? `<span class="bv-tip">${tx("kolaInak")(st.kolaInak)}</span>`
     : st.pokusy >= 2 && !st.napoveda ? `<span class="bv-tip">${tx("tipNapoveda")}</span>` : "";
+  /* Vľavo, vpravo: po chybe sa ukážu značky left a right (pri ďalšom pokuse) */
+  if (svetPomoc(L) && !st.sipkyLR){ st.sipkyLR = true; aktualizujRuky(); tip = `<span class="bv-tip">${tx("znackyZapnute")}</span>` + tip; }
   sprava(text + tip, [[tx("znova"), naStart]], druhSpravy, hlas);
+}
+/* ================= CVIČENIE OTOČIEK (druh otoc) ================= */
+function nastavKolo(){
+  const L = st.level, k = L.kola[st.kolo].trim(), znak = k[0];
+  st.kolaL = Object.assign({}, L, {mapa: L.mapa.map(r => r.replace(/[\^><v]/, znak))});
+  st.prog = J.rozober(k.slice(1));
+  st.odhad = null; st.vysl = null; st.napoveda = 0;
+  $("napoveda").hidden = true; $("napoveda").innerHTML = "";
+}
+function pripravKolo(){
+  nastavKolo();
+  vykresliProgram(); naStart(); aktualizujPocitadlo();
+  povedz(otazka());
+}
+function otazka(){
+  const smery = st.prog.filter(b => b.t === "turn").map(b => b.o);
+  return tx("otazka")(smery, st.prog.some(b => b.t === "move" || b.t === "jump"));
+}
+function vysvetli(smer){
+  const otocky = st.prog.filter(b => b.t === "turn").length;
+  return `${tx("pohlady")[smer]} ${tx("pravidlo")}` + (otocky > 1 ? " " + tx("dveOtocky") : "");
+}
+/* políčko, na ktoré sa Bot na konci pozerá (alebo kam došiel, ak program má krok) */
+function cielOtocky(v){
+  const b = v.bot;
+  return st.prog.some(x => x.t === "move" || x.t === "jump") ? {x:b.x, y:b.y} : {x:b.x + DX[b.smer], y:b.y + DY[b.smer]};
+}
+async function otocKoniec(v){
+  const L = st.level, c = cielOtocky(v);
+  st.vysledokUkazany = true;
+  if (st.odhad && st.odhad.x === c.x && st.odhad.y === c.y){
+    const p = tx("otocDobre"), slovo = p[Math.floor(Math.random() * p.length)];
+    ZVUK.cink(); iskry(c.x, c.y); fxText(slovo, c.x, c.y, "#2E8B3A"); povedz(slovo);
+    st.kolo++; aktualizujPocitadlo();
+    st.otocCaka = true;
+    await cakaj(1400);
+    st.otocCaka = false;
+    if (st.level !== L) return;
+    if (st.kolo >= L.kola.length) return vyhra();
+    return pripravKolo();
+  }
+  st.pokusy++;
+  let tip = "";
+  if (!st.sipkyLR){ st.sipkyLR = true; aktualizujRuky(); tip = `<span class="bv-tip">${tx("znackyZapnute")}</span>`; }
+  else if (st.pokusy >= 2 && !st.napoveda) tip = `<span class="bv-tip">${tx("tipNapoveda")}</span>`;
+  const smer = mapa.bot.smer;
+  sprava(`${tx("otocInam")} ${vysvetli(smer)}${tip}`, [[tx("znova"), () => { st.odhad = null; naStart(); povedz(otazka()); }]], "chyba", `${tx("otocInamH")} ${tx("pohlady")[smer]}`);
+}
+/* farebné ruky, tlačidlo left/right pod mapou a farby left/right v blokoch turn */
+function aktualizujRuky(){
+  const on = rukyFarebne();
+  document.body.classList.toggle("pomoc-lr", on);
+  $("btnRuky").hidden = !on;
+  $("btnRuky").setAttribute("aria-pressed", String(!!st.sipkyLR));
 }
 async function vyhra(){
   const L = st.level;
@@ -929,10 +1050,11 @@ async function vyhra(){
 /* ================= NÁPOVEDA: tri kroky (rada, začiatok, celé riešenie) ================= */
 function napoveda(){
   const L = st.level, box = $("napoveda"), druh = L.druh || "postav";
+  if (druh === "otoc") return napovedaOtoc();
   st.napoveda = Math.min(3, (st.napoveda || 0) + 1);
   const ries = J.rozober(L.riesenie);
   let html, hlas;
-  const RADY = tx("rady"), rada = txM(L, "tip") || (druh === "postav" && pouzivaKompas(L) ? RADY.kompas : RADY[druh]);
+  const RADY = tx("rady"), rada = txM(L, "tip") || (druh === "postav" && pouzivaKompas(L) ? RADY.kompas : svetPomoc(L) ? tx("radaOtocky") : RADY[druh]);
   if (st.napoveda === 1){ html = `<b>${tx("rada")}</b> ${rada}`; hlas = rada; }
   else if (druh === "kam"){
     const v = J.spusti(L, ries);
@@ -953,6 +1075,29 @@ function napoveda(){
   const vloz = $("btnVlozRies"); if (vloz) vloz.addEventListener("click", () => { st.prog = J.rozober(L.riesenie); zmenaProgramu(); naStart(); });
 }
 
+/* nápoveda pri cvičení otočiek: 1 rada podľa toho, kam sa Bot pozerá, 2 značky left a right, 3 správne políčko */
+function napovedaOtoc(){
+  if (st.bezi || st.otocCaka) return;
+  const L = st.level, box = $("napoveda");
+  st.napoveda = Math.min(3, (st.napoveda || 0) + 1);
+  let html, hlas;
+  if (st.napoveda === 1){
+    hlas = vysvetli(mapa.bot.smer);
+    const tip = txM(L, "tip");
+    html = `<b>${tx("rada")}</b> ${hlas}` + (tip ? ` ${tip}` : "");
+  } else if (st.napoveda === 2){
+    st.sipkyLR = true; aktualizujRuky(); naStart();
+    html = `<b>${tx("rada")}</b> ${tx("otocZnacky")}`; hlas = tx("otocZnacky");
+  } else {
+    st.odhad = cielOtocky(J.spusti(aktL(), st.prog)); naStart();
+    html = `<b>${tx("riesenie")}</b> ${tx("otocRiesenie")}`; hlas = tx("otocRiesenie");
+    st.odhad = null;
+  }
+  box.innerHTML = `<p>${html}</p>` + (st.napoveda < 3 ? `<button type="button" class="bv-tl-mal" id="btnViac">${tx("viac")}</button>` : "");
+  box.hidden = false;
+  povedz(hlas);
+  const viac = $("btnViac"); if (viac) viac.addEventListener("click", napoveda);
+}
 function sprava(html, tlacidla, druh, hlas){
   const s = $("sprava");
   s.className = "bv-sprava " + druh;
@@ -1002,12 +1147,14 @@ document.addEventListener("pointerdown", e => {
 /* ---------- hádanka: ťuk na políčko ---------- */
 $("svg").addEventListener("click", e => {
   const r = e.target.closest(".bv-tuk");
-  if (!r || st.bezi || st.level.druh !== "kam") return;
+  if (!r || st.bezi || !lenCitaj(st.level) || st.otocCaka) return;
   if (st.vysledokUkazany || st.idx) naStart();
   st.odhad = {x:Number(r.dataset.x), y:Number(r.dataset.y)};
   ukazOdhad(st.odhad.x, st.odhad.y);
   ZVUK.pridaj();
   aktualizujTlacidla();
+  /* pri cvičení otočiek sa program pustí hneď po ťuku */
+  if (st.level.druh === "otoc"){ st.otocCaka = true; setTimeout(() => { st.otocCaka = false; spusti(false); }, 300); }
 });
 function ukazOdhad(x, y){
   const g = $("stopy"); g.querySelectorAll(".odhad").forEach(o => o.remove());
@@ -1021,6 +1168,7 @@ $("btnNapoveda").addEventListener("click", napoveda);
 $("btnSpusti").addEventListener("click", () => spusti(false));
 $("btnKrok").addEventListener("click", () => spusti(true));
 $("btnNaStart").addEventListener("click", () => { naStart(); });
+$("btnRuky").addEventListener("click", () => { st.sipkyLR = !st.sipkyLR; aktualizujRuky(); botSmer(st.smer); });
 $("btnLevely").addEventListener("click", () => { location.hash = ""; });
 $("btnVymaz").addEventListener("click", () => {
   const b = $("btnVymaz");
@@ -1042,6 +1190,7 @@ document.querySelectorAll("[data-nast]").forEach(b => b.addEventListener("click"
   if (b.dataset.nast === "zobraz" && st.level){ vykresliZasobu(); vykresliProgram(); }
   if (b.dataset.nast === "hlas" && nast.hlas !== "1" && "speechSynthesis" in window) speechSynthesis.cancel();
   if (b.dataset.nast === "jazyk") zmenJazyk();
+  if (b.dataset.nast === "ruky" && st.level){ aktualizujRuky(); botSmer(st.smer); }
 }));
 function zmenJazyk(){
   if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -1063,7 +1212,7 @@ function ulozNast(){
 }
 document.addEventListener("keydown", e => {
   if (!st.level || e.target.closest("select, button, input, #volby")) return;
-  if (e.key === "Enter"){ spusti(false); e.preventDefault(); }
+  if (e.key === "Enter" && st.level.druh !== "otoc"){ spusti(false); e.preventDefault(); }
 });
 
 ulozNast();

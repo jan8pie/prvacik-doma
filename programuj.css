@@ -275,3 +275,23 @@ body.v-hre .hl-info[open] .hl-info-obsah{position:absolute;z-index:70;right:0;to
   body.v-hre .hl h1{display:none}
   body.v-hre .bv-jazyk button{min-width:44px;padding:4px 8px}
 }
+
+/* ===== level Vľavo, vpravo: cvičenie otočiek a farebné left / right ===== */
+.bv-hra.otoc #btnSpusti,.bv-hra.otoc #btnKrok,.bv-hra.otoc #btnNaStart,.bv-hra.otoc #btnVymaz{display:none}
+.bv-hra.otoc .bv-tuk{fill:rgba(255,255,255,.16);stroke:#FFFFFF;stroke-width:3;stroke-dasharray:9 7}
+.bv-hra.otoc .bv-tuk:hover{fill:rgba(255,210,63,.4)}
+.bv-tl.bv-ruky{gap:4px;font-size:16px}
+.bv-tl.bv-ruky[hidden]{display:none}
+.bv-tl.bv-ruky[aria-pressed="true"]{background:#FFF6DA;border-color:#C98A00}
+.lr-l{color:#1F63C8}.lr-r{color:#C65F00}
+.lr-chip{display:inline-block;padding:1px 10px;border-radius:999px;color:#fff;font-weight:800;font-family:var(--f-kod, inherit)}
+.lr-chip.l{background:#2D7FF9}.lr-chip.r{background:#FF8A1F}
+body.pomoc-lr .bv-blok.turn[data-o="left"] .bv-volba{background:#2D7FF9;border-color:#fff}
+body.pomoc-lr .bv-blok.turn[data-o="right"] .bv-volba{background:#FF8A1F;border-color:#fff}
+body.pomoc-lr .bv-volby.turn button[data-hod="left"]{--bf:#2D7FF9}
+body.pomoc-lr .bv-volby.turn button[data-hod="right"]{--bf:#FF8A1F}
+.bv-kola{display:inline-flex;gap:6px;align-items:center;padding:6px 2px}
+.bv-kola i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.bv-kola i.hotove{background:#3FB65A;border-color:#2E8B3A}
+.bv-kola i.teraz{background:#FFD23F;border-color:#C98A00;transform:scale(1.2)}
+.bv-poc-blokov:empty{display:none}

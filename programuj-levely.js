@@ -15,7 +15,11 @@
    Polia miestnosti:
      kto        kto zadáva úlohu: "ema" alebo "ben"
      uloha      zadanie, prečíta ho hlas
-     druh       "postav" (predvolené), "oprav" (pokazený program), "dokonci" (začatý program), "kam" (kde Bot skončí)
+     druh       "postav" (predvolené), "oprav" (pokazený program), "dokonci" (začatý program), "kam" (kde Bot skončí),
+                "otoc" (cvičenie otočiek: niekoľko kôl, dieťa ťukne na políčko, kam sa Bot pozrie)
+     kola       pri druh "otoc": zoznam kôl, každé = znak smeru Bota na štarte (^ > v <) a program, napr. "v turn left"
+     pomoc      v leveli Vľavo, vpravo: "vzdy" (predvolené) = pri Botovi sú značky left a right,
+                "po-chybe" = značky sa ukážu až po chybe (farebné ruky má Bot vždy)
      start      hotový program pre oprav, dokonci a kam (zapísaný textom ako riesenie)
      bloky      ktoré bloky sú v zásobe
      najviac    najviac blokov v programe (krúžok má najviac 18)
@@ -27,6 +31,7 @@
                 a hlásenia pri chybe vysvetlia, že na konci kola má byť Bot zas ako na začiatku            */
 window.BV_LEVELY = [
   {id:"luka", nazov:"Lúka", popis:"prvé kroky"},
+  {id:"otocky", nazov:"Vľavo, vpravo", popis:"turn z pohľadu Bota", pomoc:true},
   {id:"les",  nazov:"Les",  popis:"opakovanie"},
   {id:"vzory", nazov:"Vzory", popis:"ako funguje repeat"},
   {id:"bana", nazov:"Baňa", popis:"cúvanie a hádanky"},
@@ -108,7 +113,80 @@ window.BV_MIESTNOSTI = [
   bloky:["move","turn","collect"], najviac:14, najkratsi:10,
   riesenie:"move forward, move forward, collect, turn right, move forward, move forward, turn left, move forward, move forward, collect" },
 
-/* ===================== LEVEL 2 LES: repeat ===================== */
+/* ===================== LEVEL 2 VĽAVO, VPRAVO: turn left / right z pohľadu Bota =====================
+   Deti v 6 – 7 rokoch ešte nie vždy pohotovo určia vľavo a vpravo ani zo svojho pohľadu, nieto z pohľadu postavičky.
+   Pomôcky: Bot má farebné ruky (left modrá, right oranžová), pri Botovi sú značky left a right a pri každom turn
+   Bot najprv zdvihne ruku, ku ktorej sa otočí. Postup: Bot sa pozerá ako dieťa (hore) → nabok → k dieťaťu (naopak!)
+   → všetko zmiešané bez značiek → cesta s Botom otočeným k dieťaťu → výzva. */
+{ id:"otocky-1", level:"otocky", nazov:"Ako ty", kto:"ema", druh:"otoc",
+  uloha:"Bot sa pozerá hore, rovnako ako ty. Bot sa otočí. Ťukni na políčko, kam sa bude pozerať.",
+  mapa:[
+    "#####",
+    "#F.T#",
+    "#.^.#",
+    "#T.F#",
+    "#####"],
+  kola:["^ turn right", "^ turn left", "^ turn left", "^ turn right"],
+  tip:"Zdvihni ruku, ktorou píšeš. Je to tvoja pravá ruka, right. Bot sa pozerá rovnako ako ty, takže jeho right je na tej istej strane." },
+
+{ id:"otocky-2", level:"otocky", nazov:"Bot sa pozerá nabok", kto:"ben", druh:"otoc",
+  uloha:"Teraz sa Bot pozerá nabok. Pozri na jeho ruky: modrá je left, oranžová je right. Kam sa Bot pozrie?",
+  mapa:[
+    "#####",
+    "#T.F#",
+    "#.>.#",
+    "#F.K#",
+    "#####"],
+  kola:["> turn left", "> turn right", "< turn right", "< turn left", "> turn left", "< turn right"],
+  tip:"Nakloň hlavu alebo tablet tak, aby sa Bot pozeral hore, preč od teba. Potom je left vľavo a right vpravo." },
+
+{ id:"otocky-3", level:"otocky", nazov:"Bot sa pozerá na teba", kto:"ema", druh:"otoc",
+  uloha:"Bot sa pozerá na teba. Pozor, je to naopak! Botova left ruka je na tvojej pravej strane.",
+  mapa:[
+    "#####",
+    "#F.F#",
+    "#.v.#",
+    "#T.T#",
+    "#####"],
+  kola:["v turn left", "v turn right", "v turn right", "v turn left", "v turn left", "v turn right"],
+  tip:"Postav sa a otoč sa chrbtom k tabletu. Teraz sa pozeráš rovnako ako Bot. Zdvihni ľavú ruku: tam sa Bot otočí pri turn left." },
+
+{ id:"otocky-4", level:"otocky", nazov:"Všetky strany", kto:"ben", druh:"otoc", pomoc:"po-chybe",
+  uloha:"Výzva! Bot sa pozerá na všetky strany. Značky left a right sa ukážu, len keď sa pomýliš. Pomôžu ti Botove ruky.",
+  mapa:[
+    "#####",
+    "#K.F#",
+    "#.^.#",
+    "#F.T#",
+    "#####"],
+  kola:["> turn right", "v turn left", "< turn left", "^ turn right", "v turn right", "< turn right", "> turn left", "v turn left"] },
+
+{ id:"otocky-5", level:"otocky", nazov:"Cesta k tebe", kto:"ema",
+  uloha:"Bot ide k tebe a pozerá sa na teba. Pri každom turn sa pozri na jeho ruky.",
+  mapa:[
+    "#######",
+    "#v.F.T#",
+    "#.TT.F#",
+    "#..F#.#",
+    "#T#D.F#",
+    "#######"],
+  bloky:["move","turn","collect"], najviac:12, najkratsi:8,
+  riesenie:"move forward, move forward, turn left, move forward, move forward, turn right, move forward, collect",
+  tip:"Bot sa pozerá na teba, takže left je na tvojej pravej strane. Pusti program tlačidlom Krok a pri každom turn sa pozri, ktorú ruku Bot zdvihne." },
+
+{ id:"otocky-6", level:"otocky", nazov:"Kľukatá cesta späť", kto:"ben", pomoc:"po-chybe",
+  uloha:"Výzva! Bot ide doľava a potom dolu. Zober oba diamanty. Značky left a right sa ukážu, keď sa niečo pokazí.",
+  mapa:[
+    "########",
+    "#TFT..<#",
+    "#FDT.TF#",
+    "#F..DW.#",
+    "########"],
+  bloky:["move","turn","collect"], najviac:14, najkratsi:12,
+  riesenie:"move forward, move forward, turn left, move forward, move forward, collect, turn right, move forward, move forward, turn right, move forward, collect",
+  tip:"Na začiatku sa Bot pozerá doľava. Jeho left ruka je dolu. Diamant je dolu, preto turn left." },
+
+/* ===================== LEVEL 3 LES: repeat ===================== */
 { id:"les-1", level:"les", nazov:"Dlhá cesta", kto:"ema",
   uloha:"Cesta je dlhá a blokov je málo. Skús repeat: zopakuje, čo dáš dovnútra.",
   mapa:[
@@ -187,7 +265,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, move forward, collect, move forward, move forward, turn right }",
   tip:"Každá strana jazera je rovnaká. Poskladaj jednu stranu a daj ju do repeat 4." },
 
-/* ===================== LEVEL 3 VZORY: ako funguje repeat =====================
+/* ===================== LEVEL 4 VZORY: ako funguje repeat =====================
    Krok po kroku k tomu, že kolo opakovania musí skončiť tak, ako začalo (Bot na rovnakom mieste vzoru, otočený rovnako):
    1 dlhý program bez repeat (cítiť, že sa to opakuje), 2 hotový jeden schod zabaliť do repeat, 3 prečítať repeat,
    4 opraviť kolo, ktoré nekončí vo východzej polohe, 5 najprv sa pripraviť do východzej polohy, 6 vrátiť sa po diamante. */
@@ -270,7 +348,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
   tip:"Jedno kolo: dva kroky, otoč sa doľava, krok, collect, cúvni, otoč sa doprava. Potom je Bot zas ako na začiatku kola." },
 
-/* ===================== LEVEL 4 BAŇA: cúvanie, hádanky, dokončenie ===================== */
+/* ===================== LEVEL 5 BAŇA: cúvanie, hádanky, dokončenie ===================== */
 { id:"bana-1", level:"bana", nazov:"Kam pôjde Bot?", kto:"ema", druh:"kam",
   uloha:"Prečítaj program. Ťukni na políčko, kde Bot skončí.",
   mapa:[
@@ -346,7 +424,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, collect, turn right, move forward, turn left }", vzor:true,
   tip:"Jeden schod dolu: krok, zober, otoč, krok, otoč späť. Potom sa Bot pozerá zas doprava ako na začiatku a schod sa môže zopakovať." },
 
-/* ===================== LEVEL 5 SNEH: všetko spolu ===================== */
+/* ===================== LEVEL 6 SNEH: všetko spolu ===================== */
 { id:"sneh-1", level:"sneh", nazov:"Snehová cesta", kto:"ema",
   uloha:"Zober tri diamanty medzi snehuliakmi.",
   mapa:[
@@ -419,7 +497,7 @@ window.BV_MIESTNOSTI = [
   bloky:["move","turn","collect","repeat"], najviac:10, najkratsi:8,
   riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
   tip:"Jedna jaskynka: dva kroky, otoč, krok dnu, zober, cúvni von, otoč späť." },
-/* ===================== LEVEL 6 SAD: kôpky a muchotrávky ===================== */
+/* ===================== LEVEL 7 SAD: kôpky a muchotrávky ===================== */
 { id:"sad-1", level:"sad", nazov:"Kôpka jabĺk", kto:"ema",
   uloha:"Na kôpke sú štyri jablká. Collect zoberie vždy len jedno.",
   mapa:[
@@ -492,7 +570,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 2 { move forward, repeat 3 { collect }, move forward, move forward, repeat 3 { collect }, move forward, turn right, move forward, move forward, turn right }",
   tip:"Horná a dolná cesta sú rovnaké. Poskladaj jednu cestu aj s otočením a daj ju do repeat 2." },
 
-/* ===================== LEVEL 7 HORY: jump ===================== */
+/* ===================== LEVEL 8 HORY: jump ===================== */
 { id:"hory-1", level:"hory", nazov:"Hop cez potok", kto:"ema",
   uloha:"Nový blok jump! Bot skočí o dve políčka a preskočí potok.",
   mapa:[
@@ -565,7 +643,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, jump, repeat 2 { collect }, move forward, turn right }",
   tip:"Každá strana je rovnaká: krok, skok, zober dvakrát, krok, otoč sa." },
 
-/* ===================== LEVEL 8 OSTROV: svetové strany ===================== */
+/* ===================== LEVEL 9 OSTROV: svetové strany ===================== */
 { id:"ostrov-1", level:"ostrov", nazov:"Kompas", kto:"ema",
   uloha:"Nový blok: move north ide na sever, hore na mape. Nezáleží, kam sa Bot pozerá.",
   mapa:[
