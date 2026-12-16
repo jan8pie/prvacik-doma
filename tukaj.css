@@ -124,7 +124,7 @@ svg.caka .vec,svg.caka .bot{cursor:wait}
   background:#24865A;color:#FFFFFF;cursor:pointer;padding:0;box-shadow:0 3px 0 #17603F}
 .tk-repro svg,.tk-znova svg{width:66%;height:66%}
 .tk-repro:active,.tk-znova:active{transform:translateY(2px);box-shadow:0 1px 0 #17603F}
-.tk-repro:focus-visible,.tk-znova:focus-visible,.tk-sip:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
+.tk-repro:focus-visible,.tk-znova:focus-visible{outline:3px solid #F2B705;outline-offset:3px}
 .tk-ot.hovori .vl{animation:tk-vlna .7s ease-in-out infinite}
 .tk-ot.hovori .v2{animation-delay:.18s}
 @keyframes tk-vlna{50%{opacity:.25}}
@@ -136,17 +136,36 @@ svg.caka .vec,svg.caka .bot{cursor:wait}
 .tk-ot.koniec .tk-repro,.tk-ot.koniec .tk-ot-text{display:none}
 .tk-ot.koniec .tk-znova{display:grid}
 
-/* šípky do vedľajšej miestnosti: hore vľavo a vpravo, s ikonkou miestnosti */
-.tk-sip{position:absolute;z-index:2;top:2.4%;display:flex;align-items:center;gap:2px;height:clamp(46px, 6.6vw, 74px);padding:0 10px;border-radius:999px;
-  border:3px solid #1F2433;background:#FFFFFF;color:#1F2433;cursor:pointer;box-shadow:0 4px 0 rgba(31,36,51,.2)}
-.tk-sip.vlavo{left:1.6%;animation:tk-sip-l 2.6s ease-in-out infinite}
-.tk-sip.vpravo{right:1.6%;animation:tk-sip-p 2.6s ease-in-out infinite}
-.tk-sip .sp{width:clamp(22px, 3vw, 34px);height:clamp(22px, 3vw, 34px)}
-.tk-sip .ik{width:clamp(26px, 3.8vw, 44px);height:clamp(26px, 3.8vw, 44px)}
-.tk-sip:hover{background:#F2FBF5}
-.tk-sip:active{transform:translateY(2px)}
-@keyframes tk-sip-l{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(-6px)}}
-@keyframes tk-sip-p{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(6px)}}
+/* lišta miestností nad scénou: skupiny podľa lekcie, ikonka + krátky názov, aktuálna zelená */
+.tk-mapa{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:flex-end}
+.tk-skup{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tk-skup-n{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.tk-skup-r{display:flex;gap:6px}
+.tk-m{display:flex;align-items:center;gap:6px;min-height:48px;padding:4px 14px 4px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);
+  font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 3px 0 rgba(31,36,51,.12);-webkit-tap-highlight-color:transparent}
+.tk-m svg{width:38px;height:38px;flex:none;border-radius:8px;background:#EAF4FF}
+.tk-m:hover{border-color:var(--anj)}
+.tk-m:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(31,36,51,.12)}
+.tk-m[aria-current="true"]{background:var(--anj);border-color:var(--anj);color:var(--anj-ink);box-shadow:0 3px 0 #17603F}
+.tk-m:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+@media (max-width: 640px){
+  .tk-mapa{gap:4px 10px}
+  .tk-m{flex-direction:column;gap:0;min-height:0;padding:4px 8px 3px;font-size:13px;border-radius:12px}
+  .tk-m svg{width:32px;height:32px}
+  .tk-skup-n{font-size:11px}
+}
+
+/* kuriatka na farme: schované (prec), pri rátaní poskočia a nad nimi je číslica */
+.kura{pointer-events:none}
+.kura-i{transition:opacity .3s}
+.kura-i.prec{opacity:0}
+.kura-t{transform-box:fill-box;transform-origin:50% 100%}
+.kura-i.skok .kura-t{animation:tk-kura-skok .45s cubic-bezier(.3,.7,.4,1)}
+@keyframes tk-kura-skok{40%{transform:translateY(-22px) scale(1.15,.9)}100%{transform:none}}
+.kura-i.puf-k .kura-t{animation:tk-puf .5s ease}
+.kura-c{font-family:var(--f-word);font-size:26px;font-weight:700;fill:#1F2433;stroke:#FFFFFF;stroke-width:5px;paint-order:stroke;opacity:0;transition:opacity .2s}
+.kura-i.ratane .kura-c{opacity:1}
+.tk-ot .f.biela{text-shadow:-1.5px -1.5px 0 #1F2433,1.5px -1.5px 0 #1F2433,-1.5px 1.5px 0 #1F2433,1.5px 1.5px 0 #1F2433}
 
 /* štart */
 [hidden]{display:none !important}
@@ -160,12 +179,12 @@ svg.caka .vec,svg.caka .bot{cursor:wait}
 
 /* úzky displej (telefón na výšku): otázka nad scénou, nie cez ňu */
 @media (max-width: 640px){
-  .tk-ot{position:static;transform:none;max-width:none;margin:62px 8px 8px;justify-content:flex-start;animation:none}
+  .tk-ot{position:static;transform:none;max-width:none;margin:8px;justify-content:flex-start;animation:none}
   .tk-ot.koniec{margin-inline:auto;width:max-content}
 }
 
 /* Zníženie pohybu v zariadení: vypnú sa len ozdoby (dýchanie, žmurkanie, oblaky, poskakovanie šípok).
    Chôdza, posun miestností a pruženie vecí ostávajú, lebo ukazujú, čo sa deje (poučenie z hry s kockami). */
 @media (prefers-reduced-motion: reduce){
-  .postava .telo,.oci,.oblak,.tk-sip,.tk-znova,.kruh{animation:none !important}
+  .postava .telo,.oci,.oblak,.tk-znova,.kruh{animation:none !important}
 }
