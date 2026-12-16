@@ -216,8 +216,10 @@ window.ANJ_SCENY = {
     },
     /* Bot na lúke: krátka riekanka so slovami z lekcie, všetci tancujú */
     bot: [
-      [ {kto:"bot",    en:"Cows and horses, sheep and hens. I like animals. They're my friends!", tanec:true},
-        {kto:"hlavny", en:"Cows and horses, sheep and hens. I like animals. They're my friends!", tanec:true} ]
+      [ {kto:"bot",    en:"Cows and horses, sheep and hens.", tanec:true},
+        {kto:"hlavny", en:"Cows and horses, sheep and hens.", tanec:true},
+        {kto:"bot",    en:"I like animals. They're my friends!", tanec:true},
+        {kto:"hlavny", en:"I like animals. They're my friends!", tanec:true} ]
     ]
   }
 };

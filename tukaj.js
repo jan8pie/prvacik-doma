@@ -259,8 +259,14 @@ function ukazBublinu(kto, text, s, nadlho){
   const t = g.querySelector("text");
   t.innerHTML = zvyrazniSlova(text, s, true);
   const [cx, cy] = bubPos(kto);
+  /* dlhá veta: písmo sa zmenší, aby sa bublina zmestila do miestnosti (najviac 1160 px) */
+  t.style.fontSize = "";
   let w = 120;
-  try{ w = Math.max(90, t.getComputedTextLength() + 56); }catch(e){}
+  try{
+    const dl = t.getComputedTextLength();
+    if(dl + 56 > 1160){ t.style.fontSize = Math.max(22, Math.floor(38 * 1100 / dl)) + "px"; }
+    w = Math.min(1184, Math.max(90, t.getComputedTextLength() + 56));
+  }catch(e){}
   const x = Math.max(8, Math.min(1192 - w, cx - w/2)), h = 68;
   t.setAttribute("x", x + w/2); t.setAttribute("y", cy + 13);   /* bežná základná čiara: dominant-baseline Firefox nededí do farebných slov (tspan) */
   const r = g.querySelector("rect"); r.setAttribute("x", x); r.setAttribute("y", cy - h/2); r.setAttribute("width", w); r.setAttribute("height", h);
