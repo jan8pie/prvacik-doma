@@ -19,6 +19,23 @@ for (const L of okno.BV_MIESTNOSTI){
   else if (L.tip && !en.tip) c("chýba anglický tip");
   if (new Set(L.mapa.map(r => r.length)).size > 1) c("riadky mapy nemajú rovnakú dĺžku");
   try { J.nacitajMapu(L); } catch (e) { c(e.message); continue; }
+  if (L.druh === "otoc"){
+    /* cvičenie otočiek: každé kolo sa dá zahrať a Bot sa pozrie (alebo dôjde) na voľné políčko vedľa štartu */
+    if (!Array.isArray(L.kola) || !L.kola.length){ c("otoc bez kôl"); continue; }
+    L.kola.forEach((k, i) => {
+      const znak = k.trim()[0];
+      if (!"^>v<".includes(znak)){ c(`kolo ${i + 1}: na začiatku chýba smer ^ > v <`); return; }
+      const Lk = Object.assign({}, L, {mapa: L.mapa.map(r => r.replace(/[\^><v]/, znak))});
+      let p; try { p = J.rozober(k.trim().slice(1)); } catch (e) { c(`kolo ${i + 1}: ${e.message}`); return; }
+      const m = J.nacitajMapu(Lk), v = J.spusti(Lk, p), b = v.bot;
+      if (!["vyhra", "zostali"].includes(v.koniec.typ)) c(`kolo ${i + 1} skončí zle: ${v.koniec.typ}`);
+      const pohyb = p.some(x => x.t === "move" || x.t === "jump");
+      const cx = pohyb ? b.x : b.x + J.DX[b.smer], cy = pohyb ? b.y : b.y + J.DY[b.smer];
+      if (Math.abs(cx - m.bot.x) + Math.abs(cy - m.bot.y) !== 1 || m.pole[cy][cx].stop) c(`kolo ${i + 1}: cieľ nie je voľné políčko vedľa Bota`);
+    });
+    console.log(`${L.id.padEnd(8)} otoc     ${String(L.kola.length).padStart(2)} kôl     ${L.nazov}`);
+    continue;
+  }
   let r;
   try { r = J.rozober(L.riesenie); } catch (e) { c("riesenie: " + e.message); continue; }
   const v = J.spusti(L, r), n = J.pocetBlokov(r);

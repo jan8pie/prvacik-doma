@@ -108,6 +108,9 @@ const SVETY = {
   /* Vzory: záhrada s dlažbou, výraznejšie šachovnicové políčka, aby sa dali ľahko počítať kroky a vidieť opakovaný vzor */
   vzory: {nebo:["#9FD3F2", "#E3F4FF"], ozdoba:"oblaky", zem:["#AEDB78", "#93C862"], trava:"#78B04A", bok:"#94653B", bokTm:"#7A5230", voda:"#3F8FD6",
     prekazka:ker, meno:"do kríka"},
+  /* Vľavo, vpravo: svetlá lúka s výraznou šachovnicou, aby bolo dobre vidieť políčka okolo Bota */
+  otocky: {nebo:["#8FD0F4", "#E0F3FF"], ozdoba:"oblaky", zem:["#A4D670", "#8FC75E"], trava:"#74AD46", bok:"#94653B", bokTm:"#7A5230", voda:"#3F8FD6",
+    prekazka:ker, meno:"do kríka"},
   les:  {nebo:["#8CCBB0", "#DDF3E7"], ozdoba:"oblaky", zem:["#76B957", "#6EB150"], trava:"#5E9C43", bok:"#8A5E37", bokTm:"#6E4A2B", voda:"#3A86C8",
     prekazka:(px, py, x, y) => strom(px, py, x, y), meno:"do stromu"},
   bana: {nebo:["#15131C", "#2E2A38"], ozdoba:"tma", zem:["#6B5A4C", "#645345"], trava:"#57483C", bok:"#4A3F38", bokTm:"#3A312B", voda:"#2F6FA8",
@@ -161,7 +164,7 @@ function zem(svet, px, py, x, y){
     <rect x="${px}" y="${py}" width="${S}" height="3" fill="#FFFFFF" opacity=".16"/><rect x="${px}" y="${py}" width="3" height="${S}" fill="#FFFFFF" opacity=".1"/>
     <rect x="${px}" y="${py + S - 2}" width="${S}" height="2" fill="#000" opacity=".06"/>`
     + pixely(px, py, S, S, [sv.trava, mix(sv.zem[0], 1.1)], 3, x, y, 11);
-  if ((svet === "luka" || svet === "les" || svet === "sad" || svet === "vzory") && hash(x, y, 31) > .55){
+  if ((svet === "luka" || svet === "les" || svet === "sad" || svet === "vzory" || svet === "otocky") && hash(x, y, 31) > .55){
     const a = px + 10 + Math.floor(hash(x, y, 32) * 7) * 8, b = py + 14 + Math.floor(hash(x, y, 33) * 6) * 8;
     s += `<rect x="${a}" y="${b}" width="3" height="8" fill="${sv.trava}"/><rect x="${a + 4}" y="${b - 3}" width="3" height="11" fill="${sv.trava}"/><rect x="${a + 8}" y="${b + 1}" width="3" height="7" fill="${sv.trava}"/>`;
   }
@@ -236,7 +239,19 @@ function tvarVeci(druh, n){ /* 1 diamant, 2 diamanty, 5 diamantov */
 
 /* ---------------- Bot zhora: 4 smery, nohy na bode 0,0 ---------------- */
 const BOT = {vrch:"#A9DDF2", bok:"#4FA8D1", predok:"#73C2E6", obrazovka:"#1F3550", oko:"#7CF29B", antena:"#FFD23F"};
-function botTelo(smer){
+/* farebné ruky Bota (level Vľavo, vpravo a nastavenie Pomoc left/right): left modrá, right oranžová */
+const RUKY = {left:"#2D7FF9", right:"#FF8A1F"};
+function ruka(strana, x){
+  return `<g class="ruka ruka-${strana}"><rect x="${x}" y="-42" width="11" height="18" rx="2.5" fill="${RUKY[strana]}" stroke="${INK}" stroke-width="2"/><rect x="${x + 2.5}" y="-39" width="3" height="6" fill="#FFFFFF" opacity=".5"/></g>`;
+}
+function botRuky(smer){
+  /* spredu (smer 2) je Botova left ruka na našej pravej strane, zozadu (smer 0) na ľavej; zboku vidno len bližšiu ruku
+     (pozerá sa doprava = bližšie k nám je right, doľava = left; kresba doľava je zrkadlená) */
+  if (smer === 2) return ruka("right", -33) + ruka("left", 22);
+  if (smer === 0) return ruka("left", -33) + ruka("right", 22);
+  return ruka(smer === 1 ? "right" : "left", -8);
+}
+function botTelo(smer, ruky){
   const b = BOT;
   const anten = `<line x1="0" y1="-64" x2="0" y2="-76" stroke="${b.bok}" stroke-width="3"/><circle class="anten-svetlo" cx="0" cy="-78" r="9" fill="${b.antena}" opacity=".35"/><circle class="anten" cx="0" cy="-78" r="5" fill="${b.antena}"/>`;
   const nohy = smer === 1 || smer === 3
@@ -253,7 +268,20 @@ function botTelo(smer){
       <circle cx="-17" cy="-48" r="2" fill="${b.bok}"/><circle cx="17" cy="-48" r="2" fill="${b.bok}"/>`;
   else tvar = `<rect x="0" y="-46" width="22" height="25" rx="3" fill="${b.obrazovka}"/><rect x="22" y="-40" width="5" height="12" fill="${b.bok}"/>
       <g class="oci"><rect x="12" y="-40" width="6" height="8" fill="${b.oko}"/></g><rect class="usta" x="10" y="-28" width="9" height="3" fill="${b.oko}"/>`;
-  return `<ellipse class="bot-tien" cx="0" cy="0" rx="26" ry="7" fill="#1B2430" opacity=".22"/><g transform="scale(${smer === 3 ? -1.2 : 1.2} 1.2)"><g class="bot-dych">${anten + nohy + telo + tvar}</g></g>`;
+  return `<ellipse class="bot-tien" cx="0" cy="0" rx="26" ry="7" fill="#1B2430" opacity=".22"/><g transform="scale(${smer === 3 ? -1.2 : 1.2} 1.2)"><g class="bot-dych">${anten + nohy + telo + tvar + (ruky ? botRuky(smer) : "")}</g></g>`;
+}
+/* značky left a right na políčkach vedľa Bota; nohy Bota sú na bode 0,0, stred políčka o S*.22 vyššie.
+   Nápis na políčku nad Botom ide do hornej časti políčka, aby ho nezakryla Botova hlava. */
+const DXK = [0, 1, 0, -1], DYK = [-1, 0, 1, 0];
+function stranyLR(smer){
+  const cy = -S * .22;
+  let s = "";
+  for (const strana of ["left", "right"]){
+    const d = (smer + (strana === "left" ? 3 : 1)) % 4, x = DXK[d] * S, y = cy + DYK[d] * S, ny = d === 0 ? -S / 2 + 21 : 0;
+    s += `<g class="lr-znacka lr-${strana}" transform="translate(${x} ${y})"><rect x="-${S / 2 - 6}" y="-${S / 2 - 6}" width="${S - 12}" height="${S - 12}" rx="12" fill="${RUKY[strana]}" fill-opacity=".22" stroke="${RUKY[strana]}" stroke-width="4"/>
+      <rect x="-31" y="${ny - 15}" width="62" height="30" rx="15" fill="${RUKY[strana]}" stroke="${INK}" stroke-width="2.5"/><text y="${ny + 7}" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="800">${strana}</text></g>`;
+  }
+  return s;
 }
 /* šípka na zemi pred Botom (kam sa pozerá); smer 0 hore, 1 vpravo, 2 dole, 3 vľavo */
 function sipka(smer){
@@ -275,9 +303,9 @@ function ikonaSveta(svet, druh){
     <rect x="0" y="48" width="100" height="20" fill="${sv.zem[0]}"/><rect x="0" y="68" width="100" height="12" fill="${sv.bok}"/><rect x="0" y="68" width="100" height="4" fill="${sv.trava}"/>
     <g transform="translate(0 16) scale(.42)">${sv.prekazka(0, 60, 1, 1)}</g>
     <g transform="translate(82 56) scale(.6)">${vec(druh || "diamant")}</g>
-    <g transform="translate(56 70) scale(.5)">${botTelo(2)}</g></svg>`;
+    <g transform="translate(56 70) scale(.5)">${botTelo(2, svet === "otocky")}</g></svg>`;
 }
 
 return {S, V, NEBO, INK, SVETY, VECI, mix, hash, kocka, strom, kamen, plot, snehuliak, zem, tien, voda, blato, kvet, muchotravka, obloha, vlocky,
-  vec, vecNaMape, tvarVeci, DIAMANT, botTelo, sipka, ruzica, okrajZeme, ikonaSveta};
+  vec, vecNaMape, tvarVeci, DIAMANT, botTelo, sipka, RUKY, stranyLR, ruzica, okrajZeme, ikonaSveta};
 })();

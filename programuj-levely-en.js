@@ -5,6 +5,7 @@
 window.BV_EN = {
 levely: {
   luka:   {nazov:"Meadow",   popis:"first steps"},
+  otocky: {nazov:"Left and right", popis:"turn from Bot's view"},
   les:    {nazov:"Forest",   popis:"repeat"},
   vzory:  {nazov:"Patterns", popis:"how repeat works"},
   bana:   {nazov:"Mine",     popis:"backward and puzzles"},
@@ -20,6 +21,12 @@ miestnosti: {
   "luka-4": {nazov:"Around the pond", uloha:"Watch out for the water! Go around the pond. Mud is OK.", tip:"First one step. Then turn left and go up. Then go right."},
   "luka-5": {nazov:"Go back!", uloha:"The diamond is behind Bot. Try move backward.", tip:"In the move block, tap forward and choose backward."},
   "luka-6": {nazov:"Twisty path", uloha:"Challenge! Follow the twisty path and collect two diamonds."},
+  "otocky-1": {nazov:"Like you", uloha:"Bot looks up, the same way as you. Bot turns. Tap the square where Bot will look.", tip:"Put up the hand you write with. It is your right hand. Bot looks the same way as you, so Bot's right is on the same side."},
+  "otocky-2": {nazov:"Bot looks to the side", uloha:"Now Bot looks to the side. Look at Bot's hands: blue is left, orange is right. Where will Bot look?", tip:"Tilt your head or the tablet, so Bot looks up, away from you. Then left is on the left and right is on the right."},
+  "otocky-3": {nazov:"Bot looks at you", uloha:"Bot looks at you. Careful, it's the other way round! Bot's left hand is on your right side.", tip:"Stand up and turn your back to the tablet. Now you look the same way as Bot. Put up your left hand: Bot turns that way with turn left."},
+  "otocky-4": {nazov:"All sides", uloha:"Challenge! Bot looks every way. The left and right signs show only when you make a mistake. Bot's hands will help you."},
+  "otocky-5": {nazov:"Path to you", uloha:"Bot walks to you and looks at you. At every turn, look at Bot's hands.", tip:"Bot looks at you, so Bot's left is on your right side. Run the program with Step. At every turn, look which hand Bot puts up."},
+  "otocky-6": {nazov:"Twisty path back", uloha:"Challenge! Bot goes left and then down. Collect both diamonds. The left and right signs show when something goes wrong.", tip:"At the start, Bot looks left. Bot's left hand is down. The diamond is down, so use turn left."},
   "les-1": {nazov:"Long path", uloha:"The path is long, and you have only a few blocks. Try repeat. It repeats the blocks inside it.", tip:"Use repeat. Put move forward inside. Then choose how many times."},
   "les-2": {nazov:"Diamond after diamond", uloha:"There is a diamond on every square. Step and collect, step and collect…", tip:"You can put two blocks inside one repeat."},
   "les-3": {nazov:"Forest corner", uloha:"Walk through the forest to the diamond. Repeat saves blocks."},
