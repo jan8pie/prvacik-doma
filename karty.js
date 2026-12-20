@@ -40,6 +40,161 @@ window.KARTY = [
    ========================================================= */
 
 /* =========================================================
+   VIANOČNÉ PRÁZDNINY 28. 12. 2026 – 7. 1. 2027 (škola znova od piatka 8. 1.)
+   Jan 20. 12.: krátke aktivity na prázdniny a sviatky, ukážu sa až po Vianociach.
+   Jedna krátka karta na deň, väčšinou bez tabletu, rodinné a sviatočné
+   (Silvester, Nový rok, Traja králi). Len potvrdené učivo: čítanie z písmen po V,
+   MAT do 9 (10 len pri odpočítavaní a vo výzve, Jan 20. 12.: trieda preberá 10).
+   Listy Píšeme opakujú s a v (nové listy sa nerobia).
+   ========================================================= */
+
+/* ---------- 7. 1. 2027 (štvrtok, posledný deň prázdnin) ---------- */
+{ id:"sjl-zajtra-do-skoly", datum:"2027-01-07", predmet:"SJL", obr:"🎒", kod:"SJL-PP-2",
+  nazov:"Zajtra do školy: slovný vláčik",
+  uvod:"Posledný deň prázdnin a slovný vláčik: sova – auto – oko. Každé ďalšie slovo sa začína hláskou, ktorou sa predošlé končí. Hodí sa cestou von aj pri balení aktovky, bez tabletu.",
+  meta:["dieťa s rodičom","5 minút","nič"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"spolu", text:"Slovný vláčik: rodič povie sova. Posledná hláska je A, preto dieťa povie slovo, ktoré sa na A začína, napríklad auto. Auto sa končí na O, a tak rodič pokračuje: oko. Potom zase dieťa. Vláčik ide, kým niekto nezaváha. Ľahšie: stačí povedať poslednú hlásku a slovo vymyslí rodič. Ťažšie: len zvieratká alebo len veci z aktovky."},
+    {typ:"rozhovor", zacni:"„Zajtra ideš do školy. Ja si z prázdnin najviac pamätám…“ (povedzte svoj zážitok)",
+     otazky:["Čo bolo cez prázdniny najkrajšie?","Čo povieš zajtra v škole kamarátom ako prvé?","Keby si mohol jeden deň prázdnin zopakovať, ktorý by to bol a prečo?"],
+     preteba:"Rozhovor o prázdninách pomáha tešiť sa do školy. Ak sa dieťaťu do školy nechce, je to normálne: spýtajte sa, na koho alebo na čo sa tam teší. Večer zbaľte aktovku spolu a nechajte dieťa skontrolovať, či je v nej všetko."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Ten istý ťažší list s v ako 2. januára: pokračujte tam, kde ste skončili. Pár riadkov rozcvičí ruku pred školou.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v-tazsie.pdf"}
+  ]},
+
+/* ---------- 6. 1. 2027 (streda, Traja králi) ---------- */
+{ id:"mat-traja-krali-koruna", datum:"2027-01-06", predmet:"MAT", obr:"👑", kod:"MAT-ZV-1",
+  nazov:"Traja králi: koruna so vzorom",
+  uvod:"Na sviatok Troch kráľov si dieťa vyrobí papierovú korunu a ozdobí ju vzorom: hviezda, kruh, kruh, hviezda, kruh, kruh… Vydrží so vzorom až dokola?",
+  meta:["dieťa s rodičom","10 minút","papier, nožnice, lepidlo, farbičky"],
+  stdn:"ŠVP MAT, Závislosti, vzťahy a práca s údajmi: „identifikovanie prvkov a pravidla opakujúceho sa vzoru tvoreného znakmi, symbolmi, obrázkami, číslami, napr. typu “ab”, “abb”, “aabb”, “abc”, “abbb”“",
+  bloky:[
+    {typ:"spolu", text:"Z papiera vystrihnite pás okolo hlavy dieťaťa a horný okraj vystrihnite do zubov. Rodič nakreslí začiatok vzoru, napríklad hviezda, kruh, kruh, a dieťa pokračuje až dokola, na každý zub jedna značka. Potom spočítajte zuby koruny: má ich viac ako šesť? Pri večeri sú v rodine traja králi: kto bude Gašpar, kto Melichar a kto Baltazár?"},
+    {typ:"rozhovor", zacni:"„Ja kreslím vzor: hviezda, kruh, hviezda, kruh. Čo príde ďalej?“",
+     otazky:["Pokračuj vo vzore: červená, modrá, červená, modrá…","Vymysli vlastný vzor z dvoch farieb a nakresli ho.","Vo vzore hviezda, kruh, kruh je 9 značiek. Koľko je tam hviezd?"],
+     preteba:"Ďalšia je hviezda. Vzor sa opakuje stále rovnako, to je jeho pravidlo. Pri výzve sa trojica hviezda, kruh, kruh zopakuje trikrát, takže hviezdy sú tri a kruhov je šesť. Nakreslite si to, nemusí to počítať spamäti."},
+    {typ:"hadanka", text:"Nosí ju kráľ na hlave, je zlatá a má zuby, ale nehryzie. Čo je to?", odpoved:"Koruna 👑"}
+  ]},
+
+/* ---------- 5. 1. 2027 (utorok) ---------- */
+{ id:"anj-find-something-red", datum:"2027-01-05", predmet:"ANJ", obr:"🖍️", kod:"ANJ-RE-1", slovnik:"u2",
+  nazov:"Find something red! Farebný lov v byte",
+  uvod:"Rodič povie „Find something red!“ a dieťa beží nájsť niečo červené. Pohybová hra na zimný deň doma so všetkými farbami, ktoré už poznáme. Potom dáva pokyny dieťa a beží rodič.",
+  meta:["dieťa s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, cieľ pre 1. cyklus: „Rozumieť krátkym inštrukciám.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si pokyn a utekaj hľadať.",
+     slova:[["🔴","Find something red!"],["🔵","Find something blue!"],["🟡","Find something yellow!"],["🟢","Find something green!"],["🟠","Find something orange!"],["🟣","Find something purple!"]]},
+    {typ:"spolu", text:"Rodič pustí pokyn z tabletu alebo ho povie sám: „Find something blue!“ Dieťa prinesie niečo modré a povie: „Blue!“ Potom pokyny dáva dieťa a beží rodič, ktorý raz prinesie schválne zlú farbu. Výzva: dva pokyny naraz, „Find something red and something green!“ Na konci rozložte všetky veci na zem a spočítajte, koľko je ktorej farby."}
+  ]},
+
+/* ---------- 4. 1. 2027 (pondelok) ---------- */
+{ id:"mat-snehuliaci-sa-topia", datum:"2027-01-04", predmet:"MAT", obr:"⛄", kod:"MAT-CO-3",
+  nazov:"Snehuliaci sa topia: odčítame do 9",
+  uvod:"Na dvore stojí 8 snehuliakov a vyjde slnko. Dvaja sa roztopia. Koľko ich zostalo? Dieťa uberá kocky na tablete a potom vymýšľa vlastné snehuliakové príbehy.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“",
+  bloky:[
+    {typ:"aktivita", text:"Z kôpky kociek niekoľko zmizne. Dieťa povie, koľko ich zostalo. Výzva ide až po desať kociek.",
+     hra:{druh:"kocky", rezim:"uber", urovne:[["●","Ľahšie",{max:6}],["●●","Bežné",{max:9}],["●●●","Výzva",{max:10}]], predvolena:1, kol:4}},
+    {typ:"rozhovor", zacni:"„Vonku stálo 6 snehuliakov. Potom vyšlo slnko… Čo sa asi stalo?“",
+     otazky:["Stálo 6 snehuliakov a jeden sa roztopil. Koľko ich zostalo?","Stálo 9 snehuliakov a zostali štyria. Koľko sa ich roztopilo?","Vymysli príbeh o snehuliakoch, v ktorom na konci zostanú presne traja."],
+     preteba:"Zostalo päť. Roztopilo sa päť, lebo od štyroch po deväť je to päť krokov. Pri výzve je veľa správnych odpovedí, napríklad bolo sedem a štyria sa roztopili. Ak dieťa zaváha, postavte snehuliakov z hračiek alebo z vankúšov a naozaj ich odnášajte."}
+  ]},
+
+/* ---------- 3. 1. 2027 (nedeľa) ---------- */
+{ id:"anj-is-it-a-cow", datum:"2027-01-03", predmet:"ANJ", obr:"🐑", kod:"ANJ-PR-1", slovnik:"u3",
+  nazov:"Is it a cow? Hádaj zvieratko z farmy",
+  uvod:"Rodinná pantomíma: dieťa predvádza zvieratko z farmy bez zvuku a ostatní hádajú po anglicky: „Is it a duck?“ Dieťa odpovedá „Yes!“ alebo „No!“ Kto uhádne, predvádza ďalší.",
+  meta:["celá rodina","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, Ústny prejav: „Zrozumiteľne vysloviť jednotlivé hlásky a obmedzený počet naučených slov a slovných spojení.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si slová a zopakuj ich.",
+     slova:[["🐄","cow"],["🐑","sheep"],["🦆","duck"],["🐴","horse"],["🐔","hen"],["❓","Is it a cow?"],["👍","Yes!"],["👎","No!"]]},
+    {typ:"spolu", text:"Dieťa si vyberie zvieratko a predvádza ho bez zvuku: kačica sa kolíše, kôň cvála, sliepka zobe. Ostatní hádajú: „Is it a duck?“ Dieťa odpovie „Yes!“ alebo „No!“ Kto uhádne, predvádza. Výzva: zvieratko sa ozve viackrát, napríklad trikrát zakváka, a hádajúci povie aj počet: „Three ducks!“ Ak rodič anglicky nevie, stačí pustiť slová z tabletu."}
+  ]},
+
+/* ---------- 2. 1. 2027 (sobota) ---------- */
+{ id:"sjl-pismena-v-snehu", datum:"2027-01-02", predmet:"SJL", obr:"❄️", pismenka:"AMELIJOSUV:spoj", kod:"SJL-PP-2",
+  nazov:"Písmená v snehu: píšeme prstom",
+  uvod:"Vonku prstom do snehu, doma na zarosené okno alebo do múky na tácke: rodič povie slabiku a dieťa ju napíše. Potom hra na tablete, v ktorej dieťa spája písmená do slabík.",
+  meta:["dieťa s rodičom","5 minút","sneh, zarosené okno alebo tácka s múkou, tablet"],
+  stdn:"ŠVP SJL, Písaná produkcia: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"spolu", text:"Rodič povie slabiku, napríklad ma, so, vu alebo le. Dieťa ju napíše prstom do snehu, na okno alebo do múky. Potom si vymeňte úlohy: dieťa diktuje a rodič píše a raz sa schválne pomýli, napríklad napíše sa namiesto so. Dieťa chybu nájde a opraví. Na koniec napíšte celé slovo: sova, osa alebo Eva."},
+    {typ:"hadanka", text:"Som biely a studený. Keď svieti slnko, roztopím sa. Začínam sa na S. Čo som?", odpoved:"Sneh ❄️"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list s v: rozcvička, slabiky, slová a veta na obťahovanie. Cez prázdniny stačí jeden riadok denne, na list sa vráťte 7. januára.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-v-tazsie.pdf"}
+  ]},
+
+/* ---------- 1. 1. 2027 (piatok, Nový rok, rodinná karta) ---------- */
+{ id:"cap-novy-rok-vyska", datum:"2027-01-01", predmet:"CAP", obr:"📏", kod:"CAP-EK-1",
+  nazov:"Nový rok: o koľko vyrastiem?",
+  uvod:"Na Nový rok si dieťa na zárubni dverí označí, aké je vysoké, a odhadne, kam dosiahne o rok. Čiaru podpíšte dátumom a o rok uvidíte, či odhad sedel.",
+  meta:["celá rodina","5 minút","ceruzka alebo lepiaca páska, kniha"],
+  stdn:"ŠVP Človek a príroda, cieľ 1: „Formulovať predpoklad a zdôvodniť ho skúsenosťou.“",
+  bloky:[
+    {typ:"spolu", text:"Dieťa sa postaví bosé k zárubni dverí, päty pri stene. Na hlavu mu položte knihu a pod ňou urobte čiaru ceruzkou alebo nalepte pásku. Napíšte k nej dátum. Potom dieťa ukáže prstom, kam podľa neho dosiahne o rok, a tam urobte malú bodku. Odmerajte aj ostatných v rodine. Kto je najvyšší? Kto najmenší? A kto podľa dieťaťa vyrastie najviac?"},
+    {typ:"rozhovor", zacni:"„Aj mne kedysi robili čiary na dverách. Uhádneš, aký veľký som bol(a) v prvej triede?“",
+     otazky:["Si vyšší ako stolička? A ako stôl?","Prečo si myslíš, že o rok budeš vyšší? Ako to vieš?","Rastú aj dospelí? A rastie mačka alebo strom?"],
+     preteba:"Deti v prvej triede vyrastú za rok asi o šírku troch prstov dospelého. Dospelí už nerastú. Zvieratá rastú, kým nie sú dospelé, a strom rastie celý život. Odhad dieťaťa nehodnoťte, o rok ho spolu skontrolujete."},
+    {typ:"hadanka", text:"Raz do roka ich máš, vtedy fúkaš sviečky na torte. Čo je to?", odpoved:"Narodeniny 🎂"}
+  ]},
+
+/* ---------- 31. 12. 2026 (štvrtok, Silvester) ---------- */
+{ id:"mat-silvester-odpocitavanie", datum:"2026-12-31", predmet:"MAT", obr:"🎆", kod:"MAT-CO-2",
+  nazov:"Silvester: odpočítavame od desať do nuly",
+  uvod:"Na Silvestra sa odpočítava: desať, deväť, osem… nula, hurá! Dieťa si to cez deň vyskúša so skokmi a potom odpočítava pre celú rodinu. Ktoré číslo príde po štyroch?",
+  meta:["celá rodina","3 minúty","nič, len miesto na skákanie"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“",
+  bloky:[
+    {typ:"spolu", text:"Rodinná raketa: všetci sa schúlia do drepu. Dieťa odpočítava nahlas od desať: desať, deväť, osem… Pri každom čísle sa všetci trochu zdvihnú a pri nule vyskočia: Šťastný nový rok! Ťažšie: dieťa začne od iného čísla, napríklad od siedmich, alebo odpočítava šeptom a pri nule kričí. O polnoci alebo pri večeri, ak ide spať skôr, odpočítava dieťa pre celú rodinu."},
+    {typ:"rozhovor", zacni:"„Ja začnem a ty pokračuj: päť, štyri…“",
+     otazky:["Ktoré číslo príde po štyroch, keď odpočítavame?","Ktoré číslo je pred šiestimi a ktoré po šiestich?","Odpočítaj od desať, ale preskakuj: desať, osem…"],
+     preteba:"Pri odpočítavaní je každé číslo o jedno menšie. Po štyroch príde tri. Pred šiestimi je päť a po šiestich sedem. S preskakovaním: desať, osem, šesť, štyri, dva, nula. Ak dieťa zaváha, pomôžte si prstami: každý sklopený prst je o jeden menej."},
+    {typ:"hadanka", text:"Bývam v kalendári a mám dvanásť mesiacov. Dnes o polnoci sa skončím a začne sa nový. Čo som?", odpoved:"Rok 📅"}
+  ]},
+
+/* ---------- 30. 12. 2026 (streda) ---------- */
+{ id:"anj-how-many-red-balls", datum:"2026-12-30", predmet:"ANJ", obr:"🎄", kod:"ANJ-RE-2", slovnik:"u2+",
+  nazov:"How many red balls? Rátame ozdoby na stromčeku",
+  uvod:"Kým stromček ešte stojí: rodič sa pýta po anglicky „How many red balls?“ a dieťa ráta ozdoby a odpovedá číslom: „Three!“ Potom sa pýta dieťa a ráta rodič.",
+  meta:["spolu s rodičom","5 minút","vianočný stromček, tablet so zvukom"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Porozumieť krátkym, veľmi jednoduchým otázkam a vetám za predpokladu, že sú povedané pomaly a zreteľne a sú sprevádzané vizuálnymi prostriedkami alebo gestami.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si slová a otázky a zopakuj ich.",
+     slova:[["🔴","red"],["🔵","blue"],["🟡","yellow"],["🟢","green"],["❓","How many red balls?"],["❓","How many blue balls?"],["🙂","Three!"],["🎄","A Christmas tree"]]},
+    {typ:"spolu", text:"Postavte sa pred stromček. Rodič sa pýta: „How many red balls?“ Dieťa ukazuje a ráta po anglicky: one, two, three… a povie výsledok. Potom sa pýta dieťa a ráta rodič, ktorý sa raz schválne pomýli. Ak sú ozdoby inej farby, pýtajte sa na tie. Ak stromček doma nie je, nakreslite ho a dieťa naň nakreslí farebné gule podľa pokynov: „Three red balls!“"},
+    {typ:"hadanka", text:"Som zelený, mám ihličie a nosím gule a hviezdu. Po anglicky som Christmas tree. Akou farbou som po anglicky?", odpoved:"Green 🌲"}
+  ]},
+
+/* ---------- 29. 12. 2026 (utorok) ---------- */
+{ id:"mat-kolaciky-na-tanieri", datum:"2026-12-29", predmet:"MAT", obr:"🍪", kod:"MAT-CO-3",
+  nazov:"Koľko koláčikov zostalo? Počítame na tanieri",
+  uvod:"Na tanieri je 9 koláčikov a babka zje dva. Koľko zostalo? Hra pri olovrante s vianočným pečivom: dieťa odhaduje, počíta a na konci jeden koláčik zje. Bez tabletu, 3 minúty.",
+  meta:["dieťa s rodičom","3 minúty","tanier a vianočné pečivo, orechy alebo cukríky"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „znalosť a používanie statických a dynamických modelov sčítania a odčítania“",
+  bloky:[
+    {typ:"spolu", text:"Položte na tanier deväť koláčikov alebo orechov. Rodič vymyslí príbeh: Prišla babka a zjedla dva koláčiky. Koľko ich zostalo? Dieťa najprv odhadne a potom spočíta. Potom príbeh vymýšľa dieťa a počíta rodič, ktorý sa raz schválne pomýli. Na konci si každý jeden koláčik zje: koľko ich zostalo teraz?"},
+    {typ:"rozhovor", zacni:"„Na tanieri bolo 7 koláčikov a teraz je ich 5. Čo sa asi stalo?“",
+     otazky:["Koľko koláčikov niekto zjedol?","Na tanieri je 5 koláčikov a dáme tam ešte 3. Koľko ich bude spolu?","Šesť koláčikov si rozdelia traja. Koľko dostane každý, aby to bolo spravodlivé?"],
+     preteba:"Niekto zjedol dva. Spolu ich bude osem. Pri delení dostane každý dva: rozdeľujte naozaj na tri tanieriky po jednom, dieťa nemusí počítať spamäti."}
+  ]},
+
+/* ---------- 28. 12. 2026 (pondelok) ---------- */
+{ id:"sjl-co-bolo-pod-stromcekom", datum:"2026-12-28", predmet:"SJL", obr:"🎁", kod:"SJL-RV-1",
+  nazov:"Čo bolo pod stromčekom? Čítame vety o darčekoch",
+  uvod:"Prázdninové čítanie na päť minút: Ema má sovu. Vilo má jojo. A mama? Mama má maslo! Dieťa číta vtipné vety o darčekoch a potom hľadá darčeky, ktoré sa začínajú rovnakou hláskou ako meno.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“",
+  bloky:[
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Prečítaj vetu nahlas. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","Ema má sovu."],["","Vilo má jojo."],["","Ola má malú lamu."],["","Ivo má salám."],["","Mama má maslo."],["","Aj Lea má maslo?"]]},
+    {typ:"spolu", text:"Darček na prvú hlásku: rodič povie meno niekoho z rodiny alebo plyšáka a dieťa vymyslí darček, ktorý sa začína rovnakou hláskou. Mama dostane motýľa, Vilo vláčik, sova sane. Čím vtipnejší darček, tým lepšie. Potom si vymeňte úlohy."},
+    {typ:"hadanka", text:"Sedí v ihličí a svieti, ale nie je to lampa. Čo je to?", odpoved:"Svetielka na stromčeku 🎄"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané s a S na opakovanie: obťahovanie, bodky, slabiky a slová. Cez prázdniny stačí jeden riadok denne.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-s.pdf"}
+  ]},
+
+/* =========================================================
    TÝŽDEŇ 21. – 27. 12. 2026
    Jan 20. 12.: trieda sa učí N, n a číslo 10. ANJ: zaujímavé opakovanie doterajšieho (1 hodina týždenne).
    Sada: N (prvá hláska, čítanie viet, kde je N s týždenným listom), MAT číslo 10 s listom, kamaráti desiatky
