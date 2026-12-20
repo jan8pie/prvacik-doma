@@ -40,6 +40,178 @@ window.KARTY = [
    ========================================================= */
 
 /* =========================================================
+   TÝŽDEŇ 21. – 27. 12. 2026
+   Jan 20. 12.: trieda sa učí N, n a číslo 10. ANJ: zaujímavé opakovanie doterajšieho (1 hodina týždenne).
+   Sada: N (prvá hláska, čítanie viet, kde je N s týždenným listom), MAT číslo 10 s listom, kamaráti desiatky
+   (rozklad), odpočítavanie do vrecka. ANJ opakovanie: Santa says (pokyny), robot Bip sa mýli, malý reportér.
+   Piatok opakovanie SJL (U, O, S), sobota pokus: ľadová ozdoba. Od 28. 12. prázdninové karty (iné vlákno).
+   Karty SJL: pondelok list sjl-pisanie-n, utorok a streda ťažší sjl-pisanie-n-tazsie, piatok sjl-pisanie-u-tazsie (opakuje U).
+   ========================================================= */
+
+/* ---------- 26. 12. 2026 (sobota, víkendová rodinná karta) ---------- */
+{ id:"cap-ladova-ozdoba", datum:"2026-12-26", predmet:"CAP", obr:"🧊", kod:"CAP-IN-2",
+  nazov:"Ľadová ozdoba: zamrzne voda cez noc?",
+  uvod:"Pokus na sviatočný deň: do misky nalejte vodu, vložte šípky, ihličie alebo plátky pomaranča a nechajte ju cez noc vonku alebo v mrazničke. Dieťa najprv tipne, čo sa s vodou stane, a ráno to skontroluje. Hotový ľad zaveste na strom ako ozdobu.",
+  meta:["celá rodina","10 minút večer a 5 minút ráno","miska, voda, špagát, šípky, ihličie alebo pomaranč"],
+  stdn:"ŠVP Človek a príroda, cieľ 1: „Formulovať predpoklad a zdôvodniť ho skúsenosťou.“",
+  bloky:[
+    {typ:"hadanka", text:"Keď je teplo, tečiem. Keď je mráz, stvrdnem a kĺžeš sa po mne. Keď ma dáš do teplej ruky, zase tečiem. Čo som?", odpoved:"Voda a ľad"},
+    {typ:"spolu", text:"Do plytkej misky nalejte trochu vody a dieťa do nej poukladá, čo našlo: šípky, kúsok ihličia, plátok pomaranča, kamienok. Do vody ponorte aj slučku zo špagátu. Misku dajte cez noc von na balkón alebo do mrazničky. Ráno misku na chvíľu ponorte do teplej vody, ľad vyklopte a zaveste ho za špagát na strom alebo za okno. Sledujte, ako dlho vydrží."},
+    {typ:"rozhovor", zacni:"„Čo sa stane s vodou v miske, keď ju necháme cez noc vonku na mraze? Tipni si a povedz prečo.“",
+     otazky:["Čo sa stalo s vodou? Mal si pravdu?","Je ľad ťažší alebo ľahší ako voda v miske? Čo myslíš, prečo sa ľadová ozdoba na slnku zmenšuje?","Kde inde v zime vidíš ľad? Ako by si zistil, či je vonku mráz, bez teplomera?"],
+     preteba:"Pri mraze voda zamrzne na ľad a keď sa oteplí, ľad sa zase roztopí. Váha sa nezmení, mení sa len to, či voda tečie. Ak vonku nemrzne, skúste to v mrazničke a porovnajte. Na ľad na rybníkoch a mlákach sa nikdy nevstupuje."}
+  ]},
+
+/* ---------- 25. 12. 2026 (piatok, opakovanie) ---------- */
+{ id:"sjl-co-uz-viem-u-o", datum:"2026-12-25", predmet:"SJL", obr:"🐌", kod:"SJL-RV-1",
+  nazov:"Čo už viem: čítame s U, O a S",
+  uvod:"Sviatočné opakovanie písmen U, O a S z posledných týždňov. Dieťa prečíta slová a dve vety, vyrieši hádanku a odpovie na otázky k prečítanému. Stačí 5 minút, kým sa čaká na návštevu.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“",
+  bloky:[
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Najprv prečítaj nahlas sám. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","osa"],["","sova"],["","misu"],["","jamu"],["","solí"],["","Jula má malú misu."],["","Moja mama je milá."]]},
+    {typ:"hadanka", text:"Mám domček na chrbte, nosím ho stále so sebou a lezem veľmi pomaly. Začínam sa na S. Kto som?", odpoved:"Slimák 🐌"},
+    {typ:"rozhovor", zacni:"„Prečítaj mi ešte raz vetu o Jule. Čo má Jula?“",
+     otazky:["Aká je misa, ktorú má Jula? Veľká, či malá?","Vymysli slovo, v ktorom počuješ U, a slovo, v ktorom počuješ O.","Zmeň jedno písmeno v slove osa a vymysli nové slovo. Napríklad o vymeň za i."],
+     preteba:"Jula má malú misu. Slová s U: ucho, ulita, Jula, sú. Slová s O: oko, sova, Ola. Z osa vznikne isa (to nie je slovo), z osa po výmene s za k vznikne oka. Pochváľte každý pokus, aj nezmyselné slovo."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Opakujeme písané u: rozcvička, zatvorené slabiky um, ul, us, slová a veta Ema má malú misu.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-u-tazsie.pdf"}
+  ]},
+
+{ id:"anj-maly-reporter", datum:"2026-12-25", predmet:"ANJ", obr:"🎤", kod:"ANJ-IN-1", slovnik:"u2+",
+  nazov:"Malý reportér: anglický rozhovor s rodinou",
+  uvod:"Dieťa je reportér a s vareškou ako mikrofónom sa po anglicky pýta rodiny: What's your name? How old are you? What's your favourite colour? Najprv si otázky a odpovede vypočuje na tablete, potom ide na reportáž.",
+  meta:["dieťa s rodinou","5 minút","tablet so zvukom, vareška ako mikrofón"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Porozumieť krátkym, veľmi jednoduchým otázkam a vetám za predpokladu, že sú povedané pomaly a zreteľne a sú sprevádzané vizuálnymi prostriedkami alebo gestami.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si otázky reportéra a odpovede. Každú vetu zopakuj nahlas.",
+     slova:[["🎤","Hello! What's your name?"],["🙋","My name is Bobo."],["🎂","How old are you?"],["7️⃣","I'm seven."],["🎨","What's your favourite colour?"],["🔴","My favourite colour is red."],["🙏","Thank you!"]]},
+    {typ:"spolu", text:"Reportáž: dieťa vezme varešku ako mikrofón a obíde rodinu. Každému položí jednu alebo dve otázky po anglicky. Kto vie, odpovie po anglicky, kto nevie, odpovie po slovensky a reportér skúsi odpoveď povedať po anglicky. Na konci reportér povie: Thank you! Potom sa vymeňte a reportér odpovedá."},
+    {typ:"rozhovor", zacni:"„Teraz som reportér ja. Hello! What's your name?“",
+     otazky:["Odpovieš mi: How old are you?","Ktorú otázku si sa pýtal najradšej? Povedz ju po anglicky.","Vymysli novú otázku pre babku alebo dedka. Môžeš použiť farby, zvieratká alebo čísla."],
+     preteba:"Stačí krátka odpoveď: My name is… I'm seven. Red. Nová otázka môže byť aj jednoduchá: Is it red? What's this? Neopravujte výslovnosť, radšej vetu zopakujte správne sami. Toto je opakovanie, nie skúška."}
+  ]},
+
+/* ---------- 24. 12. 2026 (štvrtok) ---------- */
+{ id:"mat-vrecko-odpocitavanie", datum:"2026-12-24", predmet:"MAT", obr:"🚀", kod:"MAT-CO-2",
+  nazov:"Do vrecka: odpočítavanie od 10 do štartu",
+  uvod:"10, 9, 8 … 1, 0, štart! Dieťa sa skrčí ako raketa, odpočítava od desiatich a pri nule vyskočí. Potom hádanky o susedoch čísel. Bez pomôcok a bez obrazovky, hodí sa na čakanie na Štedrý večer.",
+  meta:["dieťa s rodičom","2 minúty","nič"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“",
+  bloky:[
+    {typ:"spolu", text:"Raketa: dieťa sa skrčí na zem. Spolu nahlas odpočítavajte 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 a pri nule dieťa vyskočí ako raketa. Potom naopak: dieťa sa pri každom čísle od 0 do 10 trochu narovná, až pri desiatke stojí na špičkách. Nakoniec skúste odpočítavať potichu, len na prstoch."},
+    {typ:"hadanka", text:"Som medzi číslami 8 a 10, hneď za osmičkou. Ktoré číslo som?", odpoved:"9"},
+    {typ:"hadanka", text:"Raketa odpočítava 10, 9, 8, a potom? Povedz ďalšie tri čísla.", odpoved:"7, 6, 5"},
+    {typ:"rozhovor", zacni:"„Ja začnem odpočítavať a ty pokračuješ: 10, 9, 8 …“",
+     otazky:["Ktoré číslo je hneď za 5? A hneď pred 5?","Odpočítaj od 10 len každé druhé číslo: 10, 8 …","Koľko čísel povieš, keď odpočítavaš od 10 až po 0? Najprv odhadni, potom spočítaj na prstoch."],
+     preteba:"Za 5 je 6, pred 5 je 4. Každé druhé: 10, 8, 6, 4, 2, 0. Od 10 po 0 je 11 čísel, lebo aj nula sa počíta. Na prstoch to nevyjde, a to je dobrá otázka na rozhovor: chýba jeden prst."}
+  ]},
+
+{ id:"anj-bip-sa-myli", datum:"2026-12-24", predmet:"ANJ", obr:"🤖", kod:"ANJ-RE-2", slovnik:"u3+",
+  nazov:"Robot Bip sa mýli: oprav ho po anglicky",
+  uvod:"Robot Bip si plietol slovíčka. Ukáže na prasiatko a povie: It's a cow! Dieťa ho opraví: No! It's a pig. Opakujeme zvieratká z farmy, farby, čísla a školské veci, a dieťa je raz učiteľom ono.",
+  meta:["dieťa samo aj s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, Počúvanie s porozumením: „Rozoznať bežné, známe slová za predpokladu, že sú vyslovené zreteľne a pomaly v známom kontexte.“",
+  bloky:[
+    {typ:"spolu", text:"Rodič je robot Bip: hovorí robotickým hlasom a ukazuje na veci okolo seba. Schválne sa mýli. Ukáže na niečo červené a povie: It's blue! Dieťa ho opraví: No! It's red. Ukáže tri prsty a povie: Five! Dieťa: No! Three. Občas Bip povie aj pravdu, a vtedy dieťa povie: Yes!"},
+    {typ:"pocuvanie", text:"Bip vždy povie zlé slovo. Pozri na obrázok a povedz Bipovi, čo to naozaj je. Potom ťukni a skontroluj sa.",
+     slova:[["🐷","No! It's a pig."],["🐑","No! It's a sheep."],["🦆","No! It's a yellow duck."],["🐴","No! It's a brown horse."],["✏️","No! It's a pencil."],["🐔","No! It's a hen."]]},
+    {typ:"hadanka", text:"I'm white. I've got four legs. I'm on the farm. I'm not a cow. What am I?", napoveda:"Som biela, mám štyri nohy a žijem na farme. Nie som krava. Čo som?", odpoved:"A sheep – ovečka 🐑"}
+  ]},
+
+/* ---------- 23. 12. 2026 (streda) ---------- */
+{ id:"sjl-kde-je-n", datum:"2026-12-23", predmet:"SJL", obr:"🛷", kod:"SJL-PP-2",
+  nazov:"Kde je N? Sane, sneh a melón",
+  uvod:"Sane majú N v strede, melón na konci a nos na začiatku. Dieťa počúva slová a ťuká: na hlavu, na brucho, alebo na kolená. List na celý týždeň: N v slovách, čítanie viet a čarovné N.",
+  meta:["dieťa samo aj s rodičom","10 minút","tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"spolu", text:"Ťukacia hra: rodič povie slovo a dieťa ukáže, kde počuje N. Na začiatku slova sa ťukne na hlavu, v strede na brucho, na konci na kolená. Slová: nos, sane, melón, noha, sneh, balón, Vianoce, slon, nula, okno. Potom sa vymeňte: dieťa vymyslí slovo a rodič ťuká."},
+    {typ:"pocuvanie", jazyk:"sk-SK", text:"Vypočuj si slovo. Kde v ňom počuješ N: na začiatku, v strede, či na konci?",
+     slova:[["🛷","sane"],["❄️","sneh"],["👃","nos"],["🍉","melón"],["🎈","balón"],["🪟","okno"]]},
+    {typ:"hadanka", text:"Som biely a studený, padám z neba a deti zo mňa stavajú snehuliaka. Kde vo mne počuješ N?", odpoved:"Sneh – N je v strede: s-n-e-h ❄️"},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: N v slovách, slabiky na, ne, no, nu, čítanie slov a viet, hlásky v slove. Výzva: čarovná hláska, tajnička, zlepené vety a chyták s poradím slov.", subor:"sjl-kde-je-n.pdf"},
+    {typ:"tlac", nadpis:"Píšeme", text:"Ten istý ťažší list ako v utorok, pokračujte tam, kde ste skončili.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-n-tazsie.pdf"}
+  ]},
+
+{ id:"mat-kamarati-desiatky", datum:"2026-12-23", predmet:"MAT", obr:"🥜", kod:"MAT-CO-4",
+  nazov:"Kamaráti desiatky: 10 sa dá rozložiť",
+  uvod:"7 a koľko je 10? Rodič schová časť orieškov pod hrnček a dieťa háda, koľko sa ich skrylo. Na tablete potom rozkladá desať kociek na dve časti. Dvojice do 10 sa v januári zídu pri počítaní.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet, 10 orieškov alebo gombíkov, hrnček"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „modelovanie a využívanie rôznych rozkladov čísel“",
+  bloky:[
+    {typ:"spolu", text:"Schovávačka: dajte na stôl 10 orieškov. Dieťa zavrie oči a rodič časť schová pod hrnček. Dieťa spočíta, koľko ich ostalo, a háda, koľko je pod hrnčekom. Potom hrnček zdvihne a skontroluje. Hrajte 4 kolá a potom sa vymeňte. Kto chce, zjedzte na koniec po oriešku."},
+    {typ:"aktivita", text:"Desať kociek sa rozdelí na dve časti. Koľko je v druhej časti? Ľahšia úroveň ide len do ôsmich.",
+     hra:{druh:"rozklad", urovne:[["●","Ľahšie",8],["●●","Bežné",10],["●●●","Výzva",10]], predvolena:1, kol:3}},
+    {typ:"rozhovor", zacni:"„Na stole je 6 orieškov. Koľko je pod hrnčekom, keď ich je dokopy 10?“",
+     otazky:["Koľko je 5 a 5? Ukáž na prstoch.","Pod hrnčekom sú 3. Koľko je na stole, keď je spolu 10?","Nájdi všetky dvojice čísel, ktoré dajú spolu 10. Koľko ich je?"],
+     preteba:"5 a 5 je 10, dve celé ruky. Pri 3 pod hrnčekom je 7 na stole. Dvojice: 0 a 10, 1 a 9, 2 a 8, 3 a 7, 4 a 6, 5 a 5, a potom už len naopak. Bez otočených je ich 6, s otočenými 11. Dieťa ich môže zapisovať čiarkami."}
+  ]},
+
+/* ---------- 22. 12. 2026 (utorok) ---------- */
+{ id:"sjl-citame-n", datum:"2026-12-22", predmet:"SJL", obr:"🍉", kod:"SJL-RV-1",
+  nazov:"Čítame s N: Ema nesie melón",
+  uvod:"Dieťa číta slová a vety s N: nosí, nemá, malina, Ema nesie melón. Potom rodič napíše slová na lístočky a dieťa ich prečíta a priloží k veciam v byte. Ťažší list na písanie pokračuje až do piatka.",
+  meta:["dieťa samo aj s rodičom","10 minút","tablet so zvukom, papieriky, fixka"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „čítanie slabík, slov, viet a krátkych textov s postupne sa zvyšujúcou náročnosťou“",
+  bloky:[
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Najprv prečítaj nahlas sám. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","nosí"],["","nemá"],["","nové"],["","malina"],["","melón"],["","Ema nesie melón."],["","Ivana má nové sane."],["","Mama nemá sane."]]},
+    {typ:"rozhovor", zacni:"„Prečítaj mi vetu o Eme. Čo nesie Ema?“",
+     otazky:["Kto má nové sane?","Čo nesie Ema a čo nemá mama?","Vymysli vetu so slovom nosí. Kto čo nosí?"],
+     preteba:"Ivana má nové sane. Ema nesie melón a mama nemá sane. Veta môže byť hocijaká: Ivo nosí lano, sova nosí myš. Keď dieťa vetu vymyslí, napíšte ju tlačeným písmom a nech si ju prečíta."},
+    {typ:"spolu", text:"Lístočky v byte: napíšte tlačeným písmom na papieriky slová nos, lano, sane, seno, melón, mama. Dieťa lístoček prečíta a priloží ho k veci: nos si prilepí na nos, lano k šnúrke, mama mame. Kde vec doma nie je, lístoček položí na stôl a môže ju nakresliť."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Ťažší list s n: rozcvička, slabiky ni, nu, on, an, slová malina, melón, nosí, nové, veta Ema nesie malinu a prepis z tlačeného do písaného.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-n-tazsie.pdf"}
+  ]},
+
+{ id:"anj-santa-says", datum:"2026-12-22", predmet:"ANJ", obr:"🎅", kod:"ANJ-RE-1", slovnik:"start",
+  nazov:"Santa says: hra na pokyny po anglicky",
+  uvod:"Stand up! Sit down! Pokyn sa robí len vtedy, keď pred ním zaznie Santa says. Opakujeme pokyny z angličtiny ako zábavnú hru na pozornosť, a potom je Santom dieťa a pokyny dáva rodine.",
+  meta:["dieťa s rodičom","5 minút","tablet so zvukom"],
+  stdn:"ŠVP ANJ, cieľ pre 1. cyklus: „Rozumieť krátkym inštrukciám.“",
+  bloky:[
+    {typ:"pocuvanie", text:"Vypočuj si pokyn a hneď ho urob. Potom ho skús povedať sám.",
+     slova:[["🧍","Stand up."],["🪑","Sit down."],["👏","Clap your hands."],["🔄","Turn around."],["🙈","Close your eyes."],["🦆","Show me a duck."],["🎅","Santa says: clap your hands."]]},
+    {typ:"spolu", text:"Santa says: rodič dáva pokyny po anglicky. Keď povie Santa says: stand up, dieťa vstane. Keď povie len Stand up, bez Santa says, dieťa sa nesmie pohnúť. Kto sa pomýli, raz zatlieska a hrá ďalej. Hrajte pomaly a potom rýchlejšie. Potom je Santom dieťa a dáva pokyny celej rodine."},
+    {typ:"rozhovor", zacni:"„Teraz si Santa ty. Daj mi pokyn po anglicky!“",
+     otazky:["Ako po anglicky povieš: postav sa? A sadni si?","Ktorý pokyn znamená zatlieskaj? Ukáž ho.","Pomýlil si sa niekedy? Prečo je ťažké nepohnúť sa, keď chýba Santa says?"],
+     preteba:"Postav sa je Stand up, sadni si Sit down, zatlieskaj Clap your hands. Hra cvičí počúvanie aj pozornosť: dieťa musí rozumieť pokynu a zároveň čakať na Santa says. Keď si nespomenie, ukážte pohyb a slovo povedzte spolu."}
+  ]},
+
+/* ---------- 21. 12. 2026 (pondelok) ---------- */
+{ id:"mat-desat-prstov", datum:"2026-12-21", predmet:"MAT", obr:"🖐️", kod:"MAT-CO-1",
+  nazov:"Číslo 10: desať prstov",
+  uvod:"Desať prstov na rukách, desať na nohách. Dieťa hľadá doma desať rovnakých vecí, na tablete počíta kocky do desať a list na celý týždeň precvičí desiatku: rozklad, počítanie a prvé číslo s dvoma číslicami.",
+  meta:["dieťa samo aj s rodičom","10 minút","tablet, drobné veci na počítanie"],
+  stdn:"ŠVP MAT, Čísla a operácie s číslami: „porozumenie a modelovanie čísel ako počtu prvkov množiny, ako poradie, ako predchodcu alebo nasledovníka“",
+  bloky:[
+    {typ:"spolu", text:"Lov na desiatku: dieťa má 2 minúty a nájde doma desať rovnakých vecí, napríklad 10 lyžičiek, 10 kociek alebo 10 ponožiek. Uloží ich do radu a spočíta nahlas. Potom ich rozdelí na dve kôpky po päť: jedna ruka, druhá ruka. Nakoniec spočítajte prsty na rukách aj na nohách."},
+    {typ:"aktivita", text:"Koľko kociek vidíš? Dieťa najprv odhadne a potom spočíta. Bežná aj výzva idú až po desať.",
+     hra:{druh:"kocky", rezim:"kolko", urovne:[["●","Ľahšie",{max:8}],["●●","Bežné",{max:10}],["●●●","Výzva",{max:10}]], predvolena:1, kol:4}},
+    {typ:"rozhovor", zacni:"„Ukáž mi desať prstov. A teraz schovaj jeden. Koľko ostalo?“",
+     otazky:["Koľko je 9 a ešte 1?","Desiatka sa píše dvoma číslicami. Ktorými? Napíš ju prstom do vzduchu.","Ktoré číslo je hneď pred 10? A ktoré je hneď za 10? Skús uhádnuť."],
+     preteba:"9 a 1 je 10. Desiatka je 1 a 0, jednotka vľavo, nula vpravo. Pred 10 je 9, za 10 je 11. Jedenásť ešte nepreberajú, takže každý tip je dobrý, stačí, že dieťa vie, že čísla pokračujú ďalej."},
+    {typ:"tlac", urovne:3, text:"List na celý týždeň: počítanie do 10, koľko chýba do 10 vo veži z kociek, číselná os, písanie desiatky, príklady, rozklad čísla 10 a porovnávanie. Výzva: rady čísel, schované čísla, kamaráti desiatky a chyták.", subor:"mat-desat-prstov.pdf"}
+  ]},
+
+{ id:"sjl-n-nos", datum:"2026-12-21", predmet:"SJL", obr:"👃", pismenka:"AMELIJOSUVN:obrazok", kod:"SJL-PP-2",
+  nazov:"Písmeno N: nos, nanuk, noha",
+  uvod:"Nové písmeno N: nos, nanuk, noha. Daj si prst na nos a povedz nnnos, N bzučí v nose. Dieťa prvýkrát číta slabiky na, ne, no, nu a slová nos, nula, lano, seno. Na konci hra so slovami k obrázkom.",
+  meta:["dieťa samo aj s rodičom","8 minút","tablet so zvukom"],
+  stdn:"ŠVP SJL, Elementárne čítanie: „sluchové identifikovanie a rozlišovanie zvukov, slov, slabík, hlások“",
+  bloky:[
+    {typ:"hadanka", text:"Som studený a sladký, držíš ma za paličku a v lete ma ližeš. Začínam sa na N. Čo som?", odpoved:"Nanuk"},
+    {typ:"pocuvanie", citanie:true, jazyk:"sk-SK", text:"Najprv prečítaj nahlas sám. Potom ťukni na kartičku a skontroluj sa.",
+     slova:[["","na"],["","ne"],["","no"],["","nu"],["","ni"],["","nos"],["","nula"],["","lano"],["","seno"]]},
+    {typ:"rozhovor", zacni:"„Daj si prst na nos a povedz nnnos. Cítiš, ako N bzučí v nose?“",
+     otazky:["Začína sa na N slovo noha? A slovo ruka?","Vymysli tri veci, ktoré sa začínajú na N.","Keď v slove nos vymeníme n za l, vznikne nové slovo. Aké? A čo vznikne zo slova nula, keď n vymeníme za m?"],
+     preteba:"Noha áno, ruka nie. Veci na N: nos, noha, nanuk, nožnice, noviny, nákladiak. Z nos vznikne los, z nula vznikne mula. Ak dieťa vymyslí slovo, kde je N v strede, napríklad sane, pochváľte ho, že N počuje, a spýtajte sa, kde je."},
+    {typ:"spolu", text:"Nosová hra: rodič hovorí slová. Keď sa slovo začína na N, dieťa sa rýchlo chytí za nos. Keď nie, ruky ostanú na kolenách. Slová: nos, mlieko, noha, nanuk, lopta, nula, sane, noviny, auto, nebo. Potom sa vymeňte."},
+    {typ:"tlac", nadpis:"Píšeme", text:"Písané n a N: obťahovanie, bodky a samo, potom slabiky na, ne, no, Na a slová nos, lano, nula, seno.", poznamka:"A4, čiernobiele. Zhora nadol je pomoc čoraz menšia. Píšte mäkkou ceruzkou.", subor:"sjl-pisanie-n.pdf"}
+  ]},
+
+
+/* =========================================================
    TÝŽDEŇ 14. – 20. 12. 2026
    Jan 9. 12.: trieda preberá V, v. Číslo 10 nepotvrdené, MAT ostáva do 9.
    Sada: V (prvá hláska, čítanie viet áno či nie, hlásky v okienkach), MAT sčítanie
