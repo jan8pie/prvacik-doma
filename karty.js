@@ -275,6 +275,23 @@ window.KARTY = [
   ]},
 
 /* ---------- 23. 12. 2026 (streda) ---------- */
+{ id:"sjl-vianocny-vins", datum:"2026-12-23", predmet:"SJL", obr:"🎄", styl:"vianoce", kod:"SJL-HP-5",
+  nazov:"Vianočný vinš pre rodičov",
+  uvod:"Milá mama, milý tato, ľúbim vás nad všetko zlato! Veselý prvácky vinš s číslami do 10 na spoločné učenie pri stromčeku. Ozdobenú farebnú kartu si môžete stiahnuť ako PDF a vytlačiť na pamiatku.",
+  meta:["spolu s rodičom","5 minút","farebná karta na tlač alebo z obrazovky"],
+  stdn:"ŠVP SJL, Hovorená produkcia: „príprava a prednes ústneho pozvania, privítania, rozlúčenia, blahoželania a tradičného vinša s rešpektom k rôznym zvyklostiam“",
+  bloky:[
+    {typ:"spolu", nadpis:"Ozdobená karta s vinšom", podnadpis:"od prváka pod stromček",
+     basen:[
+       ["Milá mama, milý tato,","ľúbim vás nad všetko zlato!","Stromček už tu svieti nám,","pekný vinš dnes pre vás mám."],
+       ["V škole ma to baví moc,","teším sa na Štedrú noc.","1, 2, 3 – čítať viem,","5 koláčov naraz zjem!","Do 10 už rátam hravo,","tlieskajte a kričte: Bravo!"],
+       ["Posielam vám pusy 3,","krásne nech sú zimné dni.","Nech sú Vianoce jak sen,","smiech nech znie nám každý deň!"]
+     ],
+     hlas:"Milá mama, milý tato, ľúbim vás nad všetko zlato! Stromček už tu svieti nám, pekný vinš dnes pre vás mám. V škole ma to baví moc, teším sa na Štedrú noc. 1, 2, 3 – čítať viem, 5 koláčov naraz zjem! Do 10 už rátam hravo, tlieskajte a kričte: Bravo! Posielam vám pusy 3, krásne nech sú zimné dni. Nech sú Vianoce jak sen, smiech nech znie nám každý deň!",
+     text:"Prečítajte si vinš párkrát nahlas spolu – po dvoch riadkoch sa dieťaťu ľahko vryje do pamäti. Pri slove „Bravo!“ mu nezabudnite zatlieskať. Na Štedrý večer ho môže povedať pri stromčeku a podpísanú kartu darovať rodičom."},
+    {typ:"tlac", nadpis:"Stiahnuť ozdobenú kartu (PDF)", text:"Farebná vianočná karta A4 s vinšom, stromčekom, darčekmi, 5 koláčikmi a riadkom na podpis prváka. Najlepšie vyzerá na hrubšom papieri.", poznamka:"A4, farebná tlač. Písmo Andika, klasický čierny text.", subor:"sjl-vianocny-vins.pdf"}
+  ]},
+
 { id:"sjl-kde-je-n", datum:"2026-12-23", predmet:"SJL", obr:"🛷", kod:"SJL-PP-2",
   nazov:"Kde je N? Sane, sneh a melón",
   uvod:"Sane majú N v strede, melón na konci a nos na začiatku. Dieťa počúva slová a ťuká: na hlavu, na brucho, alebo na kolená. List na celý týždeň: N v slovách, čítanie viet a čarovné N.",
