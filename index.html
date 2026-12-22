@@ -293,6 +293,67 @@ a.btn.primary{color:var(--accent-ink)}
 .signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .signs .btn{justify-content:center;font-family:var(--f-head);font-size:30px;min-height:60px}
 .kid .cmp .num{font-size:72px}.kid .signs .btn{font-size:42px;min-height:84px}
+/* Slávnostná vianočná karta a ozdobený vinš */
+.card.vianoce{
+  position:relative;
+  background:linear-gradient(155deg,#FFFDF7 0%,#FFF5E6 60%,#F2FAF4 100%);
+  border-color:#DFC285;
+  border-left:6px solid #1E6846;
+}
+.card.vianoce::before{
+  content:"";display:block;height:5px;
+  background:repeating-linear-gradient(135deg,#C4343B 0 12px,#F2C14E 12px 18px,#1E6846 18px 30px,#FFFDF7 30px 34px);
+}
+.card.vianoce .subj{color:#B92D34}
+.card.vianoce .pic{
+  background:linear-gradient(135deg,#FCEEC8,#F8DCD6);
+  border:1.5px solid #E5B95C;
+}
+.card.vianoce .btn.primary{background:#1E6846;border-color:#1E6846;color:#FFFFFF}
+.card.vianoce .btn.primary:hover{background:#175539;border-color:#175539}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.vianoce{
+  background:linear-gradient(155deg,#1F2823 0%,#292121 62%,#1B2822 100%);
+  border-color:#6B572E;border-left-color:#4AB382;
+}}
+:root[data-theme="dark"] .card.vianoce{
+  background:linear-gradient(155deg,#1F2823 0%,#292121 62%,#1B2822 100%);
+  border-color:#6B572E;border-left-color:#4AB382;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.vianoce .subj{color:#F28B82}}
+:root[data-theme="dark"] .card.vianoce .subj{color:#F28B82}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card.vianoce .pic{background:linear-gradient(135deg,#3C311C,#3D2426);border-color:#9C7B37}}
+:root[data-theme="dark"] .card.vianoce .pic{background:linear-gradient(135deg,#3C311C,#3D2426);border-color:#9C7B37}
+.vins-karta{
+  position:relative;
+  border-radius:16px;
+  background:linear-gradient(180deg,#FFFDF7 0%,#FFF8EB 55%,#FFFDF7 100%);
+  border:3px solid #1E6846;
+  box-shadow:inset 0 0 0 3px #FFFDF7, inset 0 0 0 5px #D69B2B, 0 4px 14px rgba(30,104,70,.10);
+  padding:18px 20px 18px;
+  text-align:center;
+  color:#14181E;
+  overflow:hidden;
+}
+.vins-girlanda{display:block;width:100%;max-width:440px;height:auto;margin:-4px auto 4px}
+.vins-hlava{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:12px}
+.vins-strom{width:54px;height:52px}
+.vins-hlava b{font-family:"Andika",var(--f-head);font-size:24px;color:#B92D34;line-height:1.15}
+.vins-hlava small{font-family:"Andika",var(--f-body);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1E6846}
+.vins-text{
+  max-width:430px;margin:0 auto;
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(214,155,43,.45);
+  border-radius:12px;
+  padding:14px 16px;
+  font-family:"Andika",var(--f-body);
+  font-size:clamp(17px,4.2vw,20.5px);
+  line-height:1.5;
+  color:#14181E;
+}
+.vins-strofa p{margin:0}
+.vins-del{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;color:#D69B2B;font-size:13px}
+.vins-del i{display:block;width:48px;height:1px;background:linear-gradient(90deg,transparent,#D69B2B,transparent)}
+.vins-spodok{display:block;width:100%;max-width:300px;height:auto;margin:12px auto 0}
 </style>
 </head>
 <body>
@@ -399,7 +460,17 @@ function blokHTML(b, kid, i){
      <div class="print"><a class="sheet img" href="tlac/pdf/${esc(b.subor)}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="tlac/pdf/${esc(b.subor.replace(/\.pdf$/,".png"))}" alt="" loading="lazy"></a>
      <div class="print-txt"><p>${esc(b.text)}</p><div class="btns"><a class="btn primary" href="tlac/pdf/${esc(b.subor)}" download target="_blank" rel="noopener">${svg("tlac")}Stiahnuť PDF</a></div>
      <span class="note">${esc(b.poznamka||"A4, čiernobiele. Riešenie je dole na liste pre rodiča.")}</span></div></div></div>`;
-  if(b.typ==="spolu") return `<div class="blk">${h("Spolu s rodičom")}<p>${esc(b.text)}</p></div>`;
+  if(b.typ==="spolu" && b.basen){
+    const strom = '<svg class="vins-strom" viewBox="0 0 120 112" aria-hidden="true"><circle cx="60" cy="56" r="46" fill="#FCEEC8" opacity=".6"/><rect x="52" y="88" width="16" height="16" rx="2.5" fill="#8B5A34"/><path d="M60 44L22 90Q60 95 98 90Z" fill="#1E6846"/><path d="M60 28L29 69Q60 74 91 69Z" fill="#257B54"/><path d="M60 15L37 47Q60 51 83 47Z" fill="#2F9063"/><path d="M43 40Q60 46 77 39M35 61Q60 69 85 60M28 82Q60 91 92 81" fill="none" stroke="#F4C752" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="36" r="3.6" fill="#D43B42"/><circle cx="69" cy="43" r="3.2" fill="#F4C752"/><circle cx="46" cy="56" r="3.8" fill="#5A9BD4"/><circle cx="64" cy="58" r="3.8" fill="#D43B42"/><circle cx="40" cy="77" r="4" fill="#F4C752"/><circle cx="58" cy="79" r="4" fill="#5A9BD4"/><circle cx="78" cy="80" r="4" fill="#D43B42"/><path d="M60 3L63.2 10.2 71 11 65.1 16.2 66.8 23.8 60 19.8 53.2 23.8 54.9 16.2 49 11 56.8 10.2Z" fill="#F2B933" stroke="#C88A16" stroke-width="1"/></svg>';
+    const girlanda = '<svg class="vins-girlanda" viewBox="0 0 360 34" aria-hidden="true"><path d="M6 6Q95 22 180 11Q265 22 354 6" fill="none" stroke="#1E6846" stroke-width="3.5" stroke-linecap="round"/><line x1="56" y1="14" x2="56" y2="23" stroke="#D69B2B" stroke-width="1.3"/><circle cx="56" cy="26.5" r="5" fill="#C4343B"/><line x1="118" y1="15" x2="118" y2="24" stroke="#D69B2B" stroke-width="1.3"/><circle cx="118" cy="27" r="4.3" fill="#E8B239"/><line x1="242" y1="15" x2="242" y2="24" stroke="#D69B2B" stroke-width="1.3"/><circle cx="242" cy="27" r="4.3" fill="#E8B239"/><line x1="304" y1="14" x2="304" y2="23" stroke="#D69B2B" stroke-width="1.3"/><circle cx="304" cy="26.5" r="5" fill="#C4343B"/><g fill="#C4343B"><circle cx="15" cy="9" r="2.6"/><circle cx="20" cy="11.5" r="2.6"/><circle cx="345" cy="9" r="2.6"/><circle cx="340" cy="11.5" r="2.6"/></g></svg>';
+    const darceky = '<svg class="vins-spodok" viewBox="0 0 300 44" aria-hidden="true"><ellipse cx="150" cy="39" rx="136" ry="4" fill="#EBF3F9"/><g transform="translate(26 10)"><rect x="0" y="6" width="26" height="22" rx="3" fill="#C8373E"/><rect x="-1" y="3" width="28" height="6" rx="2" fill="#DE4B52"/><rect x="11" y="3" width="4" height="25" fill="#F2C14E"/><path d="M13 3C8-2 4 1 8 3M13 3C18-2 22 1 18 3" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(60 16)"><rect x="0" y="5" width="20" height="17" rx="2.5" fill="#4A8BC2"/><rect x="8" y="3" width="4" height="19" fill="#F6D167"/></g><g transform="translate(104 12)"><ellipse cx="46" cy="24" rx="40" ry="7" fill="#fff" stroke="#C5D3DF" stroke-width="1.5"/><circle cx="19" cy="17" r="6.5" fill="#C67D3B" stroke="#9D5C23" stroke-width="1"/><circle cx="33" cy="13" r="6.5" fill="#D18842" stroke="#9D5C23" stroke-width="1"/><circle cx="46" cy="18" r="6.5" fill="#BA7232" stroke="#94541E" stroke-width="1"/><circle cx="59" cy="13" r="6.5" fill="#D18842" stroke="#9D5C23" stroke-width="1"/><circle cx="73" cy="17" r="6.5" fill="#C67D3B" stroke="#9D5C23" stroke-width="1"/></g><g transform="translate(216 14)"><rect x="0" y="5" width="22" height="19" rx="3" fill="#1F724C"/><rect x="9" y="3" width="4" height="21" fill="#D43B42"/></g><g transform="translate(246 9)"><rect x="0" y="6" width="26" height="23" rx="3" fill="#E6AE35"/><rect x="-1" y="3" width="28" height="6" rx="2" fill="#F4C553"/><rect x="11" y="3" width="4" height="26" fill="#C4343B"/><path d="M13 3C8-2 4 1 8 3M13 3C18-2 22 1 18 3" fill="none" stroke="#C4343B" stroke-width="2" stroke-linecap="round"/></g></svg>';
+    const strofy = b.basen.map(s=>`<div class="vins-strofa">${s.map(r=>`<p>${esc(r)}</p>`).join("")}</div>`).join('<div class="vins-del" aria-hidden="true"><i></i>★<i></i></div>');
+    return `<div class="blk">${h(esc(b.nadpis||"Spolu s rodičom"))}
+      <div class="vins-karta">${girlanda}<div class="vins-hlava">${strom}<b>Vianočný vinš</b>${b.podnadpis?`<small>★ ${esc(b.podnadpis)} ★</small>`:""}</div><div class="vins-text">${strofy}</div>${darceky}</div>
+      ${b.hlas?`<div class="btns"><button class="btn" data-say="${esc(b.hlas)}" data-lang="sk-SK">${svg("pocuvanie")}Prečítaj vinš nahlas</button></div>`:""}
+      ${b.text?`<p>${esc(b.text)}</p>`:""}</div>`;
+  }
+  if(b.typ==="spolu") return `<div class="blk">${h(esc(b.nadpis||"Spolu s rodičom"))}<p>${esc(b.text)}</p></div>`;
   if(b.typ==="hadanka") return `<div class="blk">${h("Hádanka")}
      <p style="font-size:19px">${esc(b.text)}</p>${b.napoveda?`<p class="note">Po slovensky: ${esc(b.napoveda)}</p>`:""}
      <div class="btns"><button class="btn" data-say="${esc(b.text)}" data-lang="${b.napoveda?"en-GB":"sk-SK"}">${svg("pocuvanie")}Prečítaj nahlas</button>
@@ -447,7 +518,7 @@ function kartaHTML(k){
   /* kto úlohu robí, hovoria ikony; v riadku ostane čas a pomôcky */
   const meta = k.meta.filter(m=>!/^(spolu s rodičom|dieťa samo( aj s rodičom)?)$/.test(m));
   const hotova = !!STAV.d.done[k.id], oblubena = !!STAV.d.fav[k.id];
-  return `<article class="card${hotova?" done":""}${oblubena?" fav":""}" style="--c:${p.c}" id="${k.id}" data-p="${k.predmet}">
+  return `<article class="card${k.styl?" "+esc(k.styl):""}${hotova?" done":""}${oblubena?" fav":""}" style="--c:${p.c}" id="${k.id}" data-p="${k.predmet}">
     <button class="head" aria-expanded="false" aria-controls="b-${k.id}">
       <span class="htxt"><span class="row1"><span class="subj">${p.n}</span><span>· ${kedy}</span>${dnes?'<span class="new">DNES</span>':""}${zverejnena(k)?"":'<span class="new plan">NAPLÁNOVANÉ</span>'}</span>
       <h2 class="title">${esc(k.nazov)}</h2></span>
