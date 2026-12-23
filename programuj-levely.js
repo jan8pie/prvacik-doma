@@ -36,6 +36,7 @@ window.BV_LEVELY = [
   {id:"vzory", nazov:"Vzory", popis:"ako funguje repeat"},
   {id:"bana", nazov:"Baňa", popis:"cúvanie a hádanky"},
   {id:"sneh", nazov:"Sneh", popis:"veľké výzvy"},
+  {id:"hrad", nazov:"Hrad", popis:"repeat v repeat", vec:"smaragd"},
   {id:"sad",  nazov:"Sad",  popis:"kôpky jabĺk a muchotrávky", vec:"jablko"},
   {id:"hory", nazov:"Hory", popis:"nový príkaz jump", vec:"krystal"},
   {id:"ostrov", nazov:"Ostrov", popis:"svetové strany N, S, E, W", vec:"minca"}
@@ -497,7 +498,90 @@ window.BV_MIESTNOSTI = [
   bloky:["move","turn","collect","repeat"], najviac:10, najkratsi:8,
   riesenie:"repeat 3 { move forward, move forward, turn left, move forward, collect, move backward, turn right }",
   tip:"Jedna jaskynka: dva kroky, otoč, krok dnu, zober, cúvni von, otoč späť." },
-/* ===================== LEVEL 7 SAD: kôpky a muchotrávky ===================== */
+/* ===================== LEVEL 7 HRAD: pred/za repeat a vnorené repeat =====================
+   Krok po kroku k vnoreným repeat cyklom (príprava pred Sadom):
+   1 čo sa deje len raz patrí ZA repeat (oprav), 2 raz PRED, opakovanie DNU, raz ZA (postav),
+   3 prvý vnorený repeat bez otáčania na 3 kôpkach po 4 (dokonci), 4 čítanie vnoreného repeat + blok za ním (kam),
+   5 oprava najčastejšej chyby: turn right dnu vs. za vnútorným repeat (oprav), 6 dve rovnaké cesty okolo múru s kôpkami (postav). */
+{ id:"hrad-1", level:"hrad", nazov:"Len raz na konci", kto:"ema", druh:"oprav",
+  uloha:"Ben dal collect dovnútra repeat, ale smaragd je až na konci cesty. Čo sa deje len raz, patrí za repeat. Oprav program!",
+  mapa:[
+    "########",
+    "#F....F#",
+    "#>....D#",
+    "#.F..F.#",
+    "########"],
+  start:"repeat 5 { move forward, collect }",
+  bloky:["move","turn","collect","repeat"], najviac:5, najkratsi:3,
+  riesenie:"repeat 5 { move forward }, collect",
+  tip:"Vytiahni blok collect von z oranžového repeat a polož ho až pod neho. Potom Bot najprv prejde 5 krokov a nakoniec raz zoberie smaragd." },
+
+{ id:"hrad-2", level:"hrad", nazov:"Pred, dnu a za", kto:"ben",
+  uloha:"Bot sa pozerá hore, ale smaragd je vpravo. Najprv sa raz otoč pred repeat, potom zopakuj kroky a nakoniec raz zober smaragd za repeat.",
+  mapa:[
+    "########",
+    "#..F..F#",
+    "#^....D#",
+    "#F...F.#",
+    "########"],
+  bloky:["move","turn","collect","repeat"], najviac:5, najkratsi:4,
+  riesenie:"turn right, repeat 5 { move forward }, collect",
+  tip:"Raz PRED repeat: turn right. DNU v repeat: 5-krát move forward. Raz ZA repeat: collect." },
+
+{ id:"hrad-3", level:"hrad", nazov:"Tri kôpky v rade", kto:"ema", druh:"dokonci",
+  uloha:"Na každej kôpke sú 4 smaragdy: collect zoberie vždy jeden. Program na prvú kôpku je hotový. Zabaľ ho celý do ďalšieho repeat, nech Bot zoberie všetky tri kôpky!",
+  mapa:[
+    "#######",
+    "#F.F.F#",
+    "#>444.#",
+    "#.F.F.#",
+    "#######"],
+  start:"move forward, repeat 4 { collect }",
+  bloky:["move","turn","collect","repeat"], najviac:5, najkratsi:4,
+  riesenie:"repeat 3 { move forward, repeat 4 { collect } }",
+  tip:"Pridaj nový repeat 3 a vlož doň move forward aj malý repeat 4. Oranžový repeat je na 3 kôpky, tyrkysový na 4 smaragdy." },
+
+{ id:"hrad-4", level:"hrad", nazov:"Kam dôjde Bot?", kto:"ben", druh:"kam",
+  uloha:"Pozri na oranžový a tyrkysový repeat aj na blok za nimi. Ťukni na políčko, kde Bot skončí.",
+  mapa:[
+    "#######",
+    "#>....#",
+    "#..F..#",
+    "#.K...#",
+    "#.....#",
+    "#######"],
+  start:"repeat 2 { repeat 3 { move forward }, turn right }, move forward",
+  bloky:[], najviac:18, najkratsi:5,
+  riesenie:"repeat 2 { repeat 3 { move forward }, turn right }, move forward",
+  tip:"1. oranžové kolo: 3 kroky doprava a otoč sa dole. 2. oranžové kolo: 3 kroky dole a otoč sa doľava. Za oranžovým repeat ešte 1 krok dopredu." },
+
+{ id:"hrad-5", level:"hrad", nazov:"Kam patrí otočka?", kto:"ema", druh:"oprav",
+  uloha:"Na každom rohu sú 3 smaragdy, ale Bot sa na kôpke točí dokola! Turn right má byť až za malým tyrkysovým repeat. Oprav to!",
+  mapa:[
+    "######",
+    "#>..3#",
+    "#.##.#",
+    "#.##.#",
+    "#3..3#",
+    "######"],
+  start:"repeat 3 { repeat 3 { move forward }, repeat 3 { collect, turn right } }",
+  bloky:["move","turn","collect","repeat"], najviac:8, najkratsi:6,
+  riesenie:"repeat 3 { repeat 3 { move forward }, repeat 3 { collect }, turn right }",
+  tip:"Vytiahni turn right von z malého tyrkysového repeat 3, ale nechaj ho vnútri veľkého oranžového repeat 3. Na každom rohu sa Bot otočí len raz." },
+
+{ id:"hrad-6", level:"hrad", nazov:"Dve cesty okolo múru", kto:"ben",
+  uloha:"Výzva! Horná aj dolná cesta okolo múru sú rovnaké a na konci každej sú 4 smaragdy. Zostav jednu cestu aj s otočením a zopakuj ju dvakrát!",
+  mapa:[
+    "######",
+    "#>..4#",
+    "#.##.#",
+    "#4...#",
+    "######"],
+  bloky:["move","turn","collect","repeat"], najviac:10, najkratsi:9,
+  riesenie:"repeat 2 { repeat 3 { move forward }, repeat 4 { collect }, turn right, move forward, move forward, turn right }",
+  tip:"Jedna cesta: 3 kroky k smaragdom (repeat 3), zober 4 smaragdy (repeat 4), potom za nimi okolo rohu: turn right, 2 kroky, turn right. Celé to daj do oranžového repeat 2." },
+
+/* ===================== LEVEL 8 SAD: kôpky a muchotrávky ===================== */
 { id:"sad-1", level:"sad", nazov:"Kôpka jabĺk", kto:"ema",
   uloha:"Na kôpke sú štyri jablká. Collect zoberie vždy len jedno.",
   mapa:[
@@ -570,7 +654,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 2 { move forward, repeat 3 { collect }, move forward, move forward, repeat 3 { collect }, move forward, turn right, move forward, move forward, turn right }",
   tip:"Horná a dolná cesta sú rovnaké. Poskladaj jednu cestu aj s otočením a daj ju do repeat 2." },
 
-/* ===================== LEVEL 8 HORY: jump ===================== */
+/* ===================== LEVEL 9 HORY: jump ===================== */
 { id:"hory-1", level:"hory", nazov:"Hop cez potok", kto:"ema",
   uloha:"Nový blok jump! Bot skočí o dve políčka a preskočí potok.",
   mapa:[
@@ -643,7 +727,7 @@ window.BV_MIESTNOSTI = [
   riesenie:"repeat 4 { move forward, jump, repeat 2 { collect }, move forward, turn right }",
   tip:"Každá strana je rovnaká: krok, skok, zober dvakrát, krok, otoč sa." },
 
-/* ===================== LEVEL 9 OSTROV: svetové strany ===================== */
+/* ===================== LEVEL 10 OSTROV: svetové strany ===================== */
 { id:"ostrov-1", level:"ostrov", nazov:"Kompas", kto:"ema",
   uloha:"Nový blok: move north ide na sever, hore na mape. Nezáleží, kam sa Bot pozerá.",
   mapa:[

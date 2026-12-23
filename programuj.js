@@ -18,13 +18,13 @@ const T = () => TEMPO[nast.tempo] || 230;
 
 /* ---------------- jazyk hry: slovenčina alebo jednoduchá angličtina ---------------- */
 const en = () => nast.jazyk === "en";
-const VECI_EN = {diamant:["diamond", "diamonds"], jablko:["apple", "apples"], krystal:["crystal", "crystals"], minca:["coin", "coins"]};
+const VECI_EN = {diamant:["diamond", "diamonds"], jablko:["apple", "apples"], krystal:["crystal", "crystals"], minca:["coin", "coins"], smaragd:["emerald", "emeralds"]};
 const tvarVeci = (vec, n) => en() ? (VECI_EN[vec] || VECI_EN.diamant)[n === 1 ? 0 : 1] : K.tvarVeci(vec, n);
 const nazovSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].nazov : sv.nazov;
 const popisSveta = sv => en() && EN.levely[sv.id] ? EN.levely[sv.id].popis : sv.popis;
 const txM = (L, k) => en() && EN.miestnosti[L.id] && EN.miestnosti[L.id][k] || (en() && k === "tip" ? "" : L[k]);
 const NARAZ_EN = {strom:"a tree", kamen:"a stone", plot:"the fence", snehuliak:"a snowman", okraj:"the edge of the map"};
-const PREKAZKA_EN = {luka:"a bush", otocky:"a bush", vzory:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
+const PREKAZKA_EN = {luka:"a bush", otocky:"a bush", vzory:"a bush", les:"a tree", bana:"a rock", sneh:"the ice", hrad:"the castle wall", sad:"an apple tree", hory:"a rock", ostrov:"a palm tree"};
 const TX = {
   sk: {
     miestnosti: (h, n) => `${h} z ${n} miestností`, miestnost: "miestnosť", hotova: ", hotová", z: "z",
@@ -638,7 +638,9 @@ function otvorVolby(btn){
   const hod = k === "n" ? b.n : b.o;
   const lenText = nast.zobraz === "text";
   volbyPre = {cesta, k, btn};
-  volbyOkno.className = `bv-volby ${druh}` + (k === "n" ? " cisla" : "") + (druh === "kompas" ? " ruzica" : "");
+  let hlbka = 0; if (druh === "repeat"){ let p = blok.parentElement; while (p){ if (p.classList && p.classList.contains("repeat")) hlbka++; p = p.parentElement; } }
+  const rTrieda = druh === "repeat" && hlbka >= 2 ? " repeat3" : druh === "repeat" && hlbka === 1 ? " repeat2" : "";
+  volbyOkno.className = `bv-volby ${druh}${rTrieda}` + (k === "n" ? " cisla" : "") + (druh === "kompas" ? " ruzica" : "");
   volbyOkno.setAttribute("aria-label", k === "n" ? tx("kolkoOkno") : tx("smerOkno"));
   volbyOkno.innerHTML = `<div class="bv-volby-nadpis">${k === "n" ? "repeat … times" : b.t}</div><div class="bv-volby-mriezka">${moz.map(m =>
     `<button type="button" data-hod="${m}" data-smer="${m}"${String(m) === String(hod) ? ' class="zvolena" aria-pressed="true"' : ' aria-pressed="false"'}>${k === "n" || lenText ? "" : ik(m)}<span>${m}</span></button>`).join("")}</div>`;
@@ -693,8 +695,13 @@ document.addEventListener("pointerdown", e => {
 
 /* ================= BEH PROGRAMU ================= */
 function oznacBlok(cesta, chyba){
-  document.querySelectorAll("#program .bezi, #program .chyba").forEach(b => b.classList.remove("bezi", "chyba"));
+  document.querySelectorAll("#program .bezi, #program .chyba, #program .bezi-obal").forEach(b => b.classList.remove("bezi", "chyba", "bezi-obal"));
   if (!cesta) { document.querySelectorAll("#program .kolo").forEach(k => k.hidden = true); return null; }
+  /* zvýrazní aj nadradené repeat bloky, aby dieťa pri vnorení videlo, v ktorom veľkom kole je */
+  for (let d = 1; d < cesta.length; d++){
+    const o = $("program").querySelector(`.bv-blok[data-cesta="${cesta.slice(0, d).join(".")}"]`);
+    if (o) o.classList.add("bezi-obal");
+  }
   const b = $("program").querySelector(`.bv-blok[data-cesta="${cesta.join(".")}"]`);
   if (b){ b.classList.add(chyba ? "chyba" : "bezi"); }
   return b;
@@ -744,6 +751,7 @@ async function prehraj(k){
   const t = T(), b = oznacBlok(k.cesta, ["naraz", "voda", "prazdne", "jed"].includes(k.akcia));
   if (k.akcia === "kolo"){
     const kolo = b && b.querySelector(":scope > .bv-hlava .kolo");
+    if (b) b.querySelectorAll(".bv-vnutro .kolo").forEach(x => x.hidden = true);
     if (kolo){ kolo.hidden = false; kolo.textContent = `${k.kolo}/${k.z}`; }
     znackaKola(k);
     await cakaj(Math.min(160, t / 3));

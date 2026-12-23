@@ -60,6 +60,15 @@ function lad(px, py){
   return kocka(px + 2, py + 2, S - 4, S - 4, V, "#A8D8F0", `<rect x="${px + 10}" y="${py + 8 - V}" width="18" height="6" fill="#FFFFFF" opacity=".7"/><rect x="${px + 10}" y="${py + 18 - V}" width="8" height="14" fill="#FFFFFF" opacity=".5"/>`
     + `<rect x="${px + 2}" y="${py + 2 - V}" width="${S - 4}" height="12" fill="#FFFFFF"/><rect x="${px + 14}" y="${py + 14 - V}" width="12" height="6" fill="#FFFFFF"/><rect x="${px + 48}" y="${py + 14 - V}" width="10" height="8" fill="#FFFFFF"/>`);
 }
+/* hradný kamenný múr s cimburím (pre level Hrad: repeat v repeat) */
+function hradba(px, py, x, y){
+  const tehly = `<rect x="${px + 6}" y="${py + 14 - V}" width="26" height="10" fill="#ABA8B6"/><rect x="${px + 40}" y="${py + 14 - V}" width="30" height="10" fill="#898694"/>`
+    + `<rect x="${px + 20}" y="${py + 32 - V}" width="32" height="10" fill="#ABA8B6"/><rect x="${px + 6}" y="${py + 50 - V}" width="24" height="10" fill="#898694"/><rect x="${px + 42}" y="${py + 50 - V}" width="26" height="10" fill="#ABA8B6"/>`
+    + `<rect x="${px + 2}" y="${py - V - 6}" width="20" height="10" fill="#B5B2BF"/><rect x="${px + 30}" y="${py - V - 6}" width="20" height="10" fill="#B5B2BF"/><rect x="${px + 58}" y="${py - V - 6}" width="20" height="10" fill="#B5B2BF"/>`
+    + `<rect x="${px + 2}" y="${py - V - 6}" width="20" height="3" fill="#FFFFFF" opacity=".32"/><rect x="${px + 30}" y="${py - V - 6}" width="20" height="3" fill="#FFFFFF" opacity=".32"/><rect x="${px + 58}" y="${py - V - 6}" width="20" height="3" fill="#FFFFFF" opacity=".32"/>`;
+  const vlajka = y === 0 && (x === 1 || x === 4) ? `<rect x="${px + 38}" y="${py - V - 32}" width="4" height="30" fill="#6E4522"/><path d="M${px + 42} ${py - V - 32} H${px + 68} L${px + 61} ${py - V - 24} L${px + 68} ${py - V - 16} H${px + 42} Z" fill="${x === 1 ? "#D9433A" : "#2D7FF9"}"/><rect x="${px + 46}" y="${py - V - 27}" width="8" height="6" fill="#FFD23F"/>` : "";
+  return kocka(px, py, S, S, V, "#9895A3", tehly) + vlajka;
+}
 function palma(px, py, x, y){
   const c = px + S / 2, ohnutie = hash(x, y, 1) > .5 ? 1 : -1;
   return `<ellipse cx="${c + 6}" cy="${py + 66}" rx="26" ry="7" fill="#1B2430" opacity=".14"/>
@@ -117,6 +126,8 @@ const SVETY = {
     prekazka:(px, py, x, y) => skala(px, py, x, y, true) + (hash(x, y, 40) > .8 ? fakla(px, py) : ""), meno:"do skaly"},
   sneh: {nebo:["#A9CBEA", "#EEF6FD"], ozdoba:"vlocky", zem:["#F5F9FD", "#EAF2F9"], trava:"#C9DBEA", bok:"#8FB2CF", bokTm:"#7398B8", voda:"#5AA7DE",
     prekazka:lad, meno:"do ľadu"},
+  hrad: {nebo:["#7AB2EB", "#FFE1B5"], ozdoba:"hrad", zem:["#E6D5B8", "#D8C4A3"], trava:"#C2AC88", bok:"#9E8766", bokTm:"#806B4E", voda:"#3F8FD6",
+    prekazka:hradba, meno:"do múru"},
   sad:  {nebo:["#86CFF7", "#DDF3FF"], ozdoba:"oblaky", zem:["#9DD46B", "#95CC63"], trava:"#7DB84D", bok:"#94653B", bokTm:"#7A5230", voda:"#3F8FD6",
     prekazka:(px, py, x, y) => strom(px, py, x, y, true), meno:"do jablone"},
   hory: {nebo:["#8FB4DC", "#E4EDF6"], ozdoba:"hory", zem:["#A8BE86", "#A0B67E"], trava:"#8BA06C", bok:"#7A7480", bokTm:"#625C68", voda:"#3D9BD8",
@@ -132,8 +143,16 @@ function obloha(svet, w){
     <radialGradient id="ziara"><stop offset="0" stop-color="#FFC75A" stop-opacity=".5"/><stop offset="1" stop-color="#FFC75A" stop-opacity="0"/></radialGradient></defs>`;
   s += `<rect x="-200" y="${-NEBO - 200}" width="${W + 400}" height="${NEBO + 200 + V + 20}" fill="url(#nebo)"/>`;
   const oblak = (x, y, k) => `<g class="oblak" transform="translate(${x} ${y}) scale(${k.toFixed(2)})"><rect x="0" y="8" width="64" height="16" fill="#FFFFFF"/><rect x="12" y="0" width="28" height="12" fill="#FFFFFF"/><rect x="34" y="-4" width="20" height="14" fill="#FFFFFF"/><rect x="0" y="20" width="64" height="4" fill="#DDEBF5"/></g>`;
-  if (sv.ozdoba === "oblaky" || sv.ozdoba === "slnko"){
+  if (sv.ozdoba === "oblaky" || sv.ozdoba === "slnko" || sv.ozdoba === "hrad"){
     for (let i = 0; i < Math.ceil(w / 3); i++) s += oblak(30 + i * 240 + Math.floor(hash(i, w, 1) * 80), -NEBO + 12 + Math.floor(hash(w, i, 2) * 22), .8 + hash(i, i, 3) * .5);
+  }
+  if (sv.ozdoba === "hrad"){
+    for (let i = 0; i < w; i += 2){
+      const x = i * S + 18 + Math.floor(hash(i, 9, 1) * 30), v = 32 + Math.floor(hash(i, 9, 2) * 24);
+      s += `<rect x="${x}" y="${V - v}" width="44" height="${v + 12}" fill="#B9A99A" opacity=".55"/>`
+        + `<rect x="${x}" y="${V - v - 8}" width="12" height="8" fill="#B9A99A" opacity=".55"/><rect x="${x + 16}" y="${V - v - 8}" width="12" height="8" fill="#B9A99A" opacity=".55"/><rect x="${x + 32}" y="${V - v - 8}" width="12" height="8" fill="#B9A99A" opacity=".55"/>`
+        + `<rect x="${x + 18}" y="${V - v + 10}" width="8" height="12" rx="4" fill="#6F6358" opacity=".4"/>`;
+    }
   }
   if (sv.ozdoba === "slnko") s += `<g transform="translate(${W - 60} ${-NEBO + 34})"><rect x="-28" y="-6" width="56" height="12" fill="#FFE066" opacity=".55"/><rect x="-6" y="-28" width="12" height="56" fill="#FFE066" opacity=".55"/><rect x="-20" y="-20" width="40" height="40" fill="#FFE066"/><rect x="-14" y="-14" width="10" height="10" fill="#FFF6C2"/></g>`;
   if (sv.ozdoba === "hory"){
@@ -167,6 +186,9 @@ function zem(svet, px, py, x, y){
   if ((svet === "luka" || svet === "les" || svet === "sad" || svet === "vzory" || svet === "otocky") && hash(x, y, 31) > .55){
     const a = px + 10 + Math.floor(hash(x, y, 32) * 7) * 8, b = py + 14 + Math.floor(hash(x, y, 33) * 6) * 8;
     s += `<rect x="${a}" y="${b}" width="3" height="8" fill="${sv.trava}"/><rect x="${a + 4}" y="${b - 3}" width="3" height="11" fill="${sv.trava}"/><rect x="${a + 8}" y="${b + 1}" width="3" height="7" fill="${sv.trava}"/>`;
+  }
+  if (svet === "hrad"){
+    s += `<rect x="${px + 2}" y="${py + 2}" width="${S - 4}" height="${S - 4}" fill="none" stroke="#B79F79" stroke-width="2" opacity=".45"/>`;
   }
   if (svet === "ostrov" && hash(x, y, 34) > .8){ const a = px + 24 + Math.floor(hash(x, y, 35) * 4) * 8; s += `<rect x="${a}" y="${py + 30}" width="10" height="6" fill="#F7A6B0"/><rect x="${a + 2}" y="${py + 28}" width="6" height="2" fill="#F7A6B0"/>`; }
   return s;
@@ -219,7 +241,11 @@ const VECI = {
     <path d="M4 14 L0 2 L8 -12 L16 2 Z" fill="#9B5BE0" stroke="#5E2E9A" stroke-width="3" stroke-linejoin="round"/><path d="M-12 14 L-18 4 L-14 -6 L-8 4 Z" fill="#C99BF6" stroke="#5E2E9A" stroke-width="3" stroke-linejoin="round"/>
     <path d="M-4 -16 L-1 -4 L-6 -4 Z" fill="#EBD9FF"/>`},
   minca: {nazov:["minca", "mince", "mincí"], k:`<rect x="-15" y="-15" width="30" height="30" rx="8" fill="#F5B82E" stroke="#9A6A07" stroke-width="3"/><rect x="-9" y="-9" width="18" height="18" rx="4" fill="none" stroke="#C98A00" stroke-width="3"/>
-    <rect x="-3" y="-6" width="6" height="12" fill="#C98A00"/><rect x="-11" y="-12" width="6" height="4" fill="#FFE7A0"/>`}
+    <rect x="-3" y="-6" width="6" height="12" fill="#C98A00"/><rect x="-11" y="-12" width="6" height="4" fill="#FFE7A0"/>`},
+  smaragd: {nazov:["smaragd", "smaragdy", "smaragdov"], k:`<path d="M-12 -18 H12 L18 -9 V9 L12 18 H-12 L-18 9 V-9 Z" fill="#2ECC71" stroke="#187842" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-7 -11 H7 L11 -5 V5 L7 11 H-7 L-11 5 V-5 Z" fill="#5CE092" stroke="#1E8E4E" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-12 -18 L-7 -11 M12 -18 L7 -11 M18 -9 L11 -5 M18 9 L11 5 M12 18 L7 11 M-12 18 L-7 11 M-18 9 L-11 5 M-18 -9 L-11 -5" stroke="#187842" stroke-width="1.6"/>
+    <path d="M-7 -11 H4 L-2 -3 H-11 Z" fill="#B8FAD2"/>`}
 };
 function vec(druh){ return (VECI[druh] || VECI.diamant).k; }
 /* vec na mape: tieň, pri kôpke ďalšie kúsky vzadu a odznak s číslom */
