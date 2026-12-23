@@ -232,12 +232,41 @@ function vyberHlas(){
     : (hlasSk ? "Hlas: " + hlasSk.name + "." : "V tomto zariadení chýba slovenský hlas, zadanie si prečítajte spolu.");
 }
 if ("speechSynthesis" in window){ vyberHlas(); try { speechSynthesis.addEventListener("voiceschanged", vyberHlas); } catch(e){} }
+const CISLA_SK = ["nula","jeden","dva","tri","štyri","päť","šesť","sedem","osem","deväť","desať",
+  "jedenásť","dvanásť","trinásť","štrnásť","pätnásť","šestnásť","sedemnásť","osemnásť","devätnásť"];
+const DESIATKY_SK = ["","","dvadsať","tridsať","štyridsať","päťdesiat","šesťdesiat","sedemdesiat","osemdesiat","deväťdesiat"];
+const STOVKY_SK = ["","sto","dvesto","tristo","štyristo","päťsto","šesťsto","sedemsto","osemsto","deväťsto"];
+function cisloSlovomSk(n){
+  n = Number(n);
+  if (!Number.isInteger(n) || n < 0 || n > 999) return String(n);
+  if (n < 20) return CISLA_SK[n];
+  const st = Math.floor(n / 100), zv = n % 100, d = Math.floor(zv / 10), j = zv % 10;
+  return STOVKY_SK[st] + (zv < 20 ? (zv ? CISLA_SK[zv] : "") : DESIATKY_SK[d] + (j ? CISLA_SK[j] : ""));
+}
+function upravPreHlas(text){
+  let s = String(text || "").replace(/[🏁🎒]/g, "").replace(/\s*→\s*/g, ", ");
+  if (en()){
+    return s
+      .replace(/(^|\s)>(?=\s|[.,!?]|$)/g, "$1greater than")
+      .replace(/(^|\s)<(?=\s|[.,!?]|$)/g, "$1less than")
+      .replace(/(^|\s)=(?=\s|[.,!?]|$)/g, "$1equals");
+  }
+  return s
+    .replace(/\s+>\s+(?=\d)/g, " väčšie ako ")
+    .replace(/\s+<\s+(?=\d)/g, " menšie ako ")
+    .replace(/(^|\s)>(?=\s|[.,!?]|$)/g, "$1väčšie")
+    .replace(/(^|\s)<(?=\s|[.,!?]|$)/g, "$1menšie")
+    .replace(/(^|\s)=(?=\s|[.,!?]|$)/g, "$1rovná sa")
+    /* slovenský TTS číta „9.“ na konci vety ako radovú číslovku („deviatej“); základnú číslovku pred bodkou prevedieme na slovo,
+       ale skutočné radové číslovky („1. kolo“, „2. a 3. kolo“), za ktorými ide malé písmeno, necháme nedotknuté */
+    .replace(/\b(\d{1,3})\.(?=[)"»“]?(?:\s+[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]|\s*$))/g, (_, c) => cisloSlovomSk(c) + ".");
+}
 function povedz(text){
   if (nast.hlas !== "1" || !("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
     if (!hlasSk && !hlasEn) vyberHlas();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(upravPreHlas(text));
     if (en()){
       if (hlasEn){ u.voice = hlasEn; u.lang = hlasEn.lang; } else u.lang = "en-GB";
       u.rate = .9;

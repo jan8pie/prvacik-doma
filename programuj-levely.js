@@ -812,7 +812,7 @@ window.BV_MIESTNOSTI = [
 
 /* ===================== VÝPRAVA 2 · LEVEL 1 ZÁZRAČNÝ MOST: if a if-else ===================== */
 { id:"most-1", level:"most", nazov:"Ak je tu hviezda", kto:"ema", druh:"dokonci",
-  uloha:"Botova Hviezdna loď potrebuje opraviť! Hviezdy nie sú na každom políčku. Pridaj do repeat podmienku if hviezda tu a dnu collect.",
+  uloha:"Botova Hviezdna loď potrebuje opraviť! Hviezdy nie sú všade. Nový blok if znamená ak: ak je tu hviezda, Bot ju zoberie. Pridaj ho do opakovania a dnu vlož collect.",
   mapa:[
     "########",
     "#F....F#",
@@ -822,7 +822,7 @@ window.BV_MIESTNOSTI = [
   start:"repeat 5 { move forward }",
   bloky:["move","turn","collect","repeat","if"], najviac:5, najkratsi:4,
   riesenie:"repeat 5 { move forward, if gem { collect } }",
-  tip:"Vlož modrofialový blok if pod move forward (stále dnu do repeat 5) a do if vlož collect." },
+  tip:"Vlož modrofialový blok if pod krok dopredu (stále do opakovania 5) a dovnútra daj zober. Tak Bot zoberie hviezdu len tam, kde naozaj je." },
 
 { id:"most-2", level:"most", nazov:"Pozor na vodu!", kto:"ben",
   uloha:"Na moste sú diery s vodou, ale nie všade. Urob krok a ak je pred Botom voda, preskoč ju! Na konci zober hviezdu.",
@@ -834,10 +834,10 @@ window.BV_MIESTNOSTI = [
     "###########"],
   bloky:["move","jump","collect","repeat","if"], najviac:6, najkratsi:5,
   riesenie:"repeat 4 { move forward, if water { jump } }, collect",
-  tip:"Do repeat 4 daj move forward a pod neho if voda vpredu s jump. Až za repeat daj raz collect." },
+  tip:"Do opakovania 4 vlož krok dopredu a pod neho podmienku: ak je vpredu voda, skoč. Až za opakovanie pridaj raz zober." },
 
-{ id:"most-3", level:"most", nazov:"Kam dôjde Bot s if?", kto:"ema", druh:"kam",
-  uloha:"Prečítaj program s podmienkou if. Kedy Bot skočí a kedy len prejde? Ťukni na políčko, kde skončí.",
+{ id:"most-3", level:"most", nazov:"Kam dôjde Bot?", kto:"ema", druh:"kam",
+  uloha:"Pozri sa na program s podmienkou. Kedy Bot preskočí vodu a kedy ide ďalej? Ťukni na políčko, kde skončí.",
   mapa:[
     "########",
     "#..W...#",
@@ -850,7 +850,7 @@ window.BV_MIESTNOSTI = [
   tip:"1. kolo: krok a hneď skok cez vodu. 2. a 3. kolo: voda už nie je, tak len dva kroky. Nakoniec sa Bot otočí dole a urobí jeden krok." },
 
 { id:"most-4", level:"most", nazov:"Buď skok, alebo krok", kto:"ben", druh:"dokonci",
-  uloha:"Nový blok if – else! Ak je vpredu voda, Bot skočí. Inak (else) má urobiť krok. Doplň, čo chýba v else!",
+  uloha:"Nový blok má aj druhú časť else, teda inak! Ak je vpredu voda, Bot skočí. Inak má urobiť krok. Doplň chýbajúci krok do spodnej časti inak!",
   mapa:[
     "##########",
     "#..W..W..#",
@@ -860,7 +860,7 @@ window.BV_MIESTNOSTI = [
   start:"repeat 5 { if water { jump } else { } }, collect",
   bloky:["move","jump","collect","repeat","ifelse"], najviac:6, najkratsi:5,
   riesenie:"repeat 5 { if water { jump } else { move forward } }, collect",
-  tip:"Vlož move forward do spodnej časti else. Potom Bot buď preskočí vodu, alebo urobí krok dopredu." },
+  tip:"Vlož krok dopredu do spodnej časti bloku (else). Potom Bot buď preskočí vodu, alebo urobí krok dopredu." },
 
 { id:"most-5", level:"most", nazov:"Oprav podmienku", kto:"ema", druh:"oprav",
   uloha:"Most zahýba doprava, ale Bot sa pri stene otočí na zlú stranu a narazí. Oprav jeden blok!",
@@ -873,10 +873,10 @@ window.BV_MIESTNOSTI = [
   start:"repeat 10 { if wall { turn left }, move forward, if gem { collect } }",
   bloky:["move","turn","collect","repeat","if"], najviac:7, najkratsi:6,
   riesenie:"repeat 10 { if wall { turn right }, move forward, if gem { collect } }",
-  tip:"V bloku turn zmeň left na right. Pri každej stene sa Bot otočí doprava a prejde celý most." },
+  tip:"V bloku otočenia zmeň left na right. Pri každej stene sa Bot otočí doprava a prejde celý most." },
 
 { id:"most-6", level:"most", nazov:"Zázračný most", kto:"ben",
-  uloha:"Výzva! Prvý diel lode je za mostom s vodou aj zákrutami. Použi if stena vpredu, if voda – else a if hviezda tu!",
+  uloha:"Výzva! Prvý diel lode je za mostom s vodou aj zákrutami. Do opakovania poskladaj tri podmienky: ak je vpredu stena, otoč sa; ak je voda, skoč, inak urob krok; a ak je tu hviezda, zober ju!",
   mapa:[
     "########",
     "#>.WD..#",
@@ -885,11 +885,11 @@ window.BV_MIESTNOSTI = [
     "########"],
   bloky:["move","turn","jump","collect","repeat","if","ifelse"], najviac:9, najkratsi:8,
   riesenie:"repeat 10 { if wall { turn right }, if water { jump } else { move forward }, if gem { collect } }",
-  tip:"Všetko do repeat 10: najprv if stena vpredu → turn right, potom if voda vpredu → jump else move forward, a nakoniec if hviezda tu → collect." },
+  tip:"Všetko daj do opakovania 10. Najprv: ak je vpredu stena, otoč sa doprava. Potom: ak je vpredu voda, skoč, inak krok dopredu. A nakoniec: ak je tu hviezda, zober." },
 
 /* ===================== VÝPRAVA 2 · LEVEL 2 HMLISTÁ CHODBA: repeat until ===================== */
 { id:"hmla-1", level:"hmla", nazov:"Až k vlajke", kto:"ema",
-  uloha:"V hmle nevidno, koľko políčok má chodba. Nový blok repeat until cieľ opakuje kroky, kým Bot nedôjde k vlajke!",
+  uloha:"V hmle nevidno, koľko políčok má chodba. Nový blok repeat until znamená opakuj, kým neprídeš k cieľu. Použi ho, nech Bot dôjde až k vlajke!",
   mapa:[
     "##########",
     "#........#",
@@ -898,7 +898,7 @@ window.BV_MIESTNOSTI = [
     "##########"],
   bloky:["move","until"], najviac:3, najkratsi:2,
   riesenie:"until goal { move forward }",
-  tip:"Stačia dva bloky: daj repeat until cieľ a doň move forward. Bot sa pri vlajke zastaví sám!" },
+  tip:"Stačia dva bloky: vyber oranžový blok opakovania kým prídeš do cieľa a dnu vlož krok dopredu. Bot sa pri vlajke zastaví sám!" },
 
 { id:"hmla-2", level:"hmla", nazov:"Zbieraj po ceste", kto:"ben",
   uloha:"Choď až k vlajke a zober všetky hviezdy, na ktoré po ceste narazíš.",
@@ -910,10 +910,10 @@ window.BV_MIESTNOSTI = [
     "##########"],
   bloky:["move","collect","until","if"], najviac:5, najkratsi:4,
   riesenie:"until goal { move forward, if gem { collect } }",
-  tip:"Do repeat until cieľ daj move forward a pod neho if hviezda tu → collect." },
+  tip:"Do opakovania až k vlajke vlož krok dopredu a pod neho podmienku: ak je tu hviezda, zober ju." },
 
 { id:"hmla-3", level:"hmla", nazov:"Cez potoky k majáku", kto:"ema", druh:"dokonci",
-  uloha:"Cesta k majáku má potoky na rôznych miestach. Dokonči blok if – else vnútri repeat until cieľ!",
+  uloha:"Cesta k majáku má potoky na rôznych miestach. Ak je vpredu voda, Bot skočí. Doplň, čo má urobiť inak, aby došiel až k vlajke!",
   mapa:[
     "###########",
     "#..W..W.W.#",
@@ -923,10 +923,10 @@ window.BV_MIESTNOSTI = [
   start:"until goal { if water { jump } else { } }",
   bloky:["move","jump","until","ifelse"], najviac:5, najkratsi:4,
   riesenie:"until goal { if water { jump } else { move forward } }",
-  tip:"Vlož move forward do else. Keď je vpredu voda, Bot skočí; inak ide dopredu, až kým nie je pri vlajke." },
+  tip:"Vlož krok dopredu do spodnej časti inak (else). Keď je vpredu voda, Bot skočí; inak ide dopredu, až kým nie je pri vlajke." },
 
 { id:"hmla-4", level:"hmla", nazov:"Až po múr", kto:"ben", druh:"kam",
-  uloha:"Repeat until vie ísť aj po múr! Prečítaj program a ťukni na políčko, kde Bot zastane.",
+  uloha:"Opakovanie vie ísť nielen k vlajke, ale aj po múr! Pozri sa na program a ťukni na políčko, kde Bot zastane.",
   mapa:[
     "########",
     "#>.....#",
@@ -950,10 +950,10 @@ window.BV_MIESTNOSTI = [
   start:"until goal { if wall { turn left }, move forward, if gem { collect } }",
   bloky:["move","turn","collect","until","if"], najviac:7, najkratsi:6,
   riesenie:"until goal { if wall { turn right }, move forward, if gem { collect } }",
-  tip:"Pri múre sa má Bot otočiť doprava (turn right), nie doľava." },
+  tip:"Pri múre sa má Bot otočiť doprava, nie doľava. Zmeň smer otočenia na right." },
 
 { id:"hmla-6", level:"hmla", nazov:"Bludisko k priezoru", kto:"ben",
-  uloha:"Výzva! Zober hviezdy a nájdi navigačný priezor pri vlajke. S repeat until cieľ vôbec nemusíš počítať kroky!",
+  uloha:"Výzva! Pozbieraj hviezdy a nájdi navigačný priezor pri vlajke. S opakovaním až do cieľa vôbec nemusíš počítať kroky!",
   mapa:[
     "########",
     "#>.WD..#",
@@ -962,11 +962,11 @@ window.BV_MIESTNOSTI = [
     "########"],
   bloky:["move","turn","jump","collect","until","if","ifelse"], najviac:9, najkratsi:8,
   riesenie:"until goal { if wall { turn right }, if water { jump } else { move forward }, if gem { collect } }",
-  tip:"Do repeat until cieľ daj: if stena vpredu → turn right, potom if voda vpredu → jump else move forward, a nakoniec if hviezda tu → collect." },
+  tip:"Všetko daj do opakovania až k vlajke. Najprv: ak je vpredu stena, otoč sa doprava. Potom: ak je vpredu voda, skoč, inak krok. Nakoniec: ak je tu hviezda, zober ju." },
 
 /* ===================== VÝPRAVA 2 · LEVEL 3 JASKYŇA VÁH: matematika Do 10 / Do 100 ===================== */
 { id:"vahy-1", level:"vahy", nazov:"Len veľké kôpky", kto:"ema",
-  uloha:"Brána sa otvorí pri váhe {brana}. Zbieraj len veľké kôpky pomocou if kôpka > a collect all (zoberie celú kôpku naraz)!",
+  uloha:"Brána sa otvorí pri čísle {brana}. Zbieraj len veľké kôpky: použi blok if – ak je kôpka väčšia ako nastavíš, blok collect all zoberie celú kôpku naraz!",
   mapa:[
     "##########",
     "#........#",
@@ -976,10 +976,10 @@ window.BV_MIESTNOSTI = [
   bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
   mat10:{hodnoty:{a:2, b:5, c:4}, brana:9, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile > 3 { collect all } }"},
   mat100:{hodnoty:{a:15, b:45, c:35}, brana:80, prahy:[10,15,20,25,30,40,50,60], riesenie:"until goal { move forward, if pile > 20 { collect all } }"},
-  tip:"Spočítaj, ktoré dve kôpky dajú spolu {brana}. Nastav číslo v if kôpka > tak, aby Bot zobral len tie dve väčšie!" },
+  tip:"Spočítaj, ktoré dve kôpky dajú spolu {brana}. V podmienke nastav číslo tak, aby Bot zobral len tie dve väčšie!" },
 
 { id:"vahy-2", level:"vahy", nazov:"Len malé kôpky", kto:"ben",
-  uloha:"Prvá kôpka je príliš veľká – batoh by bol priťažký! Brána chce presne {brana}. Zober len menšie kôpky pomocou znamienka <.",
+  uloha:"Prvá kôpka je príliš veľká, batoh by bol priťažký! Brána chce presne {brana}. V podmienke vyber menšie ako a zober len malé kôpky!",
   mapa:[
     "##########",
     "#........#",
@@ -989,10 +989,10 @@ window.BV_MIESTNOSTI = [
   bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
   mat10:{hodnoty:{a:9, b:3, c:4}, brana:7, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile < 5 { collect all } }"},
   mat100:{hodnoty:{a:65, b:24, c:16}, brana:40, prahy:[10,20,25,30,40,50,60,70], riesenie:"until goal { move forward, if pile < 30 { collect all } }"},
-  tip:"V bloku if ťukni na > a vyber <. Potom nastav číslo tak, aby Bot preskočil veľkú kôpku a zobral len menšie dve." },
+  tip:"V modrofialovom bloku ťukni na > a vyber <. Potom nastav číslo tak, aby Bot preskočil veľkú kôpku a zobral len menšie dve." },
 
 { id:"vahy-3", level:"vahy", nazov:"Rovnaké kôpky", kto:"ema",
-  uloha:"Tri rovnaké kôpky dajú spolu presne {brana}! Použi znamienko =, aby Bot zobral len tieto rovnaké kôpky.",
+  uloha:"Tri rovnaké kôpky dajú spolu presne {brana}! Nastav v podmienke rovná sa, aby Bot zobral len rovnaké kôpky.",
   mapa:[
     "###########",
     "#.........#",
@@ -1002,7 +1002,7 @@ window.BV_MIESTNOSTI = [
   bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
   mat10:{hodnoty:{a:2, b:5, c:2, d:7, e:2}, brana:6, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile = 2 { collect all } }"},
   mat100:{hodnoty:{a:25, b:40, c:25, d:60, e:25}, brana:75, prahy:[10,15,20,25,30,40,50,60], riesenie:"until goal { move forward, if pile = 25 { collect all } }"},
-  tip:"Ktoré číslo sa na mape opakuje trikrát? V bloku if vyber = a to číslo. Trikrát rovnaká kôpka je presne {brana}!" },
+  tip:"Ktoré číslo sa na mape opakuje trikrát? V podmienke vyber znamienko = a to číslo. Tri rovnaké kôpky dajú spolu {brana}!" },
 
 { id:"vahy-4", level:"vahy", nazov:"Koľko ešte chýba?", kto:"ben",
   uloha:"V batohu už máš {batoh}, brána chce presne {brana}. Vyrátaj rozdiel a pošli Bota len do správneho výklenku!",
@@ -1014,10 +1014,10 @@ window.BV_MIESTNOSTI = [
   bloky:["move","turn","collectAll","repeat"], najviac:11, najkratsi:9,
   mat10:{hodnoty:{a:5, b:6}, startBatoh:4, brana:10, riesenie:"repeat 3 { move forward }, turn left, move forward, collect all, move backward, turn right, move forward, move forward"},
   mat100:{hodnoty:{a:42, b:48}, startBatoh:37, brana:85, riesenie:"repeat 3 { move forward }, turn left, move forward, collect all, move backward, turn right, move forward, move forward"},
-  tip:"Koľko je {brana} mínus {batoh}? Presne {rozdiel}! Choď k druhému výklenku, zober kôpku, cúvni von a prejdi cez otvorenú bránu k vlajke." },
+  tip:"Koľko je {brana} mínus {batoh}? Presne {rozdiel}! Choď k druhému výklenku, zober celú kôpku, cúvni von a prejdi cez otvorenú bránu k vlajke." },
 
 { id:"vahy-5", level:"vahy", nazov:"Oprav váhu!", kto:"ema", druh:"oprav",
-  uloha:"Program zbiera nesprávne kôpky a brána {brana} ostane zamknutá. Oprav jedno znamienko v bloku if!",
+  uloha:"Program zbiera nesprávne kôpky a brána s číslom {brana} ostane zamknutá. Oprav v podmienke jedno znamienko!",
   mapa:[
     "##########",
     "#........#",
@@ -1027,10 +1027,10 @@ window.BV_MIESTNOSTI = [
   bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
   mat10:{hodnoty:{a:3, b:6, c:4}, brana:7, prahy:[1,2,3,4,5,6,7,8,9], start:"until goal { move forward, if pile > 5 { collect all } }", riesenie:"until goal { move forward, if pile < 5 { collect all } }"},
   mat100:{hodnoty:{a:25, b:70, c:35}, brana:60, prahy:[10,20,30,40,50,60,70,80], start:"until goal { move forward, if pile > 50 { collect all } }", riesenie:"until goal { move forward, if pile < 50 { collect all } }"},
-  tip:"Pusti program a pozri, čo povie brána. V bloku if zmeň znamienko > na <." },
+  tip:"Pusti program a pozri, čo povie brána. V podmienke zmeň znamienko > na <." },
 
 { id:"vahy-6", level:"vahy", nazov:"Presný náklad do lode", kto:"ben",
-  uloha:"Výzva! V batohu už máš {batoh} a kryštálová nádrž lode chce presne {brana}. Zisti, koľko chýba, a nastav podmienku if tak, aby Bot zobral správne dve kôpky!",
+  uloha:"Výzva! V batohu už máš {batoh} a nádrž lode potrebuje presne {brana}. Zisti, koľko chýba, a nastav podmienku tak, aby Bot zobral správne dve kôpky!",
   mapa:[
     "############",
     "#..........#",
@@ -1040,5 +1040,5 @@ window.BV_MIESTNOSTI = [
   bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
   mat10:{hodnoty:{a:5, b:2, c:3, d:1}, startBatoh:2, brana:10, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile > 2 { collect all } }"},
   mat100:{hodnoty:{a:40, b:18, c:35, d:22}, startBatoh:25, brana:100, prahy:[10,15,20,25,30,35,40,50], riesenie:"until goal { move forward, if pile > 30 { collect all } }"},
-  tip:"Do {brana} ti chýba ešte {rozdiel}. Ktoré dve kôpky spolu dajú {rozdiel}? Nastav if kôpka > tak, aby Bot zobral len tie dve!" }
+  tip:"Do čísla {brana} ti chýba ešte {rozdiel}. Ktoré dve kôpky dajú spolu {rozdiel}? Nastav v podmienke väčšie ako tak, aby Bot zobral len tie dve!" }
 ];
