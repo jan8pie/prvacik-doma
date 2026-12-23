@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikony/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikony/ikona-180.png">
-<link rel="stylesheet" href="programuj.css?v=7">
+<link rel="stylesheet" href="programuj.css?v=8">
 </head>
 <body>
 <div class="bv-wrap">
@@ -25,6 +25,7 @@
       <p><b>Spusti</b> prejde celý program, <b>Krok</b> vykoná jeden blok (dobré na hľadanie chyby), <b>Na štart</b> vráti Bota späť. Blok, ktorý Bot práve robí, svieti. Nič sa nehodnotí, čas sa nemeria, chyba nič nestojí.</p>
       <p>Okrem skladania sú tu úlohy <b>Oprav program</b>, <b>Dokonči program</b> a <b>Kam pôjde Bot?</b> (dieťa číta program a ťukne na políčko, kde Bot skončí). Každý level (Lúka, Vľavo vpravo, Les, Vzory, Baňa, Sneh, Hrad, Sad, Hory, Ostrov) má 6 miestností. Všetky sú otvorené, odporúčaná ďalšia miestnosť bliká a hotové majú fajku. Postup sa ukladá len v tomto prehliadači.</p>
       <p>Level <b>Hrad</b> učí <b>pred/za <i>repeat</i> a vnorené <i>repeat</i></b> (príprava na Sad): čo sa stane len raz, patrí pred alebo za <i>repeat</i>, nie dovnútra. Keď dieťa vloží jeden <i>repeat</i> do druhého, vnútorný blok sa zafarbí na tyrkysovo (vonkajší ostane oranžový), pri behu svietia obe vrstvy a čísla kôl ukazujú presne, v ktorom veľkom aj malom kole Bot je. Tlačidlom <b>Krok</b> si dieťa môže v pokoji pozrieť, ako sa malé opakovanie vždy celé odkrúti vnútri jedného veľkého kola.</p>
+      <p><b>2. výprava · Hviezdna loď</b> (prepínač nad výberom levelov) je príbehové pokračovanie opäť od Levelu 1: Bot hľadá diely svojej pokazenej lode a učí sa nové programovacie koncepty – podmienky <i>if / else</i>, cyklus <i>repeat until 🏁</i> a v <b>Jaskyni váh</b> matematické podmienky (<i>&lt;, &gt;, =</i>), sčítanie do presnej váhy brány a dopočítanie rozdielu. Prepínač <b>Matematika</b> nižšie (aj priamo v lište miestnosti) prepína čísla medzi <b>Do 10</b> (úroveň 1. ročníka) a <b>Do 100</b> (pre šikovných počtárov).</p>
       <p>Level <b>Vzory</b> učí, ako funguje <i>repeat</i>: jedno kolo opakovania musí skončiť tak, ako začalo (Bot otočený rovnako, len o kus ďalej), inak sa ďalšie kolo pokazí. Na mape ostane priesvitný Bot na štarte a pri každom kole sa ukáže, kde a ako otočený Bot kolo začal (zelená = rovnako ako v 1. kole, oranžová = inak). Čísla kôl sa ukazujú pri <i>repeat</i> aj v ostatných leveloch.</p>
       <p>Level <b>Vľavo, vpravo</b> cvičí <i>turn left / right</i> z pohľadu Bota. Deti v tomto veku často ešte pohotovo neurčia vľavo a vpravo ani samy za seba, a keď sa postavička pozerá k nim, je to naopak. Preto má Bot farebné ruky (<i>left</i> modrá, <i>right</i> oranžová), pri Botovi sú značky <i>left</i> a <i>right</i> a pred každou otočkou Bot zdvihne ruku, ku ktorej sa otočí. Postup: Bot sa pozerá hore ako dieťa, potom nabok, potom k dieťaťu (naopak), potom všetko zmiešané a značky sa ukážu až po chybe, nakoniec cesty. V cvičeniach dieťa len ťukne na políčko, kam sa Bot pozrie.</p>
       <p>Doma pomôže: dať dieťaťu na pravú ruku oranžovú gumičku alebo nálepku (ako Bot), postaviť sa a otáčať sa spolu s Botom, a keď sa Bot pozerá k dieťaťu, otočiť sa chrbtom k tabletu. Tlačidlo <b>left right</b> pod mapou ukáže alebo skryje značky. Farebné ruky sa dajú zapnúť aj vo všetkých leveloch (nastavenie Ruky Bota nižšie).</p>
@@ -47,6 +48,9 @@
         <div class="bv-seg" role="group" aria-label="Farebné ruky Bota"><span>Ruky Bota</span>
           <button type="button" data-nast="ruky" data-hod="level">Len vo Vľavo, vpravo</button>
           <button type="button" data-nast="ruky" data-hod="vzdy">Vo všetkých leveloch</button></div>
+        <div class="bv-seg" role="group" aria-label="Rozsah matematiky v 2. výprave"><span>Matematika</span>
+          <button type="button" data-nast="mat" data-hod="10">Do 10</button>
+          <button type="button" data-nast="mat" data-hod="100">Do 100</button></div>
         <button type="button" class="bv-tl-mal" id="btnZmazPostup">Zmazať postup</button>
       </div>
       <p class="bv-hlas-info" id="hlasInfo"></p>
@@ -61,6 +65,7 @@
     <div class="bv-lista">
       <button type="button" class="bv-tl-mal" id="btnLevely" data-t="levelyTl">← Levely</button>
       <span class="bv-lv-nazov" id="lvNazov"></span>
+      <div class="bv-mat-prep" id="matPrep" hidden role="group" aria-label="Rozsah čísel"><button type="button" data-nast="mat" data-hod="10">Do 10</button><button type="button" data-nast="mat" data-hod="100">Do 100</button></div>
       <span class="bv-pocitadlo" id="pocitadlo"></span>
     </div>
     <div class="bv-uloha">
@@ -94,10 +99,10 @@
   </section>
 </div>
 <script src="tukaj-kresby.js?v=1"></script>
-<script src="programuj-jadro.js?v=2"></script>
-<script src="programuj-levely.js?v=5"></script>
-<script src="programuj-levely-en.js?v=4"></script>
-<script src="programuj-kresby.js?v=5"></script>
-<script src="programuj.js?v=9"></script>
+<script src="programuj-jadro.js?v=3"></script>
+<script src="programuj-levely.js?v=6"></script>
+<script src="programuj-levely-en.js?v=5"></script>
+<script src="programuj-kresby.js?v=6"></script>
+<script src="programuj.js?v=10"></script>
 </body>
 </html>
