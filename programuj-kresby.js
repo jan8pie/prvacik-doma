@@ -69,6 +69,40 @@ function hradba(px, py, x, y){
   const vlajka = y === 0 && (x === 1 || x === 4) ? `<rect x="${px + 38}" y="${py - V - 32}" width="4" height="30" fill="#6E4522"/><path d="M${px + 42} ${py - V - 32} H${px + 68} L${px + 61} ${py - V - 24} L${px + 68} ${py - V - 16} H${px + 42} Z" fill="${x === 1 ? "#D9433A" : "#2D7FF9"}"/><rect x="${px + 46}" y="${py - V - 27}" width="8" height="6" fill="#FFD23F"/>` : "";
   return kocka(px, py, S, S, V, "#9895A3", tehly) + vlajka;
 }
+/* 2. výprava – prekážky: machový pilier mosta, hmlistý stĺp s lampášom, jaskynná skala s kryštálmi */
+function pilier(px, py, x, y){
+  return kocka(px + 2, py + 2, S - 4, S - 4, V, "#6E8E72", pixely(px + 6, py + 6 - V, S - 12, S - 12, ["#81A685", "#56755A", "#93B896"], 6, x, y, 5)
+    + `<rect x="${px + 6}" y="${py + 6 - V}" width="${S - 12}" height="8" fill="#4BA356" opacity=".65"/>`);
+}
+function lucerna(px, py, x, y){
+  const ma = hash(x, y, 51) > .72;
+  return kocka(px, py, S, S, V, "#5B6482", pixely(px, py - V, S, S, ["#6C7696", "#4B536E"], 5, x, y, 6)
+    + (ma ? `<rect x="${px + 28}" y="${py + 22 - V}" width="24" height="24" rx="4" fill="#FFE074"/><rect x="${px + 33}" y="${py + 27 - V}" width="14" height="14" rx="2" fill="#FFF8D2"/>` : ""));
+}
+function jaskyna(px, py, x, y){
+  return kocka(px, py, S, S, V, "#51456E", pixely(px, py - V, S, S, ["#625484", "#413659"], 6, x, y, 7)
+    + (hash(x, y, 53) > .55 ? `<rect x="${px + 18 + Math.floor(hash(x, y, 54) * 4) * 8}" y="${py + 18 - V + Math.floor(hash(x, y, 55) * 4) * 8}" width="12" height="12" rx="2" fill="${hash(x, y, 56) > .5 ? "#FFD23F" : "#6EE7B7"}"/>` : ""));
+}
+/* cieľová vlajka (C) a matematická brána (G) */
+function cielVlajka(px, py){
+  const c = px + S / 2;
+  return `<rect x="${px + 10}" y="${py + 10}" width="${S - 20}" height="${S - 20}" rx="12" fill="#FFD23F" fill-opacity=".28" stroke="#E0A51A" stroke-width="3" stroke-dasharray="8 6"/>
+    <ellipse cx="${c}" cy="${py + 60}" rx="16" ry="5" fill="#1B2430" opacity=".2"/>
+    <rect x="${c - 10}" y="${py - 4}" width="6" height="64" rx="2" fill="${INK}"/>
+    <path d="M${c - 4} ${py - 4} H${c + 30} L${c + 21} ${py + 10} L${c + 30} ${py + 24} H${c - 4} Z" fill="#E0463F" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="${c + 2}" y="${py + 1}" width="8" height="8" fill="#FFFFFF"/><rect x="${c + 10}" y="${py + 9}" width="8" height="8" fill="#FFFFFF"/><rect x="${c + 2}" y="${py + 17}" width="8" height="6" fill="#FFFFFF"/>`;
+}
+function brana(px, py, ciel, otvorena){
+  const c = px + S / 2;
+  if (otvorena){
+    return `<rect x="${px + 6}" y="${py + 6}" width="${S - 12}" height="${S - 12}" rx="10" fill="#2ECC71" fill-opacity=".26" stroke="#1E8E4E" stroke-width="3.5"/>
+      <path d="M${c - 14} ${py + 42} L${c - 4} ${py + 52} L${c + 16} ${py + 28}" fill="none" stroke="#187842" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return kocka(px + 2, py + 4, S - 4, S - 8, V + 4, "#6D6A7D",
+    `<rect x="${px + 10}" y="${py + 10 - V}" width="8" height="${S - 24}" fill="#4A4757"/><rect x="${px + S - 18}" y="${py + 10 - V}" width="8" height="${S - 24}" fill="#4A4757"/>
+     <rect x="${px + 12}" y="${py + 14 - V}" width="${S - 24}" height="34" rx="8" fill="#FFD23F" stroke="${INK}" stroke-width="3"/>
+     <text x="${c}" y="${py + 39 - V}" text-anchor="middle" fill="${INK}" font-family="Lexend,sans-serif" font-size="${ciel >= 100 ? 20 : 24}" font-weight="800">${ciel}</text>`);
+}
 function palma(px, py, x, y){
   const c = px + S / 2, ohnutie = hash(x, y, 1) > .5 ? 1 : -1;
   return `<ellipse cx="${c + 6}" cy="${py + 66}" rx="26" ry="7" fill="#1B2430" opacity=".14"/>
@@ -133,7 +167,13 @@ const SVETY = {
   hory: {nebo:["#8FB4DC", "#E4EDF6"], ozdoba:"hory", zem:["#A8BE86", "#A0B67E"], trava:"#8BA06C", bok:"#7A7480", bokTm:"#625C68", voda:"#3D9BD8",
     prekazka:horskaSkala, meno:"do skaly"},
   ostrov: {nebo:["#5CC3EE", "#D3F2FF"], ozdoba:"slnko", zem:["#F2DC9B", "#ECD38D"], trava:"#E0C27A", bok:"#D4B26A", bokTm:"#B8954F", voda:"#27B1C9",
-    prekazka:palma, meno:"do palmy"}
+    prekazka:palma, meno:"do palmy"},
+  most: {nebo:["#74C7EC", "#DDF5FF"], ozdoba:"oblaky", zem:["#D9C39A", "#CEB78C"], trava:"#B49D72", bok:"#8F7852", bokTm:"#735E3D", voda:"#358FD6",
+    prekazka:pilier, meno:"do piliera"},
+  hmla: {nebo:["#5C6A99", "#C2CDE8"], ozdoba:"oblaky", zem:["#BCC9DE", "#AEBBD2"], trava:"#8E9DB8", bok:"#6E7C99", bokTm:"#56637D", voda:"#3D7EC2",
+    prekazka:lucerna, meno:"do múru"},
+  vahy: {nebo:["#231F3A", "#483E70"], ozdoba:"hviezdy", zem:["#E3CEAA", "#D5BE97"], trava:"#B89F78", bok:"#8E7652", bokTm:"#725D3F", voda:"#397FB8",
+    prekazka:jaskyna, meno:"do skaly"}
 };
 
 /* ---------------- obloha nad mapou ---------------- */
@@ -164,6 +204,9 @@ function obloha(svet, w){
   if (sv.ozdoba === "tma"){
     for (let i = 0; i < w * 3; i++) s += `<rect x="${Math.floor(hash(i, 7, 1) * W)}" y="${-NEBO + Math.floor(hash(7, i, 2) * (NEBO + V))}" width="6" height="6" fill="#3E3A4A"/>`;
   }
+  if (sv.ozdoba === "hviezdy"){
+    for (let i = 0; i < w * 4; i++) s += `<rect x="${Math.floor(hash(i, 8, 1) * W)}" y="${-NEBO + Math.floor(hash(8, i, 2) * (NEBO + V - 10))}" width="${i % 3 ? 4 : 6}" height="${i % 3 ? 4 : 6}" fill="${i % 4 === 0 ? "#FFD23F" : "#D6DDF8"}" opacity=".85"/>`;
+  }
   return s;
 }
 /* sneženie: vločky padajú cez celú mapu (CSS animácia) */
@@ -187,8 +230,8 @@ function zem(svet, px, py, x, y){
     const a = px + 10 + Math.floor(hash(x, y, 32) * 7) * 8, b = py + 14 + Math.floor(hash(x, y, 33) * 6) * 8;
     s += `<rect x="${a}" y="${b}" width="3" height="8" fill="${sv.trava}"/><rect x="${a + 4}" y="${b - 3}" width="3" height="11" fill="${sv.trava}"/><rect x="${a + 8}" y="${b + 1}" width="3" height="7" fill="${sv.trava}"/>`;
   }
-  if (svet === "hrad"){
-    s += `<rect x="${px + 2}" y="${py + 2}" width="${S - 4}" height="${S - 4}" fill="none" stroke="#B79F79" stroke-width="2" opacity=".45"/>`;
+  if (svet === "hrad" || svet === "hmla" || svet === "vahy"){
+    s += `<rect x="${px + 2}" y="${py + 2}" width="${S - 4}" height="${S - 4}" fill="none" stroke="${sv.trava}" stroke-width="2" opacity=".45"/>`;
   }
   if (svet === "ostrov" && hash(x, y, 34) > .8){ const a = px + 24 + Math.floor(hash(x, y, 35) * 4) * 8; s += `<rect x="${a}" y="${py + 30}" width="10" height="6" fill="#F7A6B0"/><rect x="${a + 2}" y="${py + 28}" width="6" height="2" fill="#F7A6B0"/>`; }
   return s;
@@ -245,16 +288,21 @@ const VECI = {
   smaragd: {nazov:["smaragd", "smaragdy", "smaragdov"], k:`<path d="M-12 -18 H12 L18 -9 V9 L12 18 H-12 L-18 9 V-9 Z" fill="#2ECC71" stroke="#187842" stroke-width="3" stroke-linejoin="round"/>
     <path d="M-7 -11 H7 L11 -5 V5 L7 11 H-7 L-11 5 V-5 Z" fill="#5CE092" stroke="#1E8E4E" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-12 -18 L-7 -11 M12 -18 L7 -11 M18 -9 L11 -5 M18 9 L11 5 M12 18 L7 11 M-12 18 L-7 11 M-18 9 L-11 5 M-18 -9 L-11 -5" stroke="#187842" stroke-width="1.6"/>
-    <path d="M-7 -11 H4 L-2 -3 H-11 Z" fill="#B8FAD2"/>`}
+    <path d="M-7 -11 H4 L-2 -3 H-11 Z" fill="#B8FAD2"/>`},
+  hviezda: {nazov:["hviezda", "hviezdy", "hviezd"], k:`<path d="M0 -20 L5.8 -6.5 L20 -5.2 L9.2 4.2 L12.5 18.5 L0 11 L-12.5 18.5 L-9.2 4.2 L-20 -5.2 L-5.8 -6.5 Z" fill="#FFD23F" stroke="#B57A08" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M0 -13 L3.5 -4.5 L12 -3.6 L5.5 2 L7.5 10.5 L0 6 L-7.5 10.5 L-5.5 2 L-12 -3.6 L-3.5 -4.5 Z" fill="#FFF0A8"/>`}
 };
 function vec(druh){ return (VECI[druh] || VECI.diamant).k; }
-/* vec na mape: tieň, pri kôpke ďalšie kúsky vzadu a odznak s číslom */
+/* vec na mape: tieň, pri kôpke ďalšie kúsky vzadu a odznak s číslom (pre 2-ciferné čísla širšia pilulka) */
 function vecNaMape(druh, pocet){
   const k = vec(druh);
   let s = `<ellipse class="tien-d" cx="0" cy="19" rx="18" ry="5" fill="#1B2430" opacity=".2"/><g class="bob">`;
   if (pocet > 1) s += `<g class="kopka"><g transform="translate(-11 -7) scale(.8)">${k}</g><g transform="translate(11 -9) scale(.8)">${k}</g></g>`;
   s += k + `</g><g class="iskra"><path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#FFFFFF"/></g>`;
-  if (pocet > 1) s += `<g class="odznak" transform="translate(22 -24)"><circle r="15" fill="${INK}" stroke="#FFFFFF" stroke-width="3"/><text y="7" text-anchor="middle" fill="#FFFFFF">${pocet}</text></g>`;
+  if (pocet > 1){
+    const s2 = pocet >= 10;
+    s += `<g class="odznak" transform="translate(${s2 ? 18 : 22} -24)">${s2 ? `<rect x="-20" y="-15" width="40" height="30" rx="15" fill="${INK}" stroke="#FFFFFF" stroke-width="3"/>` : `<circle r="15" fill="${INK}" stroke="#FFFFFF" stroke-width="3"/>`}<text y="7" text-anchor="middle" fill="#FFFFFF"${s2 ? ' font-size="18"' : ""}>${pocet}</text></g>`;
+  }
   return s;
 }
 const DIAMANT = vecNaMape("diamant", 1);
@@ -332,6 +380,22 @@ function ikonaSveta(svet, druh){
     <g transform="translate(56 70) scale(.5)">${botTelo(2, svet === "otocky")}</g></svg>`;
 }
 
-return {S, V, NEBO, INK, SVETY, VECI, mix, hash, kocka, strom, kamen, plot, snehuliak, zem, tien, voda, blato, kvet, muchotravka, obloha, vlocky,
+/* Hviezdna loď Bota v hlavičke 2. výpravy: hotové levely rozsvietia jednotlivé diely lode */
+function lod(hotove){
+  const op = (id) => hotove[id] ? 1 : .24;
+  return `<svg viewBox="0 0 180 96" aria-hidden="true">
+    <rect width="180" height="96" rx="14" fill="#1C2538"/>
+    <circle cx="20" cy="18" r="1.8" fill="#FFD23F" opacity=".85"/><circle cx="158" cy="22" r="2" fill="#7CC8F5" opacity=".85"/>
+    <circle cx="144" cy="76" r="1.6" fill="#fff" opacity=".6"/><circle cx="32" cy="78" r="1.5" fill="#fff" opacity=".55"/>
+    <g opacity="${op("rampa")}"><path d="M46 49 L20 56 L46 63 Z" fill="#F59E2B"/><path d="M46 53 L30 56 L46 59 Z" fill="#FFD23F"/></g>
+    <g opacity="${op("brany")}"><polygon points="62,42 82,18 94,42" fill="#D9433A"/><polygon points="62,70 82,92 94,70" fill="#D9433A"/></g>
+    <g opacity="${op("most")}"><rect x="48" y="40" width="72" height="32" rx="10" fill="#73C2E6" stroke="#2E2B36" stroke-width="2.5"/><path d="M116 40 L146 56 L116 72 Z" fill="#4FA8D1" stroke="#2E2B36" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <g opacity="${op("hmla")}"><circle cx="98" cy="56" r="10.5" fill="#1F3550" stroke="#FFD23F" stroke-width="2.5"/><rect x="93" y="53" width="4" height="5" fill="#7CF29B"/><rect x="99" y="53" width="4" height="5" fill="#7CF29B"/></g>
+    <g opacity="${op("vahy")}"><rect x="58" y="47" width="20" height="18" rx="4" fill="#2ECC71" stroke="#187842" stroke-width="2"/><text x="68" y="60" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif" font-size="11" font-weight="800">★</text></g>
+    <g opacity="${op("triky")}"><rect x="76" y="32" width="16" height="8" rx="3" fill="#B57CF2" stroke="#2E2B36" stroke-width="1.5"/><circle cx="84" cy="28" r="3.5" fill="#FFD23F"/></g>
+  </svg>`;
+}
+
+return {S, V, NEBO, INK, SVETY, VECI, mix, hash, kocka, strom, kamen, plot, snehuliak, cielVlajka, brana, lod, zem, tien, voda, blato, kvet, muchotravka, obloha, vlocky,
   vec, vecNaMape, tvarVeci, DIAMANT, botTelo, sipka, RUKY, stranyLR, ruzica, okrajZeme, ikonaSveta};
 })();

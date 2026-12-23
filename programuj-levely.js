@@ -39,7 +39,10 @@ window.BV_LEVELY = [
   {id:"hrad", nazov:"Hrad", popis:"repeat v repeat", vec:"smaragd"},
   {id:"sad",  nazov:"Sad",  popis:"kôpky jabĺk a muchotrávky", vec:"jablko"},
   {id:"hory", nazov:"Hory", popis:"nový príkaz jump", vec:"krystal"},
-  {id:"ostrov", nazov:"Ostrov", popis:"svetové strany N, S, E, W", vec:"minca"}
+  {id:"ostrov", nazov:"Ostrov", popis:"svetové strany N, S, E, W", vec:"minca"},
+  {id:"most", nazov:"Zázračný most", popis:"podmienky if a else", vec:"hviezda", vyprava:2},
+  {id:"hmla", nazov:"Hmlistá chodba", popis:"cyklus repeat until 🏁", vec:"hviezda", vyprava:2},
+  {id:"vahy", nazov:"Jaskyňa váh", popis:"matematika < > = a batoh", vec:"hviezda", vyprava:2}
 ];
 
 window.BV_MIESTNOSTI = [
@@ -801,5 +804,241 @@ window.BV_MIESTNOSTI = [
     "########"],
   bloky:["kompas","collect","repeat"], najviac:9, najkratsi:7,
   riesenie:"repeat 4 { move east, move south, collect }, move east, repeat 5 { collect }",
-  tip:"Jeden schod: na východ, na juh, zober. Na konci je kôpka piatich mincí." }
+  tip:"Jeden schod: na východ, na juh, zober. Na konci je kôpka piatich mincí." },
+
+/* ============================================================================
+   2. VÝPRAVA – HVIEZDNA LOĎ (opäť od Levelu 1: príbeh, if, repeat until, matematika)
+   ============================================================================ */
+
+/* ===================== VÝPRAVA 2 · LEVEL 1 ZÁZRAČNÝ MOST: if a if-else ===================== */
+{ id:"most-1", level:"most", nazov:"Ak je tu hviezda", kto:"ema", druh:"dokonci",
+  uloha:"Botova Hviezdna loď potrebuje opraviť! Hviezdy nie sú všade. Nový blok if znamená ak: ak je tu hviezda, Bot ju zoberie. Pridaj ho do opakovania a dnu vlož collect.",
+  mapa:[
+    "########",
+    "#F....F#",
+    "#>D.DD.#",
+    "#.F..F.#",
+    "########"],
+  start:"repeat 5 { move forward }",
+  bloky:["move","turn","collect","repeat","if"], najviac:5, najkratsi:4,
+  riesenie:"repeat 5 { move forward, if gem { collect } }",
+  tip:"Vlož modrofialový blok if pod krok dopredu (stále do opakovania 5) a dovnútra daj zober. Tak Bot zoberie hviezdu len tam, kde naozaj je." },
+
+{ id:"most-2", level:"most", nazov:"Pozor na vodu!", kto:"ben",
+  uloha:"Na moste sú diery s vodou, ale nie všade. Urob krok a ak je pred Botom voda, preskoč ju! Na konci zober hviezdu.",
+  mapa:[
+    "###########",
+    "#..W...W..#",
+    "#>.W...W.D#",
+    "#..W...W..#",
+    "###########"],
+  bloky:["move","jump","collect","repeat","if"], najviac:6, najkratsi:5,
+  riesenie:"repeat 4 { move forward, if water { jump } }, collect",
+  tip:"Do opakovania 4 vlož krok dopredu a pod neho podmienku: ak je vpredu voda, skoč. Až za opakovanie pridaj raz zober." },
+
+{ id:"most-3", level:"most", nazov:"Kam dôjde Bot?", kto:"ema", druh:"kam",
+  uloha:"Pozri sa na program s podmienkou. Kedy Bot preskočí vodu a kedy ide ďalej? Ťukni na políčko, kde skončí.",
+  mapa:[
+    "########",
+    "#..W...#",
+    "#>.W...#",
+    "#..W..F#",
+    "########"],
+  start:"repeat 3 { move forward, if water { jump } }, turn right, move forward",
+  bloky:[], najviac:18, najkratsi:6,
+  riesenie:"repeat 3 { move forward, if water { jump } }, turn right, move forward",
+  tip:"1. kolo: krok a hneď skok cez vodu. 2. a 3. kolo: voda už nie je, tak len dva kroky. Nakoniec sa Bot otočí dole a urobí jeden krok." },
+
+{ id:"most-4", level:"most", nazov:"Buď skok, alebo krok", kto:"ben", druh:"dokonci",
+  uloha:"Nový blok má aj druhú časť else, teda inak! Ak je vpredu voda, Bot skočí. Inak má urobiť krok. Doplň chýbajúci krok do spodnej časti inak!",
+  mapa:[
+    "##########",
+    "#..W..W..#",
+    "#>.W..W.D#",
+    "#..W..W..#",
+    "##########"],
+  start:"repeat 5 { if water { jump } else { } }, collect",
+  bloky:["move","jump","collect","repeat","ifelse"], najviac:6, najkratsi:5,
+  riesenie:"repeat 5 { if water { jump } else { move forward } }, collect",
+  tip:"Vlož krok dopredu do spodnej časti bloku (else). Potom Bot buď preskočí vodu, alebo urobí krok dopredu." },
+
+{ id:"most-5", level:"most", nazov:"Oprav podmienku", kto:"ema", druh:"oprav",
+  uloha:"Most zahýba doprava, ale Bot sa pri stene otočí na zlú stranu a narazí. Oprav jeden blok!",
+  mapa:[
+    "#######",
+    "#>.D.D#",
+    "#####.#",
+    "#D.D..#",
+    "#######"],
+  start:"repeat 10 { if wall { turn left }, move forward, if gem { collect } }",
+  bloky:["move","turn","collect","repeat","if"], najviac:7, najkratsi:6,
+  riesenie:"repeat 10 { if wall { turn right }, move forward, if gem { collect } }",
+  tip:"V bloku otočenia zmeň left na right. Pri každej stene sa Bot otočí doprava a prejde celý most." },
+
+{ id:"most-6", level:"most", nazov:"Zázračný most", kto:"ben",
+  uloha:"Výzva! Prvý diel lode je za mostom s vodou aj zákrutami. Do opakovania poskladaj tri podmienky: ak je vpredu stena, otoč sa; ak je voda, skoč, inak urob krok; a ak je tu hviezda, zober ju!",
+  mapa:[
+    "########",
+    "#>.WD..#",
+    "######.#",
+    "#D..WD.#",
+    "########"],
+  bloky:["move","turn","jump","collect","repeat","if","ifelse"], najviac:9, najkratsi:8,
+  riesenie:"repeat 10 { if wall { turn right }, if water { jump } else { move forward }, if gem { collect } }",
+  tip:"Všetko daj do opakovania 10. Najprv: ak je vpredu stena, otoč sa doprava. Potom: ak je vpredu voda, skoč, inak krok dopredu. A nakoniec: ak je tu hviezda, zober." },
+
+/* ===================== VÝPRAVA 2 · LEVEL 2 HMLISTÁ CHODBA: repeat until ===================== */
+{ id:"hmla-1", level:"hmla", nazov:"Až k vlajke", kto:"ema",
+  uloha:"V hmle nevidno, koľko políčok má chodba. Nový blok repeat until znamená opakuj, kým neprídeš k cieľu. Použi ho, nech Bot dôjde až k vlajke!",
+  mapa:[
+    "##########",
+    "#........#",
+    "#>......C#",
+    "#........#",
+    "##########"],
+  bloky:["move","until"], najviac:3, najkratsi:2,
+  riesenie:"until goal { move forward }",
+  tip:"Stačia dva bloky: vyber oranžový blok opakovania kým prídeš do cieľa a dnu vlož krok dopredu. Bot sa pri vlajke zastaví sám!" },
+
+{ id:"hmla-2", level:"hmla", nazov:"Zbieraj po ceste", kto:"ben",
+  uloha:"Choď až k vlajke a zober všetky hviezdy, na ktoré po ceste narazíš.",
+  mapa:[
+    "##########",
+    "#........#",
+    "#>.D..DDC#",
+    "#........#",
+    "##########"],
+  bloky:["move","collect","until","if"], najviac:5, najkratsi:4,
+  riesenie:"until goal { move forward, if gem { collect } }",
+  tip:"Do opakovania až k vlajke vlož krok dopredu a pod neho podmienku: ak je tu hviezda, zober ju." },
+
+{ id:"hmla-3", level:"hmla", nazov:"Cez potoky k majáku", kto:"ema", druh:"dokonci",
+  uloha:"Cesta k majáku má potoky na rôznych miestach. Ak je vpredu voda, Bot skočí. Doplň, čo má urobiť inak, aby došiel až k vlajke!",
+  mapa:[
+    "###########",
+    "#..W..W.W.#",
+    "#>.W..W.WC#",
+    "#..W..W.W.#",
+    "###########"],
+  start:"until goal { if water { jump } else { } }",
+  bloky:["move","jump","until","ifelse"], najviac:5, najkratsi:4,
+  riesenie:"until goal { if water { jump } else { move forward } }",
+  tip:"Vlož krok dopredu do spodnej časti inak (else). Keď je vpredu voda, Bot skočí; inak ide dopredu, až kým nie je pri vlajke." },
+
+{ id:"hmla-4", level:"hmla", nazov:"Až po múr", kto:"ben", druh:"kam",
+  uloha:"Opakovanie vie ísť nielen k vlajke, ale aj po múr! Pozri sa na program a ťukni na políčko, kde Bot zastane.",
+  mapa:[
+    "########",
+    "#>.....#",
+    "#..F...#",
+    "#....#.#",
+    "#......#",
+    "########"],
+  start:"until wall { move forward }, turn right, until wall { move forward }",
+  bloky:[], najviac:18, najkratsi:5,
+  riesenie:"until wall { move forward }, turn right, until wall { move forward }",
+  tip:"Bot ide doprava, kým pred ním nie je múr. Tam sa otočí dole a ide znova až po spodný múr." },
+
+{ id:"hmla-5", level:"hmla", nazov:"Oprav cestu v hmle", kto:"ema", druh:"oprav",
+  uloha:"Bot v hmle zle odbočí pri múre. Nájdi a oprav jednu chybu, nech dôjde k vlajke!",
+  mapa:[
+    "#######",
+    "#>.D.D#",
+    "#####.#",
+    "#C.D..#",
+    "#######"],
+  start:"until goal { if wall { turn left }, move forward, if gem { collect } }",
+  bloky:["move","turn","collect","until","if"], najviac:7, najkratsi:6,
+  riesenie:"until goal { if wall { turn right }, move forward, if gem { collect } }",
+  tip:"Pri múre sa má Bot otočiť doprava, nie doľava. Zmeň smer otočenia na right." },
+
+{ id:"hmla-6", level:"hmla", nazov:"Bludisko k priezoru", kto:"ben",
+  uloha:"Výzva! Pozbieraj hviezdy a nájdi navigačný priezor pri vlajke. S opakovaním až do cieľa vôbec nemusíš počítať kroky!",
+  mapa:[
+    "########",
+    "#>.WD..#",
+    "######.#",
+    "#C..WD.#",
+    "########"],
+  bloky:["move","turn","jump","collect","until","if","ifelse"], najviac:9, najkratsi:8,
+  riesenie:"until goal { if wall { turn right }, if water { jump } else { move forward }, if gem { collect } }",
+  tip:"Všetko daj do opakovania až k vlajke. Najprv: ak je vpredu stena, otoč sa doprava. Potom: ak je vpredu voda, skoč, inak krok. Nakoniec: ak je tu hviezda, zober ju." },
+
+/* ===================== VÝPRAVA 2 · LEVEL 3 JASKYŇA VÁH: matematika Do 10 / Do 100 ===================== */
+{ id:"vahy-1", level:"vahy", nazov:"Len veľké kôpky", kto:"ema",
+  uloha:"Brána sa otvorí pri čísle {brana}. Zbieraj len veľké kôpky: použi blok if – ak je kôpka väčšia ako nastavíš, blok collect all zoberie celú kôpku naraz!",
+  mapa:[
+    "##########",
+    "#........#",
+    "#>a.b.cGC#",
+    "#........#",
+    "##########"],
+  bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
+  mat10:{hodnoty:{a:2, b:5, c:4}, brana:9, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile > 3 { collect all } }"},
+  mat100:{hodnoty:{a:15, b:45, c:35}, brana:80, prahy:[10,15,20,25,30,40,50,60], riesenie:"until goal { move forward, if pile > 20 { collect all } }"},
+  tip:"Spočítaj, ktoré dve kôpky dajú spolu {brana}. V podmienke nastav číslo tak, aby Bot zobral len tie dve väčšie!" },
+
+{ id:"vahy-2", level:"vahy", nazov:"Len malé kôpky", kto:"ben",
+  uloha:"Prvá kôpka je príliš veľká, batoh by bol priťažký! Brána chce presne {brana}. V podmienke vyber menšie ako a zober len malé kôpky!",
+  mapa:[
+    "##########",
+    "#........#",
+    "#>a.b.cGC#",
+    "#........#",
+    "##########"],
+  bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
+  mat10:{hodnoty:{a:9, b:3, c:4}, brana:7, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile < 5 { collect all } }"},
+  mat100:{hodnoty:{a:65, b:24, c:16}, brana:40, prahy:[10,20,25,30,40,50,60,70], riesenie:"until goal { move forward, if pile < 30 { collect all } }"},
+  tip:"V modrofialovom bloku ťukni na > a vyber <. Potom nastav číslo tak, aby Bot preskočil veľkú kôpku a zobral len menšie dve." },
+
+{ id:"vahy-3", level:"vahy", nazov:"Rovnaké kôpky", kto:"ema",
+  uloha:"Tri rovnaké kôpky dajú spolu presne {brana}! Nastav v podmienke rovná sa, aby Bot zobral len rovnaké kôpky.",
+  mapa:[
+    "###########",
+    "#.........#",
+    "#>abcd.eGC#",
+    "#.........#",
+    "###########"],
+  bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
+  mat10:{hodnoty:{a:2, b:5, c:2, d:7, e:2}, brana:6, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile = 2 { collect all } }"},
+  mat100:{hodnoty:{a:25, b:40, c:25, d:60, e:25}, brana:75, prahy:[10,15,20,25,30,40,50,60], riesenie:"until goal { move forward, if pile = 25 { collect all } }"},
+  tip:"Ktoré číslo sa na mape opakuje trikrát? V podmienke vyber znamienko = a to číslo. Tri rovnaké kôpky dajú spolu {brana}!" },
+
+{ id:"vahy-4", level:"vahy", nazov:"Koľko ešte chýba?", kto:"ben",
+  uloha:"V batohu už máš {batoh}, brána chce presne {brana}. Vyrátaj rozdiel a pošli Bota len do správneho výklenku!",
+  mapa:[
+    "########",
+    "##a#b###",
+    "#>...GC#",
+    "########"],
+  bloky:["move","turn","collectAll","repeat"], najviac:11, najkratsi:9,
+  mat10:{hodnoty:{a:5, b:6}, startBatoh:4, brana:10, riesenie:"repeat 3 { move forward }, turn left, move forward, collect all, move backward, turn right, move forward, move forward"},
+  mat100:{hodnoty:{a:42, b:48}, startBatoh:37, brana:85, riesenie:"repeat 3 { move forward }, turn left, move forward, collect all, move backward, turn right, move forward, move forward"},
+  tip:"Koľko je {brana} mínus {batoh}? Presne {rozdiel}! Choď k druhému výklenku, zober celú kôpku, cúvni von a prejdi cez otvorenú bránu k vlajke." },
+
+{ id:"vahy-5", level:"vahy", nazov:"Oprav váhu!", kto:"ema", druh:"oprav",
+  uloha:"Program zbiera nesprávne kôpky a brána s číslom {brana} ostane zamknutá. Oprav v podmienke jedno znamienko!",
+  mapa:[
+    "##########",
+    "#........#",
+    "#>a.b.cGC#",
+    "#........#",
+    "##########"],
+  bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
+  mat10:{hodnoty:{a:3, b:6, c:4}, brana:7, prahy:[1,2,3,4,5,6,7,8,9], start:"until goal { move forward, if pile > 5 { collect all } }", riesenie:"until goal { move forward, if pile < 5 { collect all } }"},
+  mat100:{hodnoty:{a:25, b:70, c:35}, brana:60, prahy:[10,20,30,40,50,60,70,80], start:"until goal { move forward, if pile > 50 { collect all } }", riesenie:"until goal { move forward, if pile < 50 { collect all } }"},
+  tip:"Pusti program a pozri, čo povie brána. V podmienke zmeň znamienko > na <." },
+
+{ id:"vahy-6", level:"vahy", nazov:"Presný náklad do lode", kto:"ben",
+  uloha:"Výzva! V batohu už máš {batoh} a nádrž lode potrebuje presne {brana}. Zisti, koľko chýba, a nastav podmienku tak, aby Bot zobral správne dve kôpky!",
+  mapa:[
+    "############",
+    "#..........#",
+    "#>a.b.c.dGC#",
+    "#..........#",
+    "############"],
+  bloky:["move","collectAll","until","ifCislo"], najviac:5, najkratsi:4,
+  mat10:{hodnoty:{a:5, b:2, c:3, d:1}, startBatoh:2, brana:10, prahy:[1,2,3,4,5,6,7,8,9], riesenie:"until goal { move forward, if pile > 2 { collect all } }"},
+  mat100:{hodnoty:{a:40, b:18, c:35, d:22}, startBatoh:25, brana:100, prahy:[10,15,20,25,30,35,40,50], riesenie:"until goal { move forward, if pile > 30 { collect all } }"},
+  tip:"Do čísla {brana} ti chýba ešte {rozdiel}. Ktoré dve kôpky dajú spolu {rozdiel}? Nastav v podmienke väčšie ako tak, aby Bot zobral len tie dve!" }
 ];

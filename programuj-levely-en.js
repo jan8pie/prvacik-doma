@@ -13,7 +13,10 @@ levely: {
   hrad:   {nazov:"Castle",   popis:"repeat in repeat"},
   sad:    {nazov:"Orchard",  popis:"piles of apples and toadstools"},
   hory:   {nazov:"Mountains", popis:"new block: jump"},
-  ostrov: {nazov:"Island",   popis:"north, south, east, west"}
+  ostrov: {nazov:"Island",   popis:"north, south, east, west"},
+  most:   {nazov:"Magic Bridge",   popis:"if and else"},
+  hmla:   {nazov:"Misty Corridor", popis:"repeat until 🏁"},
+  vahy:   {nazov:"Cave of Scales", popis:"maths < > = and backpack"}
 },
 miestnosti: {
   "luka-1": {nazov:"First steps", uloha:"Bot, go to the diamond and collect it!", tip:"Count the squares to the diamond. Use move forward that many times. Then use collect."},
@@ -75,6 +78,24 @@ miestnosti: {
   "ostrov-3": {nazov:"Four sides", uloha:"There are coins north, south, east and west of Bot. Collect all four."},
   "ostrov-4": {nazov:"Where will Bot go?", uloha:"Look at the compass and tap where Bot stops."},
   "ostrov-5": {nazov:"Fix the program", uloha:"Bot goes the wrong way and bumps into a palm tree. Change one direction."},
-  "ostrov-6": {nazov:"Pirate treasure", uloha:"Challenge! Go down the coin stairs to the big treasure.", tip:"One stair: east, south, collect. At the end there is a pile of five coins."}
+  "ostrov-6": {nazov:"Pirate treasure", uloha:"Challenge! Go down the coin stairs to the big treasure.", tip:"One stair: east, south, collect. At the end there is a pile of five coins."},
+  "most-1": {nazov:"If there is a star", uloha:"Bot's Starship needs fixing! Stars are not on every square. Put if star here with collect inside repeat.", tip:"Put the indigo if block under move forward (inside repeat 5) and put collect inside if."},
+  "most-2": {nazov:"Watch out for water!", uloha:"There are water gaps on the bridge, but not everywhere. Take a step, and if water is ahead, jump! Collect the star at the end.", tip:"Inside repeat 4 put move forward and if water ahead with jump. Put collect once after repeat."},
+  "most-3": {nazov:"Where will Bot go with if?", uloha:"Read the program with if. When does Bot jump and when does Bot step? Tap the square where Bot stops.", tip:"Round 1: step and jump over the water. Rounds 2 and 3: no water, so just two steps. At the end Bot turns down and takes one step."},
+  "most-4": {nazov:"Jump or step", uloha:"New block: if – else! If water is ahead, Bot jumps. Else Bot should take a step. Fill in what is missing inside else!", tip:"Put move forward into the bottom else part. Then Bot either jumps over water or steps forward."},
+  "most-5": {nazov:"Fix the condition", uloha:"The bridge turns right, but Bot turns the wrong way at the wall and bumps. Fix one block!", tip:"In the turn block, change left to right. At every wall Bot turns right and crosses the whole bridge."},
+  "most-6": {nazov:"Magic Bridge", uloha:"Challenge! The first ship part is across a bridge with water and turns. Use if wall ahead, if water – else, and if star here!", tip:"Put it all inside repeat 10: first if wall ahead → turn right, then if water ahead → jump else move forward, then if star here → collect."},
+  "hmla-1": {nazov:"All the way to the flag", uloha:"In the mist you can't see how long the path is. New block repeat until goal keeps going until Bot reaches the flag!", tip:"Two blocks are enough: put move forward inside repeat until goal. Bot stops at the flag by itself!"},
+  "hmla-2": {nazov:"Collect on the way", uloha:"Walk all the way to the flag and collect every star you find on the way.", tip:"Inside repeat until goal, put move forward and under it if star here → collect."},
+  "hmla-3": {nazov:"Over streams to the beacon", uloha:"The path to the beacon has streams in different places. Finish the if – else block inside repeat until goal!", tip:"Put move forward inside else. When water is ahead, Bot jumps; else Bot moves forward until the flag."},
+  "hmla-4": {nazov:"Until the wall", uloha:"Repeat until can also go until a wall! Read the program and tap the square where Bot stops.", tip:"Bot goes right until a wall is in front. Then Bot turns down and goes again until the bottom wall."},
+  "hmla-5": {nazov:"Fix the misty path", uloha:"Bot turns the wrong way at the wall in the mist. Find and fix one mistake so Bot reaches the flag!", tip:"At the wall, Bot must turn right, not left."},
+  "hmla-6": {nazov:"Maze to the visor", uloha:"Challenge! Collect the stars and find the navigator visor at the flag. With repeat until goal you don't need to count steps at all!", tip:"Inside repeat until goal: if wall ahead → turn right, then if water ahead → jump else move forward, then if star here → collect."},
+  "vahy-1": {nazov:"Big piles only", uloha:"The gate opens at weight {brana}. Collect only big piles using if pile > and collect all (takes the whole pile at once)!", tip:"Add up which two piles make {brana}. Set the number in if pile > so Bot collects only the two bigger piles!"},
+  "vahy-2": {nazov:"Small piles only", uloha:"The first pile is too big – the backpack would be too heavy! The gate wants {brana}. Take only smaller piles using <.", tip:"In the if block, tap > and choose <. Then pick a number so Bot skips the huge pile and takes only the two smaller ones."},
+  "vahy-3": {nazov:"Equal piles", uloha:"Three equal piles make {brana} altogether! Use = so Bot collects only those equal piles.", tip:"Which number appears three times on the map? Choose = and that number in the if block. Three equal piles make {brana}!"},
+  "vahy-4": {nazov:"How many more?", uloha:"Your backpack already has {batoh}, and the gate wants {brana}. Work out the difference and send Bot into the right cave!", tip:"What is {brana} minus {batoh}? Exactly {rozdiel}! Go to the second alcove, collect the pile, step back out and walk through the open gate."},
+  "vahy-5": {nazov:"Fix the scale!", uloha:"The program takes the wrong piles and gate {brana} stays locked. Fix one sign inside the if block!", tip:"Run the program and see what the gate says. In the if block, change > to <."},
+  "vahy-6": {nazov:"Exact ship cargo", uloha:"Challenge! You already have {batoh} and the ship's tank needs {brana}. Find how many more you need and set if so Bot takes the right two piles!", tip:"You need {rozdiel} more to reach {brana}. Which two piles add up to {rozdiel}? Set if pile > so Bot takes only those two!"}
 }
 };
